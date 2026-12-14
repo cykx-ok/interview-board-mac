@@ -3,5 +3,6 @@
 *.dmg
 !dist/*.dmg
 build/
+.build/
 *.icns
 icon_*.png

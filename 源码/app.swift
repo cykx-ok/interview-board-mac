@@ -1,5 +1,6 @@
 import Cocoa
 import WebKit
+import UniformTypeIdentifiers
 
 // MARK: - 路径
 let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -19,20 +20,12 @@ if !FileManager.default.fileExists(atPath: dataFile.path) {
 }
 
 // MARK: - AppDelegate
-class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKUIDelegate, WKNavigationDelegate {
+class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithReply, WKUIDelegate, WKNavigationDelegate {
     var window: NSWindow!
     var webView: WKWebView!
 
-    func applicationDidFinishLaunching(_ notification: Notification) {
-        buildMenu()
-
-        let cfg = WKWebViewConfiguration()
-        cfg.websiteDataStore = .default()          // 保留 localStorage
-        cfg.defaultWebpagePreferences.allowsContentJavaScript = true
-        let uc = WKUserContentController()
-        uc.add(self, name: "store")
-        uc.add(self, name: "export")
-
+    func seed(_ uc: WKUserContentController) {
+        uc.removeAllUserScripts()
         if let data = try? Data(contentsOf: dataFile),
            let text = String(data: data, encoding: .utf8),
            let quoted = try? JSONSerialization.data(withJSONObject: [text], options: []),
@@ -41,7 +34,16 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKUI
             let js = "window.__SEED_TEXT__ = \(literal);"
             uc.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         }
-        cfg.userContentController = uc
+    }
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        buildMenu()
+        let cfg = WKWebViewConfiguration()
+        let controller = cfg.userContentController
+        controller.addScriptMessageHandler(self, contentWorld: .page, name: "store")
+        controller.addScriptMessageHandler(self, contentWorld: .page, name: "export")
+        controller.addScriptMessageHandler(self, contentWorld: .page, name: "appearance")
+        seed(controller)
 
         webView = WKWebView(frame: .zero, configuration: cfg)
         webView.uiDelegate = self
@@ -49,10 +51,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKUI
         webView.setValue(false, forKey: "drawsBackground")
 
         window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 1240, height: 920),
+            contentRect: NSRect(x: 0, y: 0, width: 1240, height: 800),
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered, defer: false)
-        window.title = "面试记录小助手"
+        window.title = "面试手记"
         window.minSize = NSSize(width: 1000, height: 620)
         window.appearance = nil   // 跟随系统，深色模式下标题栏也会变深
         window.backgroundColor = NSColor.windowBackgroundColor
@@ -71,26 +73,35 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKUI
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 
-    func applicationWillTerminate(_ notification: Notification) {
-        // 最后再落一次盘（页面内的 store 消息已经实时写入）
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        webView.evaluateJavaScript("document.activeElement.blur()") { _, _ in
+            sender.reply(toApplicationShouldTerminate: true)
+        }
+        return .terminateLater
     }
 
     // MARK: - 保存
-    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        switch message.name {
-        case "store":
-            guard let text = message.body as? String, let data = text.data(using: .utf8) else { return }
-            try? data.write(to: dataFile, options: .atomic)
-        case "export":
-            guard let dict = message.body as? [String: Any],
-                  let name = dict["name"] as? String,
-                  let content = dict["content"] as? String else { return }
-            saveToDownloads(name: name, content: content)
-        default: break
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage,
+                               replyHandler: @escaping (Any?, String?) -> Void) {
+        do {
+            if message.name == "appearance", let theme = message.body as? String {
+                window.appearance = theme == "auto" ? nil : NSAppearance(named: theme == "dark" ? .darkAqua : .aqua)
+                replyHandler(true, nil)
+            } else if message.name == "store", let text = message.body as? String {
+                try Data(text.utf8).write(to: dataFile, options: .atomic)
+                replyHandler(true, nil)
+            } else if message.name == "export", let dict = message.body as? [String: String],
+                      let name = dict["name"], let content = dict["content"] {
+                replyHandler(try saveToDownloads(name: name, content: content), nil)
+            } else {
+                replyHandler(nil, "无法识别数据")
+            }
+        } catch {
+            replyHandler(nil, error.localizedDescription)
         }
     }
 
-    func saveToDownloads(name: String, content: String) {
+    func saveToDownloads(name: String, content: String) throws -> String {
         let dl = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask)[0]
         var target = dl.appendingPathComponent(name)
         let base = (name as NSString).deletingPathExtension
@@ -100,7 +111,18 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKUI
             target = dl.appendingPathComponent(ext.isEmpty ? "\(base) (\(i))" : "\(base) (\(i)).\(ext)")
             i += 1
         }
-        try? content.write(to: target, atomically: true, encoding: .utf8)
+        try content.write(to: target, atomically: true, encoding: .utf8)
+        return target.lastPathComponent
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
+        let alert = NSAlert()
+        alert.messageText = "确认替换数据？"
+        alert.informativeText = message
+        alert.addButton(withTitle: "取消")
+        alert.addButton(withTitle: "确认替换").hasDestructiveAction = true
+        alert.beginSheetModal(for: window) { completionHandler($0 == .alertSecondButtonReturn) }
     }
 
     // MARK: - 文件选择（导入 CSV）
@@ -111,7 +133,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKUI
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
-        panel.allowedFileTypes = ["csv", "txt"]
+        panel.allowedContentTypes = [.commaSeparatedText, .plainText]
         panel.begin { resp in
             completionHandler(resp == .OK ? panel.urls : nil)
         }
@@ -163,7 +185,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKUI
         NSApp.mainMenu = main
     }
 
-    @objc func reload(_ s: Any?) { webView.reload() }
+    @objc func reload(_ s: Any?) {
+        webView.evaluateJavaScript("document.activeElement.blur()") { _, _ in
+            self.seed(self.webView.configuration.userContentController)
+            self.webView.reload()
+        }
+    }
     @objc func zoomReset(_ s: Any?) { webView.pageZoom = 1.0 }
     @objc func zoomIn(_ s: Any?) { webView.pageZoom = min(webView.pageZoom + 0.1, 1.6) }
     @objc func zoomOut(_ s: Any?) { webView.pageZoom = max(webView.pageZoom - 0.1, 0.7) }
