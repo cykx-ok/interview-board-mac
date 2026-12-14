@@ -1,0 +1,7 @@
+.DS_Store
+*.app
+*.dmg
+!dist/*.dmg
+build/
+*.icns
+icon_*.png
