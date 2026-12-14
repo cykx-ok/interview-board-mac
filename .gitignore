@@ -1,8 +1,28 @@
 .DS_Store
+
+# 构建产物（安装包走 GitHub Releases，不进仓库）
 *.app
 *.dmg
-!dist/*.dmg
-build/
-.build/
+*.apk
+*.ipa
 *.icns
 icon_*.png
+build/
+.build/
+dist/
+
+# 安卓
+安卓/work/
+安卓/*.jks
+安卓/*.apk
+安卓/*.idsig
+安卓/.gradle/
+安卓/local.properties
+
+# iOS / Xcode
+iOS/build*/
+iOS/DerivedData/
+iOS/*.xcuserstate
+iOS/*.ipa
+iOS/CaiyuInterview.xcodeproj/project.xcworkspace/xcuserdata/
+iOS/CaiyuInterview.xcodeproj/xcuserdata/

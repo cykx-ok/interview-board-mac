@@ -106,6 +106,7 @@
   svg.arrows g:hover path.line{stroke-width:3.5}
   .dead td::after{content:"";position:absolute;inset:50% 0 auto;height:1.5px;background:var(--ink-3);opacity:.78;pointer-events:none;z-index:1}
   .dead td:first-child::after{left:10px}.dead td:last-child::after{right:30px}
+  .dead td.c-status::after{display:none}
   .dead:focus-within td::after{opacity:.35}
   .dead td.editing::after{display:none}
   html[data-theme=dark] mark{color:#e6c3aa}
@@ -145,6 +146,26 @@
   @media(max-height:650px){.rail{padding-block:6px 9px}.brand svg{height:50px}.brand{margin-bottom:9px}.rail button{height:31px}.rail small{margin-bottom:5px}}
   @media(max-width:910px){.brand svg{width:46px;height:42px}.brand{margin-inline:auto}}
   @media(prefers-reduced-motion:reduce){*{transition:none!important}.brand *{animation:none!important}}
+  /* 移动端：窄屏收起侧栏、表格可横向滑动、首次进入默认极简 */
+  @media (max-width:780px){
+    :root{--side:52px;--gutter:12px}
+    .rail{padding:14px 5px 12px}
+    .page{padding:14px 12px 40px;max-width:none}
+    h1{font-size:21px;letter-spacing:0}
+    #summary{font-size:12px;margin-top:3px}
+    .actions{flex-wrap:wrap;gap:6px;margin-top:10px}
+    .actions .search{flex:1 1 100%;order:9;min-width:0}
+    .search input{width:100%}
+    .actions .btn{padding-inline:10px;font-size:12.5px}
+    #segLayout button{padding:5px 8px}
+    #boardWrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+    #tMain{min-width:660px;table-layout:auto}
+    #tMain.minimal{min-width:520px}
+    th,td{white-space:nowrap}
+    td .summary-text,td .c-content,td .extra{white-space:normal}
+    .drawer{width:min(360px,92vw)}
+  }
+
   .empty{text-align:center;padding:46px 0;color:var(--ink-4);font-size:13px;}
   .empty b{display:block;font-size:15px;color:var(--ink-2);margin-bottom:6px;font-weight:600;}
 
@@ -1743,6 +1764,7 @@ setInterval(refreshAgenda,60000);
 document.addEventListener("visibilitychange",refreshAgenda);
 
 load();
+if(!localStorage.getItem(KEY) && window.innerWidth < 820) state.settings.layout = "minimal";
 lastSnapshot = JSON.stringify(state);
 document.getElementById("savedAt").textContent = state.meta.savedAt ? "上次保存 " + state.meta.savedAt : "编辑后自动保存";
 render();

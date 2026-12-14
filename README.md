@@ -1,13 +1,37 @@
-<p align="center"><img src="screenshots/caiyu.png" width="88" alt="菜鱼面试小助手图标"></p>
-<h1 align="center">菜鱼面试小助手</h1>
-<p align="center">在 Mac 上看清下一场面试、每轮反馈和还要跟进的事。</p>
-<p align="center">本地存储 · 无需注册 · 离线可用 · Swift + WKWebView</p>
+<p align="center"><img src="screenshots/caiyu.png" width="88" alt="菜鱼面试小助手图标 / Caiyu Interview icon"></p>
+<h1 align="center">菜鱼面试小助手 · Caiyu Interview</h1>
+<p align="center">在 Mac、iPhone 和安卓机上看清下一场面试、每轮反馈和还要跟进的事。<br>
+See the next interview, every round's feedback, and what still needs follow-up — on Mac, iPhone and Android.</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-13%2B-5b5bd6?style=flat-square" alt="macOS 13+">
+  <img src="https://img.shields.io/badge/Android-7.0%2B-5b5bd6?style=flat-square" alt="Android 7.0+">
+  <img src="https://img.shields.io/badge/iOS-15%2B-5b5bd6?style=flat-square" alt="iOS 15+">
+  <img src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E4%B8%AD%E6%96%87%20%7C%20English-3fbf7f?style=flat-square" alt="中文 / English">
+  <img src="https://img.shields.io/badge/%E6%95%B0%E6%8D%AE-%E6%9C%AC%E5%9C%B0%E5%AD%98%E5%82%A8-5b5bd6?style=flat-square" alt="数据本地存储">
+  <img src="https://img.shields.io/badge/license-MIT-5b5bd6?style=flat-square" alt="MIT">
+</p>
+<p align="center">本地存储 · 无需注册 · 离线可用 · 无第三方依赖<br>
+Local-first · No account · Works offline · No third-party dependencies</p>
 
-[从源码构建](#从源码构建) · [静态截图](#界面截图) · [使用说明](使用说明.md) · [数据与备份](#数据与备份)
+[下载](#下载--download) · [从源码构建](#从源码构建--build-from-source) · [界面截图](#界面截图--screenshots) · [使用说明](使用说明.md) · [数据与备份](#数据与备份--data--backup) · [English](#english)
 
 ![菜鱼面试小助手操作演示：切换极简视图，筛选两家公司，展开面试记录，切换白天模式并安排下一轮](screenshots/demo.gif)
 
-> 演示使用当前源码和虚构数据。想体验上图界面，请[从源码构建](#从源码构建)。[旧版 1.2 安装包](dist/InterviewBoard-1.2.dmg) 仍使用原名「面试记录小助手」，不包含本次改版。
+> 演示使用当前源码和虚构数据。安装包见下方下载表。
+
+## 下载 / Download
+
+| 平台 | 文件 | 大小 | 系统要求 |
+| --- | --- | --- | --- |
+| macOS | [菜鱼面试小助手-1.3.dmg](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 1.2 MB | macOS 13+（Apple Silicon / Intel） |
+| Android | [菜鱼面试小助手-1.3.apk](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 105 KB | Android 7.0+（arm64 / armv7 / x86_64） |
+| iOS | [CaiyuInterview-1.3-unsigned.ipa](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 2.2 MB | iOS 15+，需自行签名 |
+
+**macOS**：打开 dmg，把应用拖到 Applications。首次启动如提示「未验证的开发者」，右键 → 打开。
+
+**Android**：下载 apk 直接安装，首次需允许「安装未知来源应用」。APK 使用项目自签名证书（SHA-256 `ede147…b3910`），后续版本保持同一签名才能覆盖升级。
+
+**iOS**：仓库里的 IPA 是**未签名**包，不能直接双击安装，需要用自己的 Apple ID 重签一次（Sideloadly、AltStore、TrollStore 或 Xcode 免费账号都行）。也可以直接打开 `iOS/CaiyuInterview.xcodeproj`，改掉 Bundle Identifier，用 Xcode Run 到手机。
 
 ## 一场面试，从预约到复盘
 
@@ -26,7 +50,19 @@
 
 默认最早优先。按 ⌘F 搜索，或多选公司、轮次、状态和日期范围。同组满足任一项，不同组同时满足。收起面板后仍能看到生效条件，点「清除筛选」保留搜索词，点「全部重置」回到完整列表。
 
-## 界面截图
+## 三个平台，一套页面
+
+界面本体只有一份 `index.html`，三个平台各用一个原生外壳把它装进 WebView：
+
+| 平台 | 外壳 | 数据存放 |
+| --- | --- | --- |
+| macOS | Swift + WKWebView，`源码/app.swift` | `~/Library/Application Support/面试记录小助手/data.json` |
+| iOS | SwiftUI 前的 UIKit + WKWebView，`iOS/CaiyuInterview/` | WebView `localStorage`（随 App 卸载清空） |
+| Android | Java + android.webkit.WebView，`安卓/` | WebView `localStorage` |
+
+手机端窄屏会自动收起左侧栏、默认切到极简视图，表格可横向滑动查看轮次和结果。
+
+## 界面截图 / Screenshots
 
 <details>
 <summary>深海主题 · 总览、极简与明细</summary>
@@ -59,29 +95,96 @@
 
 </details>
 
+<details>
+<summary>手机端 · 安卓与 iOS</summary>
+
+| Android | iOS |
+| --- | --- |
+| ![安卓端极简视图](screenshots/08-安卓.jpg) | ![iOS 端极简视图](screenshots/09-iOS.jpg) |
+
+</details>
+
 ## 统计怎么算
 
 - **记录**：每轮一条，预约和放弃也保留。合并显示不合并原始记录。
 - **已面**：只按待反馈、已通过、未通过、谈薪或 Offer 计算。示例中 22 条记录，已面 12 场，涉及 16 家公司（按全部记录去重）。
 - **公司**：公司名去掉首尾空格后去重，空名称不计。「通过公司全程」显示有通过或谈薪 / Offer 记录的公司在当前范围内的所有轮次，与进度分类重叠，不要相加。
 
-## 从源码构建
-
-在 Mac 上安装 Xcode Command Line Tools，然后运行：
+## 从源码构建 / Build from source
 
 ~~~bash
 git clone https://github.com/cykx-ok/interview-board-mac.git
 cd interview-board-mac
-bash 源码/build.sh
-open 菜鱼面试小助手.app
+
+# macOS
+bash 源码/build.sh && open 菜鱼面试小助手.app
+bash 源码/make-dmg.sh 1.3            # 可选：打 dmg
+
+# Android（需 JDK 17+ 与 Android SDK build-tools 34+）
+bash 安卓/build_android.sh           # 输出 菜鱼面试小助手-1.3.apk
+
+# iOS（需 Xcode 15+）
+open iOS/CaiyuInterview.xcodeproj    # 改 Bundle Identifier 后 Run
 ~~~
 
-已克隆仓库可直接执行最后两行。构建脚本会替换仓库根目录的同名应用，使用本机临时签名，不需要 npm。初次打开有示例数据，可在「设置 → 清空记录，开始使用」确认后清空。
+三个外壳都只是容器，页面改动只需替换 `源码/index.html`，`build_android.sh` 与 iOS 工程会在构建时各拷一份。
 
 ## 数据与备份
 
-- 为兼容旧版，继续使用 `~/Library/Application Support/面试记录小助手/data.json`。新旧应用不要同时编辑，换机前先退出应用并备份该文件。
+- macOS 为兼容旧版，继续使用 `~/Library/Application Support/面试记录小助手/data.json`。新旧应用不要同时编辑，换机前先退出应用并备份该文件。
+- iOS 和 Android 的数据在各自的 WebView 里，卸载 App 会一起清掉。跨设备迁移请用「数据管理 → 导出 JSON 备份」，到新设备再导入。
 - 「数据管理」可导出 JSON 和 CSV。CSV 导出不受筛选影响，导入确认后会覆盖全部面试记录，不影响待办。
 - 删除、导入和清空后可在提示消失前撤销。重要操作前建议先备份。
 
-[使用说明](使用说明.md) · [项目文章：同一家公司面了两条业务线，怎么记？](https://cykx-ok.github.io/posts/6/) · [博客项目页](https://cykx-ok.github.io/#projects) · [MIT 许可](LICENSE)
+## 已知限制
+
+- iOS 包未签名，必须自签；免费 Apple ID 签名的描述文件 7 天过期，到期需重签。
+- 手机端导出文件走浏览器下载通道，安卓会存到「下载」目录，iOS 暂不支持直接导出，建议用「导出 JSON」复制文本。
+- 手机端不显示桌面端的连线编辑弹层，连线颜色和线型在 Mac 上调整。
+
+---
+
+## English
+
+**Caiyu Interview** keeps every interview round in one place: when it is, which stage it is, what was asked, how it went, and what still needs a follow-up. It runs on macOS, iOS and Android from a single `index.html`.
+
+- **Local-first.** No account, no network, no telemetry. Everything lives in a JSON file on macOS and in WebView `localStorage` on mobile.
+- **Three views, one dataset.** *Minimal* for scanning a day, *Overview* for comparing companies, *Detail* for writing up notes after a round.
+- **Chained rounds.** Interviews at the same company and department are linked with a dashed line and an arrow pointing at the later round; colour and line style are editable per group.
+- **Next-round button.** `⋯ → 安排下一轮` reuses company, department and role, bumps the round number, and leaves the previous questions and feedback behind.
+- **Filtering.** Multi-select companies, rounds, statuses and a date range; groups are OR-ed internally and AND-ed with each other.
+- **Dark by default.** Deep-sea theme out of the box, one click to light mode; the macOS title bar follows the theme.
+
+### Download
+
+| Platform | File | Size | Requirements |
+| --- | --- | --- | --- |
+| macOS | `菜鱼面试小助手-1.3.dmg` | 1.2 MB | macOS 13+ (Apple Silicon / Intel) |
+| Android | `菜鱼面试小助手-1.3.apk` | 105 KB | Android 7.0+ |
+| iOS | `CaiyuInterview-1.3-unsigned.ipa` | 2.2 MB | iOS 15+, self-sign required |
+
+The iOS archive is **unsigned** on purpose — there is no paid developer certificate behind this project. Re-sign it with your own Apple ID (Sideloadly, AltStore, or a free Xcode account), or open `iOS/CaiyuInterview.xcodeproj`, change the bundle identifier and run it from Xcode.
+
+### Build
+
+`bash 源码/build.sh` builds the macOS app with the system Swift toolchain. `bash 安卓/build_android.sh` builds the APK with `aapt2` + `javac` + `d8` + `apksigner` — no Gradle, no network. The iOS target builds with `xcodebuild -project iOS/CaiyuInterview.xcodeproj`.
+
+### How it is put together
+
+| Platform | Shell | Storage |
+| --- | --- | --- |
+| macOS | Swift + WKWebView (`源码/app.swift`, 1 native channel for save / export / confirm) | `~/Library/Application Support/面试记录小助手/data.json` |
+| iOS | UIKit + WKWebView (`iOS/CaiyuInterview/`) | WebView `localStorage` |
+| Android | Java + WebView (`安卓/`) | WebView `localStorage` |
+
+On narrow screens the sidebar collapses to an icon rail, the layout defaults to the minimal table, and the table scrolls horizontally.
+
+### Numbers in the demo
+
+22 records total, 12 already interviewed, spread over 16 companies. Status buckets overlap on purpose: "went all the way" counts companies, not rounds, so the buckets must not be summed.
+
+### License
+
+MIT. See [LICENSE](LICENSE).
+
+[使用说明](使用说明.md) · [项目文章：同一家公司面了两条业务线，怎么记？](https://cykx-ok.github.io/posts/6/) · [博客项目页](https://cykx-ok.github.io/#projects)
