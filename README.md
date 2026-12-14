@@ -19,16 +19,16 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 > 演示使用当前源码和虚构数据。安装包见下方下载表。
 
-> **1.4.0**：手机端重做。日期、公司、结果收成三列，时间跟公司名同行，部门、轮次、摘要压成第二行小字，一屏能看二十场；表头收进抽屉，新增按钮变成右下角悬浮圆钮，待办列表同样重排；浅色模式下状态栏和导航栏跟着变白。箭头和「挂了」的横杠都还在。
-> **1.4.0**: rebuilt for phones. Date, company and result collapse into three columns, the time sits beside the company name, and department / round / summary drop into a smaller second line — twenty interviews fit on one screen. The table header moves out, "add" becomes a floating button, the to-do list is relaid out the same way, and the status bar follows the light theme. Arrows and the strike-through for rejections are untouched.
+> **1.5.0**：手机端推倒重做。左侧图标栏换成底部五个导航页签，主体彻底扁平：没有卡片、没有阴影、没有圆角泡泡，只剩发丝般的行分隔线。极简视图压到 30dp 高的单行——日期与星期并排，公司名、时间、结果同处一行，一屏 24 场面试，比上一版多一半。总览把副标题收成一行小字，结果去掉胶囊底色改成圆点加文字；同一天多场时日期自动跨行，今天高亮。搜索收进右上角图标，「日期已过·待更新」改成一行可横滑的标签，设置从右侧抽屉改成底部半屏面板。长按任意一行呼出「更多」菜单（连线、标红、拆分、安排下一轮）。浅色模式下状态栏和导航栏跟着反色。
+> **1.5.0**: phones, rebuilt from scratch. The left icon rail becomes a five-tab bottom bar and the page is flattened — no cards, no shadows, no pill bubbles, only hairline dividers. The minimal view collapses into one 30dp row: date and weekday side by side, company, time and result on the same line, 24 interviews per screen. Overview folds the sub-line into one small line, results trade their pill background for a dot plus text, settings become a half-height bottom sheet, search hides behind a top-bar icon, and long-pressing a row opens the "more" menu (linking, highlight, split, next round).
 
 ## 下载 / Download
 
 | 平台 | 文件 | 大小 | 系统要求 |
 | --- | --- | --- | --- |
-| macOS | [CaiyuInterview-1.4.0.dmg](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 1.2 MB | macOS 13+（Apple Silicon / Intel） |
-| Android | [CaiyuInterview-1.4.0.apk](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 105 KB | Android 7.0+（arm64 / armv7 / x86_64） |
-| iOS | [CaiyuInterview-1.4.0-unsigned.ipa](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 2.2 MB | iOS 15+，需自行签名 |
+| macOS | [CaiyuInterview-1.5.0.dmg](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 1.2 MB | macOS 13+（Apple Silicon / Intel） |
+| Android | [CaiyuInterview-1.5.0.apk](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 113 KB | Android 7.0+（arm64 / armv7 / x86_64） |
+| iOS | [CaiyuInterview-1.5.0-unsigned.ipa](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 2.2 MB | iOS 15+，需自行签名 |
 
 **macOS**：打开 dmg，把应用拖到 Applications。首次启动如提示「未验证的开发者」，右键 → 打开。
 
@@ -63,7 +63,7 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 | iOS | SwiftUI 前的 UIKit + WKWebView，`iOS/CaiyuInterview/` | WebView `localStorage`（随 App 卸载清空） |
 | Android | Java + android.webkit.WebView，`安卓/` | WebView `localStorage` |
 
-手机端窄屏会自动收起左侧栏、默认切到极简视图，表格可横向滑动查看轮次和结果。
+手机端窄屏改为底部导航：全部 / 待办 / 待进行 / 已通过 / 未通过五个页签常驻，页面不再左右分栏，也没有横向滚动。
 
 ## 界面截图 / Screenshots
 
@@ -105,15 +105,17 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 | --- | --- |
 | ![安卓端列表](screenshots/08-安卓.jpg) | ![iOS 端极简视图](screenshots/09-iOS.jpg) |
 
-手机端（1.4.0，真机截图 / real device shots）：
+手机端（1.5.0，真机截图 / real device shots）：
 
-| 深色列表 | 浅色列表 |
+| 极简 · 深海 | 极简 · 白天 |
 | --- | --- |
-| ![深色列表](screenshots/手机-深色.png) | ![浅色列表](screenshots/手机-浅色.png) |
+| ![极简深色](screenshots/手机-极简-深色.png) | ![极简浅色](screenshots/手机-极简-浅色.png) |
 
-| 展开一条记录 | 待办事项 |
+| 总览 · 两行一场 | 待办 · 三列 |
 | --- | --- |
-| ![展开记录](screenshots/手机-展开.png) | ![待办](screenshots/手机-待办.png) |
+| ![总览](screenshots/手机-总览-深色.png) | ![待办](screenshots/手机-待办-深色.png) |
+
+底部五个页签常驻，右上角是搜索、外观和设置。极简一屏 24 场，总览一屏 15 场，待办一屏 8 条。
 
 </details>
 
@@ -131,10 +133,10 @@ cd interview-board-mac
 
 # macOS
 bash 源码/build.sh && open 菜鱼面试小助手.app
-bash 源码/make-dmg.sh 1.4.0            # 可选：打 dmg
+bash 源码/make-dmg.sh 1.5.0            # 可选：打 dmg
 
 # Android（需 JDK 17+ 与 Android SDK build-tools 34+）
-bash 安卓/build_android.sh           # 输出 CaiyuInterview-1.4.0.apk
+bash 安卓/build_android.sh           # 输出 CaiyuInterview-1.5.0.apk
 
 # iOS（需 Xcode 15+）
 open iOS/CaiyuInterview.xcodeproj    # 改 Bundle Identifier 后 Run
@@ -148,6 +150,14 @@ open iOS/CaiyuInterview.xcodeproj    # 改 Bundle Identifier 后 Run
 - iOS 和 Android 的数据在各自的 WebView 里，卸载 App 会一起清掉。跨设备迁移请用「数据管理 → 导出 JSON 备份」，到新设备再导入。
 - 「数据管理」可导出 JSON 和 CSV。CSV 导出不受筛选影响，导入确认后会覆盖全部面试记录，不影响待办。
 - 删除、导入和清空后可在提示消失前撤销。重要操作前建议先备份。
+
+## 更新记录
+
+| 版本 | 主要变化 |
+| --- | --- |
+| 1.5.0 | 手机端重构：底部五页签、发丝分隔的扁平列表、极简 30dp 单行、设置改底部面板、搜索收纳、长按菜单；总览日期跨行对齐今天高亮 |
+| 1.4.0 | 手机端三列布局、悬浮新增、待办重排、浅色状态栏跟随 |
+| 1.3.x | 极简与明细视图、同类连线可编辑、数据导入导出与撤销 |
 
 ## 已知限制
 
@@ -172,9 +182,9 @@ open iOS/CaiyuInterview.xcodeproj    # 改 Bundle Identifier 后 Run
 
 | Platform | File | Size | Requirements |
 | --- | --- | --- | --- |
-| macOS | `CaiyuInterview-1.4.0.dmg` | 1.2 MB | macOS 13+ (Apple Silicon / Intel) |
-| Android | `CaiyuInterview-1.4.0.apk` | 105 KB | Android 7.0+ |
-| iOS | `CaiyuInterview-1.4.0-unsigned.ipa` | 2.2 MB | iOS 15+, self-sign required |
+| macOS | `CaiyuInterview-1.5.0.dmg` | 1.2 MB | macOS 13+ (Apple Silicon / Intel) |
+| Android | `CaiyuInterview-1.5.0.apk` | 113 KB | Android 7.0+ |
+| iOS | `CaiyuInterview-1.5.0-unsigned.ipa` | 2.2 MB | iOS 15+, self-sign required |
 
 The iOS archive is **unsigned** on purpose — there is no paid developer certificate behind this project. Re-sign it with your own Apple ID (Sideloadly, AltStore, or a free Xcode account), or open `iOS/CaiyuInterview.xcodeproj`, change the bundle identifier and run it from Xcode.
 
@@ -190,7 +200,7 @@ The iOS archive is **unsigned** on purpose — there is no paid developer certif
 | iOS | UIKit + WKWebView (`iOS/CaiyuInterview/`) | WebView `localStorage` |
 | Android | Java + WebView (`安卓/`) | WebView `localStorage` |
 
-On narrow screens the sidebar collapses to an icon rail, the layout defaults to the minimal table, and the table scrolls horizontally.
+Narrow screens drop the sidebar for a five-tab bottom bar (all / to-do / upcoming / passed / rejected), keep the minimal table as the default, and never scroll sideways.
 
 ### Numbers in the demo
 

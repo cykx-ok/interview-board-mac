@@ -16,6 +16,7 @@ import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.Toast;
@@ -50,6 +51,15 @@ public class MainActivity extends Activity {
         s.setBuiltInZoomControls(false);
         s.setTextZoom(100);
         s.setMediaPlaybackRequiresUserGesture(false);
+        WebView.setWebContentsDebuggingEnabled(true);
+
+        final View shellRoot = root;
+        web.addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public void appearance(final String theme) {
+                runOnUiThread(() -> paintBars(shellRoot, "light".equals(theme)));
+            }
+        }, "caiyu");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -95,6 +105,27 @@ public class MainActivity extends Activity {
         } catch (Exception ignored) {
         }
         return true;
+    }
+
+    /** 跟随页面主题给状态栏、导航栏和留白区上色。 */
+    private void paintBars(View root, boolean light) {
+        int bg = Color.parseColor(light ? "#F7F9FC" : "#151D38");
+        root.setBackgroundColor(bg);
+        web.setBackgroundColor(bg);
+        getWindow().setNavigationBarColor(bg);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowInsetsController c = getWindow().getInsetsController();
+            if (c != null) {
+                int flags = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                        | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                c.setSystemBarsAppearance(light ? flags : 0, flags);
+            }
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(light
+                    ? View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                      | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                    : View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+        }
     }
 
     /** 页面自绘背景铺满整屏，状态栏透明，底部给系统导航条留出内边距。 */

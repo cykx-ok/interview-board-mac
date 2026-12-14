@@ -1,7 +1,7 @@
 #!/bin/bash
 # 打 dmg 安装包：./make-dmg.sh 1.2
 set -e
-VER="${1:-1.4.0}"
+VER="${1:-1.5.0}"
 NAME="菜鱼面试小助手"
 APP="$(cd "$(dirname "$0")/.." && pwd)/$NAME.app"
 OUT="$(cd "$(dirname "$0")/.." && pwd)/CaiyuInterview-$VER.dmg"
