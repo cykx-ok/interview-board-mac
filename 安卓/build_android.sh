@@ -6,7 +6,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 BT="$HOME/Library/Android/sdk/build-tools/36.0.0"
 PLAT="$HOME/Library/Android/sdk/platforms/android-36/android.jar"
 SRC_DIR="${1:-/tmp/iblatest2/源码}"
-OUT="${2:-/tmp/android/菜鱼面试小助手-1.3.apk}"
+OUT="${2:-/tmp/android/CaiyuInterview-1.3.apk}"
 
 cd "$(dirname "$0")"
 rm -rf work && mkdir -p work/classes work/dex

@@ -4,7 +4,7 @@ set -e
 VER="${1:-1.3}"
 NAME="菜鱼面试小助手"
 APP="$(cd "$(dirname "$0")/.." && pwd)/$NAME.app"
-OUT="$(cd "$(dirname "$0")/.." && pwd)/$NAME-$VER.dmg"
+OUT="$(cd "$(dirname "$0")/.." && pwd)/CaiyuInterview-$VER.dmg"
 BG="/tmp/bg11.png"          # 640x360 @72dpi 背景图
 STAGE="/tmp/dmgstage_$VER"
 MNT="/Volumes/$NAME"
