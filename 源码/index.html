@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" data-density="normal">
+<html lang="zh-CN" data-theme="dark" data-density="normal">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>面试记录小助手</title>
+<title>菜鱼面试小助手</title>
 <style>
   :root{
-    color-scheme:light;--bg:#fbfcfb;--rail:#f0f4f2;--card:#fff;--ink:#182f2c;--ink-2:#334844;--ink-3:#607570;--ink-4:#70817e;
-    --navy:#147764;--active:#dcece5;--line:#e7edea;--chip-line:#dbe4e0;--row-hover:#f3f8f5;--red:#b04b48;--orange:#a05c20;--green:#187559;--blue:#376894;--gray:#71817d;
-    --mark:#f9ebbc;--shadow-sm:0 1px 3px #172e2610;--pad-y:15px;--side:192px;--gutter:34px;
+    color-scheme:light;--bg:#f7f9fc;--rail:#eaf2f9;--card:#fffefa;--ink:#192849;--ink-2:#314261;--ink-3:#536887;--ink-4:#607493;
+    --navy:#006f79;--active:#d1eeef;--line:#dfe6f0;--chip-line:#cdd9e9;--row-hover:#ecf6fc;--red:#b24351;--orange:#ad5928;--green:#10765f;--blue:#305b99;--gray:#687690;
+    --mark:#ffebc9;--shadow-sm:0 2px 5px #19284909;--pad-y:15px;--side:202px;--gutter:34px;
+    --surface:linear-gradient(165deg,#d8f1f6,#f0f4fc 54%,#e4eef8);--glow:#ffdcab;--star:#ed905e;--wave:#3a9fab;--action:#096f80;--on-action:#fff;--fin:#318ab4;--scale:#4bd2b8;--belly:#a5f2e2;
   }
   html[data-theme=dark]{
-    color-scheme:dark;--bg:#141d1e;--rail:#101819;--card:#1b2728;--ink:#e6f1ee;--ink-2:#c9d9d6;--ink-3:#a4b9b5;--ink-4:#90a9a4;
-    --navy:#80dac2;--active:#21443e;--line:#2b3b3a;--chip-line:#364b49;--row-hover:#213431;--red:#f29d97;--orange:#f5c38a;--green:#80d6af;--blue:#96c3ef;--gray:#99adaa;
-    --mark:#564c2d;
+    color-scheme:dark;--bg:#121a32;--rail:#1c2645;--card:#1a2340;--ink:#f6f7ff;--ink-2:#dce2f7;--ink-3:#b1bddc;--ink-4:#a1afcf;
+    --navy:#83edda;--active:#243f53;--line:#303b5c;--chip-line:#404d71;--row-hover:#253254;--red:#ff9ea9;--orange:#ffbf91;--green:#83edda;--blue:#93cbff;--gray:#adbbd5;
+    --mark:#3c3740;--shadow-sm:0 2px 6px #080f221f;
+    --surface:linear-gradient(160deg,#303264,#1d2547 39%,#151d38);--glow:#494982;--star:#ffbf8e;--wave:#7de4d6;--action:#83edda;--on-action:#10273d;--fin:#62bdd9;--scale:#9ef6d7;--belly:#c0fae9;
   }
   html[data-density=compact]{--pad-y:9px}
   html[data-density=relaxed]{--pad-y:21px}
@@ -24,7 +26,26 @@
   [hidden]{display:none!important}svg.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
   .rail{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:26px 14px 18px;overflow:auto;z-index:10}
   .brand,.rail button,.sec,.search,.btn,.actions,.identity{display:flex;align-items:center}
-  .brand{gap:10px;font-weight:650;font-size:17px;letter-spacing:.3px;margin:0 10px 34px}.brand svg{width:32px;height:32px}
+  .rail{background:var(--surface);padding-top:12px}
+  .brand{flex-direction:column;font-weight:700;font-size:17px;letter-spacing:.4px;white-space:nowrap;margin:0 -14px 24px}
+  .brand{overflow:hidden;flex-shrink:0}
+  .brand svg{width:100%;height:100px;display:block;margin-bottom:3px;overflow:visible}
+  .ripples{opacity:.43}
+  .starlight{fill:var(--star);filter:drop-shadow(0 0 3px #ffbf8e55)}
+  #fish{animation:swim 6s ease-in-out infinite}
+  .ripples{animation:tide 10s ease-in-out infinite alternate}
+  .starlight use{animation:twinkle 4s ease-in-out infinite alternate}
+  .starlight use:nth-child(2){animation-delay:-3s}
+  .starlight use:nth-child(3){animation-delay:-1.5s}
+  @keyframes swim{0%,100%{transform:translate(-2px,1px)}50%{transform:translate(2px,-2px)}}
+  @keyframes tide{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
+  @keyframes twinkle{from{opacity:.52}to{opacity:1}}
+  .brand span::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--star);margin-left:4px}
+  .rail button.active{box-shadow:inset 3px 0 var(--navy)}
+  .rail button.active b{font-weight:700;opacity:1}
+  .rail-bottom{padding-top:12px}
+  #agenda button:not(.next) b{color:var(--orange)}
+  @media(max-width:1120px){.brand{font-size:15px;margin-inline:-9px}}
   .rail small{display:block;color:var(--ink-4);font-size:11px;margin:0 12px 9px;font-weight:550;letter-spacing:1px}
   .rail button{width:100%;gap:11px;border-radius:9px;height:39px;flex-shrink:0;padding:0 12px;margin:3px 0;color:var(--ink-2);font-size:13.5px}
   .rail button:hover,.btn:hover,.search:hover{background:var(--row-hover)}.rail button.active{background:var(--active);color:var(--navy);font-weight:600}
@@ -35,19 +56,83 @@
   .sec{gap:16px;margin:0 0 22px;flex-wrap:wrap}
   h1{font-size:24px;line-height:1.3;letter-spacing:.2px;font-weight:650;margin:0}
   #summary{margin:5px 0 0;color:var(--ink-3);font-size:13px;font-variant-numeric:tabular-nums}
+  #agenda{display:flex;align-items:center;gap:8px;margin:-4px 0 15px;flex-wrap:wrap}
+  #agenda:empty{display:none}
+  #agenda button{display:flex;align-items:center;gap:7px;max-width:100%;border-radius:8px;background:var(--rail);padding:7px 11px;font-size:12.5px;color:var(--ink-2)}
+  #agenda button:hover,#agenda button[aria-pressed=true]{color:var(--navy);background:var(--active)}
+  #agenda .icon{width:15px;height:15px;color:var(--navy)}
+  #agenda .next{max-width:54%;background:var(--active);color:var(--navy)}
+  #agenda .next span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #agenda b{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #tMain tr.located{outline:2px solid var(--navy);outline-offset:-2px}
+  .empty .btn{margin:12px auto 0}
+  #composer{position:fixed;inset:0;z-index:90;background:rgba(8,22,25,.34);display:grid;place-items:center;padding:20px}
+  #entryForm{width:min(460px,100%);max-height:100%;overflow:auto;padding:24px;border-radius:18px;background:var(--card);box-shadow:0 18px 60px #071c2130;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  #entryForm h2{font-size:20px;margin:0 0 3px}
+  #entryForm .wide{grid-column:1/-1}
+  #entryForm label{display:grid;gap:6px;font-size:12px;font-weight:600;color:var(--ink-2)}
+  #entryForm input,#entryForm select{width:100%;min-width:0;height:37px;padding:0 10px;font:400 14px -apple-system,'PingFang SC',sans-serif;color:var(--ink);border:1px solid var(--chip-line);border-radius:8px;background:var(--bg);-webkit-user-select:text}
+  #entryForm footer{display:flex;justify-content:flex-end;gap:9px;padding-top:16px;border-top:1px solid var(--line)}
+  #entryError{font-size:12px;color:var(--red)}
+  body.composing{overflow:hidden}
+  #filterToggle[aria-expanded=true],#filterToggle.active{color:var(--navy);background:var(--active);border-color:transparent}
+  #filters{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:0 0 18px;padding:14px;background:var(--rail);border-radius:12px}
+  #filters label{display:grid;gap:5px;flex:1;min-width:108px;font-size:12px;color:var(--ink-3)}
+  #filters input{width:100%;min-width:0;height:32px;padding:0 6px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--chip-line);border-radius:7px}
+  .choices{display:flex;align-items:baseline;gap:12px;flex-basis:100%;min-width:0;font-size:12px;color:var(--ink-3)}
+  .choices>span{flex:none;font-weight:600}
+  .choices>div{display:flex;flex-wrap:wrap;gap:6px;max-height:100px;overflow:auto;padding:2px}
+  .choices button{border:1px solid var(--chip-line);border-radius:7px;padding:4px 10px;background:var(--card);color:var(--ink-2);overflow-wrap:anywhere}
+  .choices button:hover{border-color:var(--navy)}
+  .choices button[aria-pressed=true]{background:var(--active);color:var(--navy);border-color:var(--navy);font-weight:600}
+  .choices button[aria-pressed=true]::before{content:'✓ ';font-weight:700}
+  #resetFilters{height:32px;color:var(--navy);font-size:13px;padding:0 5px}
+  #criteria{font-size:12px;color:var(--ink-3);flex-basis:100%}
+  #activeFilters{display:flex;gap:10px;align-items:center;margin:-6px 0 15px;color:var(--ink-3);font-size:12.5px}
+  #activeFilters button{color:var(--navy);white-space:nowrap;flex:none}
+  #activeFilters button:hover{text-decoration:underline}
+  #filterSummary{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  @media(max-width:1120px){.actions{gap:6px}.actions .btn{padding-inline:9px}.sec{gap:8px}.rail button{gap:7px;padding-inline:8px}}
   .actions{margin-left:auto;gap:10px}.btn,.search{height:34px;border-radius:9px;background:var(--card);border:1px solid var(--chip-line);box-shadow:var(--shadow-sm);font-size:13px;gap:7px;padding:0 12px;justify-content:center}
-  .btn.primary{background:#147562;color:white;border-color:transparent;font-weight:550}.btn.primary:hover{background:#0e614f}.btn svg.icon{width:16px;height:16px}
+  .btn.primary{background:var(--action);color:var(--on-action);border-color:transparent;font-weight:650}.btn.primary:hover{filter:brightness(1.07)}.btn svg.icon{width:16px;height:16px}
   .search{padding:0 10px;color:var(--ink-4)}.search input{width:130px;color:var(--ink);background:none;border:0;outline:0;min-width:0;padding:0}.search:focus-within{border-color:var(--navy)}
   .search .x,.search.has kbd{display:none}.search.has .x{display:block}kbd{font:11px -apple-system;color:var(--ink-4)}
-  .board-wrap{position:relative}svg.arrows{position:absolute;left:-29px;top:0;width:29px;pointer-events:none;overflow:visible;z-index:2;opacity:.75}svg.arrows g{pointer-events:auto}svg.arrows path.hit{pointer-events:stroke;cursor:pointer}svg.arrows g:hover path.line{stroke-width:2.8}
+  .board-wrap{position:relative}
+  .page.linked{padding-left:54px}
+  svg.arrows{position:absolute;left:-50px;top:0;width:50px;pointer-events:none;overflow:visible;z-index:2}
+  svg.arrows g{pointer-events:auto;cursor:pointer}
+  svg.arrows path.hit{pointer-events:stroke}
+  svg.arrows path.line{stroke-width:2.5;stroke-linecap:round}
+  svg.arrows g:hover path.line{stroke-width:3.5}
+  .dead td::after{content:"";position:absolute;inset:50% 0 auto;height:1.5px;background:var(--ink-3);opacity:.78;pointer-events:none;z-index:1}
+  .dead td:first-child::after{left:10px}.dead td:last-child::after{right:30px}
+  .dead:focus-within td::after{opacity:.35}
+  .dead td.editing::after{display:none}
+  html[data-theme=dark] mark{color:#e6c3aa}
   .card{background:var(--card);border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
   table{width:100%;border-spacing:0;table-layout:fixed;text-align:left}th,td{padding:var(--pad-y) 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-  th{background:var(--rail);position:sticky;top:0;z-index:5;font-size:12px;font-weight:550;color:var(--ink-3);padding-block:11px}
+  th{background:var(--rail);position:sticky;top:0;z-index:5;font-size:12.5px;font-weight:650;color:var(--ink-2);padding-block:12px}
   th:first-child{border-radius:13px 0 0 0}th:last-child{border-radius:0 13px 0 0}td:first-child,th:first-child{padding-left:20px}tbody tr:last-child td{border-bottom:0}tbody tr:last-child td:first-child{border-bottom-left-radius:13px}tbody tr:last-child td:last-child{border-bottom-right-radius:13px}
   td{font-size:13px;color:var(--ink-2);position:relative;line-height:1.55}tr:hover td{background:var(--row-hover)}[data-field]{cursor:text;min-width:0}div[data-field]{min-height:18px}
-  .identity{gap:11px}.identity>div{min-width:0}.avatar{height:34px;width:34px;display:grid;place-items:center;flex:none;font-size:15px;font-weight:600;color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,var(--card));border-radius:10px}
-  .c-co{font-weight:600;font-size:14px}.muted,.note,.c-time{font-size:12px;color:var(--ink-3);margin-top:3px}.hot,.hl-red{color:var(--red)}.c-time{font-variant-numeric:tabular-nums}.c-date b{font-weight:550}.today{font-size:11px;color:var(--navy);margin-left:4px}
-  .c-status{padding-right:30px}.st{display:inline-block;font-size:12px;font-weight:550;padding:3px 9px;border-radius:7px;background:color-mix(in srgb,currentColor 10%,var(--card));cursor:pointer}.st:hover{box-shadow:0 0 0 1px currentColor}.s-strike{text-decoration:line-through}.dead .avatar{filter:grayscale(1)}.dead .c-co{color:var(--ink-3)!important}
+  :root{--wash:.085;--accent-lightness:42%;--avatar-lightness:31%}
+  html[data-theme=dark]{--wash:.125;--accent-lightness:68%;--avatar-lightness:81%}
+  html[data-company-bg=bold]{--wash:.16}
+  html[data-theme=dark][data-company-bg=bold]{--wash:.21}
+  .company-row{--accent:hsl(var(--hue),55%,var(--accent-lightness))}
+  html:not([data-company-bg=off]) .company-row td{background-color:hsla(var(--hue),65%,var(--accent-lightness),var(--wash))}
+  html:not([data-company-bg=off]) .company-row:hover td{background-color:hsla(var(--hue),65%,var(--accent-lightness),calc(var(--wash) + .055))}
+  html:not([data-company-bg=off]) .company-row td:first-child:not(.editing){box-shadow:inset 4px 0 var(--accent)}
+  .identity{gap:11px}.identity>div{min-width:0}
+  .avatar{height:36px;width:36px;display:grid;place-items:center;flex:none;font-size:16px;font-weight:700;color:hsl(var(--hue,165),52%,var(--avatar-lightness));background:hsla(var(--hue,165),55%,var(--accent-lightness),.16);border-radius:11px}
+  .c-co{font-weight:700;font-size:15px;line-height:1.4}
+  .muted,.note,.c-time{font-size:12px;color:var(--ink-3);margin-top:3px}
+  .hot,.hl-red{color:var(--red);font-weight:600}.c-time{font-variant-numeric:tabular-nums}
+  .c-date b,[data-field=round]{font-size:13.5px;font-weight:650;color:var(--ink)}
+  .today{font-size:11px;color:var(--ink-3);margin-left:4px}
+  .today.upcoming{font-weight:700;color:var(--navy)}
+  .c-status{padding-right:30px}
+  .st{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:7px;background:var(--card);background:color-mix(in srgb,currentColor 10%,var(--card));border:1px solid color-mix(in srgb,currentColor 24%,transparent);cursor:pointer}
+  .st:hover{box-shadow:0 0 0 1px currentColor}.s-strike{text-decoration:line-through}.dead .c-co{color:var(--ink-3)!important}
   #tMain .c-content:not(.editing),.note{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.note{cursor:text}.c-algo:not(.editing):before{content:'题 · ';color:var(--navy)}
   mark{background:var(--mark);color:inherit;border-radius:3px}[contenteditable]{outline:none;-webkit-user-select:text;cursor:text}
   .editing{background:var(--card)!important;box-shadow:0 0 0 2px var(--navy);border-radius:5px;padding:3px;scroll-margin:60px 0;position:relative;z-index:3;color:var(--ink)!important;font-size:13px}
@@ -56,7 +141,10 @@
   @media(max-width:1120px){:root{--side:162px;--gutter:26px}.rail{padding-inline:9px}.identity{gap:7px}.avatar{width:29px;height:29px}td,th{padding-inline:7px}td:first-child,th:first-child{padding-left:12px}.search input{width:100px}}
   @media(max-width:910px){:root{--side:58px}.rail{padding-inline:7px}.rail button{justify-content:center}.rail button span,.rail button b,.rail small,.brand span,#savedAt{display:none}.brand{margin-inline:auto}.avatar{display:none}.actions{gap:5px}.search input{width:78px}}
   @media(max-height:690px){.rail{padding-block:15px}.brand{margin-bottom:17px}.rail button{height:34px}.rail hr{margin-block:12px}.rail-bottom{padding-top:10px}#savedAt{margin-top:8px}.sec{margin-bottom:16px}h1{font-size:22px}.page{padding-top:18px}}
-  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media(max-height:760px){.brand svg{height:68px}.brand{margin-bottom:14px}.rail button{height:34px}.rail hr{margin-block:11px}.rail-bottom{padding-top:6px}}
+  @media(max-height:650px){.rail{padding-block:6px 9px}.brand svg{height:50px}.brand{margin-bottom:9px}.rail button{height:31px}.rail small{margin-bottom:5px}}
+  @media(max-width:910px){.brand svg{width:46px;height:42px}.brand{margin-inline:auto}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}.brand *{animation:none!important}}
   .empty{text-align:center;padding:46px 0;color:var(--ink-4);font-size:13px;}
   .empty b{display:block;font-size:15px;color:var(--ink-2);margin-bottom:6px;font-weight:600;}
 
@@ -105,9 +193,72 @@
   .seg button{border:none;background:transparent;font-family:inherit;font-size:12px;color:var(--ink-3);
     padding:5px 9px;border-radius:6px;cursor:pointer;}
   .seg button.on{background:var(--card);color:var(--navy);font-weight:600;box-shadow:var(--shadow-sm);}
+  #segLayout{background:var(--rail);border:1px solid var(--chip-line);flex:none}
+  #segLayout .on{font-weight:700}
+  #boardWrap.flat .card{background:transparent;border:0;box-shadow:none}
+  #boardWrap.flat{--row-space:3px}
+  html[data-density=compact] #boardWrap.flat{--row-space:2px}
+  html[data-density=relaxed] #boardWrap.flat{--row-space:9px}
+  .flat #tMain th,.flat #tMain td{padding:var(--row-space) 7px;border-radius:0;text-align:left;line-height:20px}
+  .flat #tMain th{padding-block:8px;background:var(--bg);color:var(--ink-3);font-size:12px;border-color:var(--chip-line)}
+  .flat #tMain td{background:transparent;box-shadow:none;font-size:12.5px;border-bottom:1px solid var(--line)}
+  .flat #tMain .day-end td,.flat #tMain td.day,.flat #tMain td.end-slot{border-bottom-color:var(--chip-line)}
+  .flat #tMain .day,.flat #tMain .slot{vertical-align:top;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .flat #tMain .day{font-weight:650;color:var(--ink);padding-left:2px}
+  .flat .day span{font-weight:400;font-size:11px;color:var(--ink-3);margin-left:5px}
+  .flat .day .upcoming{color:var(--navy);font-weight:650}
+  .flat #tMain .slot{color:var(--ink-3);font-size:12px;letter-spacing:-.25px}
+  .flat #tMain tr:hover td:not(.day,.slot),.flat #tMain .expanded td:not(.day,.slot){background:var(--row-hover)}
+  html:not([data-company-bg=off]) .flat #tMain .company-row td.company-cell{background:hsla(var(--hue),65%,var(--accent-lightness),var(--wash));box-shadow:inset 3px 0 var(--accent)}
+  .flat .dead td.day::after,.flat .dead td.slot::after,.flat .expanded td::after{display:none}
+  .flat .dead td.company-cell::after{left:22px}
+  .flat .dead td::after{height:1px}
+  .flat #tMain td.c-status{padding-right:28px}
+  .flat .st{display:flex;align-items:center;gap:6px;max-width:100%;padding:0;background:none;border:none;border-radius:3px;line-height:20px;text-align:left}
+  .flat .st::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+  .flat .st:hover{box-shadow:none;text-decoration:underline;text-underline-offset:3px}
+  .flat .row-menu-btn{height:21px;font-size:15px}
+  .flat .brief,.flat .st span,.flat .toggle-row strong,.flat .toggle-row small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  .flat .brief{display:block;text-align:left;width:100%;line-height:20px}
+  .flat .toggle-row{display:flex;align-items:center;gap:6px;width:100%;text-align:left;line-height:20px}
+  .flat .toggle-row::before{content:'';width:5px;height:5px;flex:none;border:solid var(--ink-3);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 2px}
+  .flat .expanded .toggle-row::before{transform:rotate(45deg)}
+  .flat .toggle-row strong{font-size:13px;color:var(--ink);flex-shrink:0;max-width:74%}
+  .flat .dead .toggle-row strong{color:var(--ink-3)!important}
+  .flat .brief:hover,.flat .toggle-row:hover strong{text-decoration:underline;text-underline-offset:3px}
+  .flat .brief{font-size:12.5px}
+  .flat .summary-text{color:var(--ink-3)}
+  .flat .expanded .brief{color:var(--navy);font-weight:600}
+  .flat .toggle-row small{font-size:11.5px;color:var(--ink-3)}
+  .flat .more-fields{display:grid;gap:9px;margin:10px 0 5px}
+  .flat .more-fields label{display:block;color:var(--ink-4);font-size:11px}
+  .flat .more-fields [data-field]{color:var(--ink-2);font-size:13px;white-space:pre-wrap;cursor:text}
+  .flat .more-fields [data-field]:hover{color:var(--navy)}
+  .flat #tMain .expanded td{vertical-align:top}
+  #boardWrap.minimal{--row-space:1px}
+  html[data-density=compact] #boardWrap.minimal{--row-space:0px}
+  html[data-density=relaxed] #boardWrap.minimal{--row-space:4px}
+  .minimal #tMain th{padding-block:5px;font-size:11.5px;font-weight:500}
+  .minimal #tMain td{border-bottom:0}
+  .minimal #tMain .day-end td,.minimal #tMain td.day,.minimal #tMain td.end-slot{border-bottom:1px solid var(--line)}
+  html:not([data-company-bg=off]) .minimal #tMain .company-row td.company-cell{box-shadow:none;background:none}
+  html:not([data-company-bg=off]) .minimal #tMain .company-row .toggle-row::before{border:0;width:3px;height:12px;border-radius:2px;background:var(--accent);transform:none}
+  .minimal .toggle-row strong{color:var(--ink);font-weight:600}
+  .minimal .st{font-weight:550;font-size:12px}
+  .minimal .st::before{display:none}
+  .minimal .row-menu-btn{opacity:0}
+  .minimal .row-menu-btn:focus-visible,.minimal tr:hover .row-menu-btn{opacity:1}
+  .minimal .expanded .more-fields{margin-top:6px;gap:5px}
+  .minimal #tMain .expanded td.c-status{padding-right:25px}
+  .minimal .expanded .row-menu-btn{top:12px}
+  @media(max-height:680px){
+    html[data-density=normal] #boardWrap.minimal{--row-space:0px}
+    .minimal #tMain th{padding-block:2px}
+  }
+  @media(max-width:1160px){.actions{gap:5px}.actions .btn{padding-inline:8px}.search input{width:75px}#segLayout button{padding-inline:7px}.sec{gap:8px}}
   .switch{width:38px;height:22px;border-radius:11px;background:var(--chip-line);position:relative;cursor:pointer;transition:.18s;flex:none;}
   .switch::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
-  .switch.on{background:#147562;}
+  .switch.on{background:var(--action)}.switch.on::after{background:var(--on-action)}
   .switch.on::after{left:18px;}
   .drawer .hint{font-size:11.5px;color:var(--ink-4);line-height:1.6;margin-top:6px;word-break:break-all;}
   .drawer .btn{margin-top:8px;width:100%;text-align:center;}
@@ -123,7 +274,34 @@
 </head>
 <body>
 <aside class="rail" aria-label="导航">
-  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#147562"/><path d="M6 16 30 7 21 30l-5-10Z" fill="#fff"/><path d="m16 20 14-13-17 11 1 8Z" fill="#8cdac5"/></svg><span>面试手记</span></div>
+  <div class="brand">
+    <svg viewBox="0 0 202 104" aria-hidden="true">
+      <defs>
+        <linearGradient id="scales" x1="0" y1="0" x2="1" y2=".3"><stop stop-color="var(--fin)"/><stop offset="1" stop-color="var(--scale)"/></linearGradient>
+        <path id="ripple" d="M-128 58 C-70 29 -43 113 12 75 S77 39 127 61 S192 74 222 49 S280 34 330 59" fill="none" stroke="var(--wave)" stroke-width="1"/>
+        <path id="spark" d="M0-9Q0 0 9 0Q0 0 0 9Q0 0-9 0Q0 0 0-9"/>
+      </defs>
+      <circle cx="115" cy="51" r="39" fill="var(--glow)"/>
+      <g fill="none" stroke="var(--wave)" opacity=".27" stroke-width=".7"><circle cx="115" cy="51" r="45"/><circle cx="115" cy="51" r="51" stroke-dasharray="1 5"/></g>
+      <g class="ripples"><use href="#ripple" y="-5"/><use href="#ripple"/><use href="#ripple" y="5"/><use href="#ripple" y="10"/><use href="#ripple" y="15"/><use href="#ripple" y="20"/></g>
+      <g class="starlight">
+        <use href="#spark" transform="translate(32 24) scale(1.15)"/>
+        <use href="#spark" transform="translate(177 78) scale(.8)"/>
+        <use href="#spark" transform="translate(62 15) scale(.45)"/>
+        <circle cx="176" cy="27" r="3.2"/><circle cx="184" cy="15" r="2"/>
+      </g>
+      <g transform="translate(-17 -10) scale(1.17)">
+      <g id="fish">
+        <path fill="var(--fin)" d="M81 61Q61 48 43 48Q59 59 53 88Q71 78 81 61M92 44Q87 29 111 23L126 34Z"/>
+        <path fill="url(#scales)" d="M77 61Q102 10 159 40Q125 96 77 61Z"/>
+        <path fill="var(--belly)" d="M77 61Q126 71 159 40Q125 96 77 61Z"/>
+        <path d="M120 30Q112 54 131 70" fill="none" stroke="#24375c" stroke-width="2.6"/>
+        <circle cx="140" cy="42" r="3.7" fill="#151d38"/><circle cx="141" cy="40.8" r="1.2" fill="white"/>
+      </g>
+      </g>
+    </svg>
+    <span>菜鱼面试小助手</span>
+  </div>
   <small>工作区</small><nav id="stats"></nav>
   <div class="rail-bottom">
     <button id="btnMore" title="数据管理" data-icon="folder"><span>数据管理</span></button>
@@ -139,22 +317,37 @@
       <p id="summary" role="status"></p>
     </div>
     <div class="actions">
+      <div class="seg" id="segLayout" role="group" aria-label="列表视图">
+        <button data-v="minimal" title="只看时间、公司、轮次和结果">极简</button><button data-v="overview">总览</button><button data-v="detail">明细</button>
+      </div>
       <div class="search" id="searchBox" data-icon="search">
         <input id="q" type="text" aria-label="搜索面试记录" placeholder="搜索面试" spellcheck="false">
         <button class="x" id="qClear" aria-label="清空搜索">✕</button><kbd>⌘F</kbd>
       </div>
-      <button class="btn" id="sortDate" data-icon="sort">最近优先</button>
+      <button class="btn" id="filterToggle" data-icon="filter" aria-controls="filters" aria-expanded="false">筛选</button>
+      <button class="btn" id="sortDate" data-icon="sort">最早优先</button>
       <button class="btn primary" id="btnAdd" title="新增面试 ⌘N" data-icon="plus">新增面试</button>
       <button class="btn primary" id="btnAddPlan" data-icon="plus" hidden>新增待办</button>
     </div>
   </header>
 
+  <section id="filters" aria-label="面试筛选" hidden>
+    <div class="choices"><span>公司</span><div id="companyFilter" role="group" aria-label="公司多选"></div></div>
+    <div class="choices"><span>轮次</span><div id="roundFilter" role="group" aria-label="轮次多选"></div></div>
+    <div class="choices"><span>状态</span><div id="scopeFilter" role="group" aria-label="状态多选"></div></div>
+    <label>开始日期<input id="fromFilter" type="date"></label>
+    <label>结束日期<input id="toFilter" type="date"></label>
+    <button id="resetFilters">全部重置</button>
+    <div id="criteria">已面包含待反馈、通过、未通过和谈薪 / Offer。公司按名称去重，日期含首尾两天。</div>
+  </section>
+  <div id="activeFilters" hidden><span id="filterSummary"></span><button id="clearConditions">清除筛选</button></div>
+  <nav id="agenda" aria-label="面试跟进"></nav>
   <div class="board-wrap" id="boardWrap">
     <svg class="arrows" id="arrows"></svg>
     <div class="card">
       <table id="tMain">
-        <colgroup><col style="width:23%"><col style="width:17%"><col style="width:15%"><col style="width:28%"><col style="width:17%"></colgroup>
-        <thead><tr><th>公司 / 部门</th><th>面试时间</th><th>轮次 / 业务</th><th>面试记录</th><th>结果 / 反馈</th></tr></thead>
+        <colgroup></colgroup>
+        <thead></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -173,6 +366,21 @@
   </div>
 
 </main>
+<div id="composer" role="dialog" aria-modal="true" aria-labelledby="entryTitle" hidden>
+  <form id="entryForm" autocomplete="off">
+    <h2 class="wide" id="entryTitle">新增面试</h2>
+    <label class="wide">公司<input name="company" placeholder="输入或选择公司" list="knownCompanies" required></label>
+    <datalist id="knownCompanies"></datalist>
+    <label>日期<input name="date" type="date" required></label>
+    <label>开始时间<input name="time" type="time"></label>
+    <label>部门<input name="department" placeholder="选填"></label>
+    <label>业务<input name="business" placeholder="选填"></label>
+    <label>轮次<input name="round" placeholder="例如 2·技术面"></label>
+    <label>状态<select name="status"></select></label>
+    <div class="wide" id="entryError" role="alert" hidden></div>
+    <footer class="wide"><button type="button" class="btn" id="cancelEntry">取消</button><button class="btn primary" type="submit">保存面试</button></footer>
+  </form>
+</div>
 
 <div class="popover" id="pop"></div>
 <div class="toast" id="toast" role="status"></div>
@@ -188,7 +396,7 @@
       <div class="set-label">外观</div>
       <div class="set-row"><span>主题</span>
         <div class="seg" id="segTheme">
-          <button data-v="auto">跟随系统</button><button data-v="light">浅色</button><button data-v="dark">深色</button>
+          <button data-v="dark">深海</button><button data-v="light">白天</button><button data-v="auto">跟随系统</button>
         </div>
       </div>
       <div class="set-row"><span>表格密度</span>
@@ -196,6 +404,12 @@
           <button data-v="compact">紧凑</button><button data-v="normal">标准</button><button data-v="relaxed">宽松</button>
         </div>
       </div>
+      <div class="set-row"><span>公司底色</span>
+        <div class="seg" id="segCompany" role="group" aria-label="公司底色">
+          <button data-v="off">关闭</button><button data-v="soft">柔和</button><button data-v="bold">鲜明</button>
+        </div>
+      </div>
+      <div class="hint">同一公司的面试和待办使用相同底色。</div>
     </div>
 
     <div class="set-group">
@@ -218,7 +432,7 @@
 
     <div class="set-group">
       <div class="set-label">关于</div>
-      <div class="hint">面试记录小助手 1.2 · 本地应用<br>数据只存在这台 Mac 上，不联网、不上传。</div>
+      <div class="hint">菜鱼面试小助手 · macOS<br>数据保存在本机，不联网、不上传。</div>
     </div>
   </div>
 </aside>
@@ -229,7 +443,7 @@
    ========================================================= */
 const DEMO = {
   meta:{ asOf:"11月13日", source:"面试记录.csv", savedAt:"" },
-  settings:{ theme:"auto", density:"normal", showArrows:true, showDayTag:true, toneByStatus:true },
+  settings:{ theme:"dark", density:"normal", showArrows:true, showDayTag:true, toneByStatus:true },
   groups:{},
   rows:[
     {d:"2026-11-03",t:"21:00-22:00",co:"橙果科技",dept:"电商中台",deptHot:true,biz:"c++/java\n广告引擎",rn:"1",sep:"·",stage:"部门老大",algo:"手写哈希表",algoKind:"q",content:"brpc",status:"一面过",note:"代码可以、表达欠缺",strike:true,tone:"auto"},
@@ -267,8 +481,9 @@ const DEMO = {
 
 const KEY = "interview-board-v3";
 let state = null;
-const view = { q:"", cat:null, recent:true };
+const view = { q:"", cat:null, recent:false, follow:"", expanded:null };
 const icons = {
+  filter:"M3 5h18M6 12h12M9 19h6",
   grid:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   list:"M9 5h12M9 12h12M9 19h12M3 5l1 1 2-2M3 12l1 1 2-2M3 19l1 1 2-2",
   clock:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2",
@@ -302,6 +517,14 @@ function load(){
   state = normalize(raw || clone(DEMO));
 }
 
+function interviewRow(values){
+  return Object.assign({
+    d:todayISO(),t:"",co:"",dept:"",deptHot:false,biz:"",rn:"1",sep:"·",stage:"",
+    algo:"—",algoKind:"plain",content:"",status:"待面试",note:"",strike:false,tone:"auto",
+    linkOff:false,linkGroup:"",id:uid()
+  },values);
+}
+
 function normalize(s){
   s.meta = Object.assign({asOf:"", source:"面试记录.csv", savedAt:"", styleV:0}, s.meta||{});
   // 一次性把旧数据升级到新配色（部门标红、重点公司深蓝），不动用户改过的文字
@@ -316,13 +539,9 @@ function normalize(s){
     });
     s.meta.styleV = 2;
   }
-  s.settings = Object.assign({theme:"auto", density:"normal", showArrows:true, showDayTag:true, toneByStatus:true}, s.settings||{});
+  s.settings = Object.assign({theme:"dark", density:"normal", layout:"overview", companyBg:"soft", showArrows:true, showDayTag:true, toneByStatus:true}, s.settings||{});
   s.groups = s.groups || {};
-  s.rows = (s.rows||[]).map(r=>Object.assign({
-    d:"2026-01-01",t:"",co:"",dept:"",deptHot:false,biz:"",rn:"1",sep:"·",stage:"同事",
-    algo:"—",algoKind:"plain",content:"—",status:"待面试",note:"",strike:false,tone:"auto",
-    linkOff:false, linkGroup:"", id:uid()
-  }, r));
+  s.rows = (s.rows||[]).map(interviewRow);
   s.plan = (s.plan||[]).map(r=>Object.assign({reg:"",due:"—",co:"",dept:"",type:"笔试",expect:"—",id:uid()}, r));
   return s;
 }
@@ -369,10 +588,10 @@ function isDark(){
   return darkQuery.matches;
 }
 const PALETTE = {
-  light:{pass:"#167354",pending:"#985d19",hr:"#7352a6",offer:"#7751ac",dead:"#697879",plain:"#263c38",
-    green:"#21785e",blue:"#376894",black:"#1c3330",gray:"#71817d",red:"#b04b48",navy:"#294d65"},
-  dark:{pass:"#80d6af",pending:"#f5c38a",hr:"#cbb3fb",offer:"#cbb3fb",dead:"#a0b4b1",plain:"#e6f1ee",
-    green:"#80d6af",blue:"#96c3ef",black:"#e6f1ee",gray:"#99adaa",red:"#f29d97",navy:"#a2c7f1"}
+  light:{pass:"#067164",pending:"#955220",hr:"#634c9a",offer:"#744ba6",dead:"#536582",plain:"#263857",
+    green:"#12675e",blue:"#2b5794",black:"#192849",gray:"#536887",red:"#b24351",navy:"#27467c"},
+  dark:{pass:"#83edda",pending:"#ffbf8e",hr:"#cbb3fb",offer:"#d4baff",dead:"#b1bddc",plain:"#f6f7ff",
+    green:"#94efda",blue:"#9cd4ff",black:"#f6f7ff",gray:"#adbbd5",red:"#ff9ea9",navy:"#c1caff"}
 };
 function pal(){ return isDark() ? PALETTE.dark : PALETTE.light; }
 
@@ -384,8 +603,10 @@ function applyTheme(){
   }
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   document.documentElement.dataset.density = state.settings.density || "normal";
+  document.documentElement.dataset.companyBg = state.settings.companyBg;
   const btn = document.getElementById("btnTheme");
-  btn.innerHTML = icon(dark ? "sun" : "moon") + "<span>" + (dark ? "浅色模式" : "深色模式") + "</span>";
+  btn.title = dark ? "切换到白天模式" : "切换到深海模式";
+  btn.innerHTML = icon(dark ? "sun" : "moon") + "<span>" + (dark ? "白天模式" : "深海模式") + "</span>";
 }
 
 /* =========================================================
@@ -420,17 +641,18 @@ function shiftISO(iso, days){
 }
 
 const PEND = /待面试|待约/;
-const FAIL = /挂|未通过|拒/i;
+const FAIL = /挂|未通过|没通过|未过|没过|不通过|拒|淘汰|失败/;
 const DROP = /不面了|放弃|不去了/;
 
 function classify(r){
   const s = r.status || "";
   if (DROP.test(s)) return "drop";
   if (FAIL.test(s)) return "fail";
+  if (/待反馈|等反馈|待结果|等结果/.test(s)) return "feedback";
   if (/谈薪|offer/i.test(s)) return "offer";
   if (/约面/.test(s)) return "hr";
   if (PEND.test(s)) return "pending";
-  if (/通过|过/.test(s)) return "pass";
+  if (/通过|面过|轮过|^过$/.test(s)) return "pass";
   return "neutral";
 }
 function statusColor(kind){
@@ -438,6 +660,7 @@ function statusColor(kind){
   switch(kind){
     case "pass": return p.pass;
     case "pending": return p.pending;
+    case "feedback": return p.blue;
     case "hr": return p.hr;
     case "offer": return p.offer;
     case "fail": case "drop": return p.dead;
@@ -460,11 +683,12 @@ function toneOf(r, all){
 }
 
 function sorted(rows){
-  return rows.slice().sort((a,b)=> (a.d+a.t).localeCompare(b.d+b.t));
+  return rows.slice().sort((left,right)=>left.d.localeCompare(right.d) || left.t.localeCompare(right.t,"zh-CN",{numeric:true}));
 }
 
 /* ---------- 连线分组 ---------- */
-const ACCENTS = ["#5e9e8e","#9684bb","#7294c2","#c89362","#548b94","#b98091"];
+const ACCENTS = ["#087d70","#8053bc","#316dc2","#bb631c","#22778b","#bb4c78"];
+const DARK_ACCENTS = ["#59cbb4","#bf9af5","#83b4ff","#efac74","#65c2df","#f692b8"];
 let groupAccent = new Map();
 
 function baseKey(r){ return r.co + "||" + (r.dept||"").replace(/\s+/g,""); }
@@ -480,7 +704,8 @@ function buildAccent(rows){
   order.forEach(k=>{
     if (rows.filter(x=>groupKeyOf(x)===k).length > 1){
       const st = groupStyle(k);
-      map.set(k, st.color || ACCENTS[i % ACCENTS.length]);
+      const palette = isDark() ? DARK_ACCENTS : ACCENTS;
+      map.set(k, st.color || palette[i % palette.length]);
       i++;
     }
   });
@@ -497,9 +722,66 @@ const CATS = {
   offer:{test:(row)=> classify(row)==="offer"},
   progress:{test:(row,all)=>all.some(record=>record.co===row.co && ["pass","offer"].includes(classify(record)))}
 };
-function visibleRows(){
-  let rows = state.rows;
-  if (view.cat && CATS[view.cat]) rows = rows.filter(r=>CATS[view.cat].test(r, state.rows));
+const filterToggle = document.getElementById("filterToggle");
+const filters = document.getElementById("filters");
+const companyFilter = document.getElementById("companyFilter");
+const roundFilter = document.getElementById("roundFilter");
+const scopeFilter = document.getElementById("scopeFilter");
+const fromFilter = document.getElementById("fromFilter");
+const toFilter = document.getElementById("toFilter");
+const selections = new Map([companyFilter,roundFilter,scopeFilter].map(control=>[control,new Set()]));
+const statusOptions = {pending:"待进行",feedback:"待反馈",pass:"已通过",fail:"未通过",offer:"谈薪 / Offer",drop:"已放弃",neutral:"其他状态"};
+const presets = {completed:["feedback","pass","fail","offer"],open:["pending","feedback","pass","offer","neutral"]};
+
+function fillOptions(control,field){
+  const selected = selections.get(control);
+  let options = Object.entries(statusOptions);
+  if (field){
+    const values = new Set(state.rows.map(row=>String(row[field]||"").trim()).filter(Boolean));
+    selected.forEach(value=>values.add(value));
+    options = [...values].sort((left,right)=>left.localeCompare(right,"zh-CN",{numeric:true}))
+      .map(value=>[value,field==="rn" && /^\d+$/.test(value) ? `第 ${value} 轮` : value]);
+  }
+  control.innerHTML = [["","全部"],...options].map(([value,label])=>
+    `<button data-value="${esc(value)}" aria-pressed="${value ? selected.has(value) : !selected.size}">${esc(label)}</button>`).join("");
+  if (!field) control.insertAdjacentHTML("beforeend",'<button data-preset="completed">仅已面</button><button data-preset="open">隐藏未通过和放弃</button>');
+}
+
+for (const [control,selected] of selections){
+  control.addEventListener("click",event=>{
+    const button = event.target.closest("button");
+    if (!button) return;
+    const {value,preset} = button.dataset;
+    if (!value) selected.clear();
+    else if (selected.has(value)) selected.delete(value);
+    else selected.add(value);
+    if (preset) presets[preset].forEach(item=>selected.add(item));
+    if (control===scopeFilter) view.cat = null;
+    view.follow = "";
+    control.querySelectorAll("[data-value]").forEach(option=>{
+      const key = option.dataset.value;
+      option.setAttribute("aria-pressed",String(key ? selected.has(key) : !selected.size));
+    });
+    renderStats(); renderMain(); requestAnimationFrame(drawArrows);
+  });
+}
+
+function completed(row){
+  return presets.completed.includes(classify(row));
+}
+
+function filteredRows(){
+  const companies = selections.get(companyFilter);
+  const rounds = selections.get(roundFilter);
+  const statuses = selections.get(scopeFilter);
+  let rows = state.rows.filter(row=>{
+    if (companies.size && !companies.has(row.co.trim())) return false;
+    if (rounds.size && !rounds.has(String(row.rn).trim())) return false;
+    if (fromFilter.value && row.d<fromFilter.value) return false;
+    if (toFilter.value && row.d>toFilter.value) return false;
+    const kind = classify(row);
+    return !statuses.size || statuses.has(kind==="hr" ? "pending" : kind);
+  });
   const q = view.q.trim().toLowerCase();
   if (q){
     rows = rows.filter(r=>[r.co,r.dept,r.biz,r.content,r.status,r.note,r.algo,r.stage,r.d,dateParts(r.d).label,r.t,rawValue(r,"round")]
@@ -508,11 +790,60 @@ function visibleRows(){
   return rows;
 }
 
+function visibleRows(){
+  const rows = filteredRows();
+  const category = CATS[view.cat];
+  return category ? rows.filter(row=>category.test(row,state.rows)) : rows;
+}
+
+function updateFilterSummary(){
+  const labels = [...filters.querySelectorAll('button[data-value][aria-pressed="true"]')]
+    .filter(button=>button.dataset.value).map(button=>button.textContent);
+  if (fromFilter.value || toFilter.value) labels.push(`${fromFilter.value || "不限"} 至 ${toFilter.value || "不限"}`);
+  const summary = document.getElementById("filterSummary");
+  summary.textContent = summary.title = labels.join(" · ");
+  document.getElementById("activeFilters").hidden = !filters.hidden || !labels.length || view.cat==="plan";
+}
+
+function showFilters(open){
+  filters.hidden = !open;
+  filterToggle.setAttribute("aria-expanded",String(open));
+  updateFilterSummary();
+  requestAnimationFrame(drawArrows);
+}
+document.getElementById("clearConditions").onclick = ()=>{
+  selections.forEach(selected=>selected.clear());
+  fromFilter.value = toFilter.value = "";
+  render();
+};
+filterToggle.onclick = ()=>showFilters(filters.hidden);
+filters.addEventListener("change",event=>{
+  view.follow = "";
+  if (fromFilter.value && toFilter.value && fromFilter.value>toFilter.value){
+    event.target.value = "";
+    toast("开始日期不能晚于结束日期");
+  }
+  renderStats(); renderMain(); requestAnimationFrame(drawArrows);
+});
+document.getElementById("resetFilters").onclick = ()=>{ clearFilters(); render(); };
+
 /* =========================================================
    渲染
    ========================================================= */
+const companyHues = new Map();
+function companyHue(name){
+  const key = name.trim();
+  if (!key) return "";
+  if (!companyHues.has(key)) companyHues.set(key, (206 + companyHues.size * 137.508) % 360);
+  return `--hue:${companyHues.get(key).toFixed(1)}`;
+}
+
 function render(){
   applyTheme();
+  for (const row of [...state.rows,...state.plan]) companyHue(row.co);
+  fillOptions(companyFilter,"co");
+  fillOptions(roundFilter,"rn");
+  fillOptions(scopeFilter);
   renderStats();
   renderMain();
   renderPlan();
@@ -524,12 +855,17 @@ function render(){
 }
 
 function renderStats(){
+  updateFilterSummary();
+  const rows = filteredRows();
+  const activeCount = [...selections.values()].reduce((total,selected)=>total+selected.size,0) + [fromFilter,toFilter].filter(control=>control.value).length;
+  filterToggle.classList.toggle("active",activeCount>0);
+  filterToggle.lastChild.textContent = activeCount ? `筛选 ${activeCount}` : "筛选";
   const counts = {};
   for (const [key,category] of Object.entries(CATS)){
-    counts[key] = state.rows.filter(row=>category.test(row,state.rows)).length;
+    counts[key] = rows.filter(row=>category.test(row,state.rows)).length;
   }
   const sections = [
-    ["", "全部面试", "grid", state.rows.length], ["plan", "待办事项", "list", state.plan.length],
+    ["", "全部面试", "grid", rows.length], ["plan", "待办事项", "list", state.plan.length],
     ["pending", "待进行", "clock", counts.pending], ["pass", "已通过", "check", counts.pass],
     ["offer", "谈薪 / Offer", "award", counts.offer], ["fail", "未通过", "archive", counts.fail],
     ["progress", "通过公司全程", "folder", counts.progress]
@@ -540,41 +876,153 @@ function renderStats(){
     (index===2 ? '<hr><small>面试进度</small>' : '') +
     `<button title="${label}" class="stat ${current===key?'active':''}" aria-pressed="${current===key}" data-cat="${key}">${icon(symbol)}<span>${label}</span><b>${count}</b></button>`).join("");
   document.getElementById("sectionTitle").textContent = sections.find(section=>section[0]===current)[1];
-  for (const id of ["boardWrap","btnAdd","sortDate","searchBox"]) document.getElementById(id).hidden = planning;
+  for (const id of ["boardWrap","btnAdd","sortDate","searchBox","filterToggle","segLayout"]) document.getElementById(id).hidden = planning;
   document.getElementById("planCard").hidden = document.getElementById("btnAddPlan").hidden = !planning;
 }
 
+const agenda = document.getElementById("agenda");
+function locateRow(id){
+  const target = document.querySelector(`#tMain tr[data-id="${id}"]`);
+  if (!target) return;
+  target.scrollIntoView({block:"center"});
+  target.classList.add("located");
+  setTimeout(()=>target.classList.remove("located"),2200);
+}
+
+function renderAgenda(rows){
+  agenda.replaceChildren();
+  if (view.cat==="plan") return rows;
+  const today = todayISO();
+  const now = new Date();
+  const minutes = now.getHours()*60+now.getMinutes();
+  const groups = {feedback:[],review:[]};
+  let next;
+  for (const row of rows){
+    const kind = classify(row);
+    if (kind==="feedback") groups.feedback.push(row);
+    if (kind!=="pending" || /待约/.test(row.status)) continue;
+    if (row.d<today){ groups.review.push(row); continue; }
+    const time = /^(\d{1,2})[:：](\d{2})/.exec(row.t.trim());
+    if (!time || +time[1]>23 || +time[2]>59) continue;
+    if (row.d===today && +time[1]*60 + +time[2]<minutes) continue;
+    next ||= row;
+  }
+  if (next && !view.follow){
+    const day = next.d===today ? "今天" : next.d===shiftISO(today,1) ? "明天" : dateParts(next.d).label;
+    const button = document.createElement("button");
+    button.className = "next";
+    button.innerHTML = `${icon("clock")}<b>下一场</b><span>${day} ${esc(next.t)}　${esc(next.co)}</span> →`;
+    button.onclick = ()=>locateRow(next.id);
+    agenda.appendChild(button);
+  }
+  for (const [key,label] of [["feedback","待反馈"],["review","日期已过 · 待更新"]]){
+    if (!groups[key].length && view.follow!==key) continue;
+    const button = document.createElement("button");
+    const active = view.follow===key;
+    button.setAttribute("aria-pressed",String(active));
+    button.innerHTML = `${label} <b>${groups[key].length}</b>${active ? " ×" : ""}`;
+    button.onclick = ()=>{ view.follow = active ? "" : key; renderMain(); requestAnimationFrame(drawArrows); };
+    agenda.appendChild(button);
+  }
+  return groups[view.follow] || rows;
+}
+
+function groupSpans(rows,keyOf){
+  const spans = Array(rows.length).fill(0);
+  let start = 0;
+  rows.forEach((row,index)=>{
+    if (index && keyOf(row)!==keyOf(rows[start])) start = index;
+    spans[start]++;
+  });
+  return spans;
+}
+
+function extraFields(row,fields){
+  return `<div class="more-fields">${fields.map(([field,label])=>{
+    const value = rawValue(row,field);
+    return `<div><label>${label}</label><div data-field="${field}">${fmt(value)||"点击填写"}</div></div>`;
+  }).join("")}</div>`;
+}
+
+function overviewRows(rows,today,tomorrow,minimal){
+  const days = groupSpans(rows,row=>row.d);
+  const slots = groupSpans(rows,row=>row.t.trim() ? row.d+"|"+row.t.trim() : row.id);
+  const crossYear = rows.some(row=>row.d.slice(0,4)!==today.slice(0,4));
+  return rows.map((row,index)=>{
+    const kind = classify(row);
+    const expanded = view.expanded===row.id;
+    const tag = state.settings.showDayTag && (row.d===today || row.d===tomorrow);
+    const date = row.d.slice(crossYear ? 2 : 5).replaceAll("-","/");
+    const weekday = tag ? (row.d===today ? "今天" : "明天") : dateParts(row.d).wd;
+    const dayEnd = rows[index+1]?.d!==row.d;
+    const slotEnd = rows[index+slots[index]]?.d!==row.d;
+    const classes = [row.co.trim() && "company-row",["fail","drop"].includes(kind) && "dead",dayEnd && "day-end",expanded && "expanded"].filter(Boolean).join(" ");
+    const notes = [row.note,row.content,row.algo,row.biz].filter(text=>text && text!=="—");
+    const brief = notes.find(text=>text.toLowerCase().includes(view.q.trim().toLowerCase())) || notes[0] || "—";
+    const round = row.stage ? rawValue(row,"round") : (/^\d+$/.test(row.rn) ? `第 ${row.rn} 轮` : row.rn);
+    const recordFields = [["content","面试内容"],["algo","算法题"],["note","反馈备注"]];
+    const companyFields = [["co","公司"],["dept","部门"],["biz","业务"]];
+    if (minimal) companyFields.push(...recordFields);
+    return `<tr data-id="${row.id}" class="${classes}" style="${companyHue(row.co)}">
+      ${days[index] ? `<td class="day" rowspan="${days[index]}" title="${esc(row.d)}">${esc(date)}<span class="${tag?'upcoming':''}">${weekday}</span></td>` : ""}
+      ${slots[index] ? `<td class="slot ${slotEnd?'end-slot':''}" rowspan="${slots[index]}" title="${esc(row.t)}">${esc(row.t)||"—"}</td>` : ""}
+      <td class="company-cell"><button class="toggle-row" aria-expanded="${expanded}" title="${expanded?'收起':'展开'} · ${esc(row.co)} ${esc(row.dept)}"><strong style="color:${minimal?'var(--ink)':toneColor(toneOf(row,state.rows))}">${esc(row.co)||"未命名"}</strong><small>${esc(row.dept)}</small></button>
+        ${expanded ? extraFields(row,companyFields) : ""}</td>
+      <td><button class="brief" data-expand title="${esc(round)}">${esc(round)||"—"}</button>
+        ${expanded ? extraFields(row,[["d","日期"],["t","时间"],["round","轮次"]]) : ""}</td>
+      ${minimal ? "" : `<td><button class="brief summary-text" data-expand title="${esc(brief)}">${fmt(brief.replace(/\n/g," "))}</button>
+        ${expanded ? extraFields(row,recordFields) : ""}</td>`}
+      <td class="c-status" data-field="status"><button class="st ${row.strike?'s-strike':''}" style="color:${statusColor(kind)}"><span>${esc(row.status)||"设置结果"}</span></button><button class="row-menu-btn" title="更多操作">⋯</button></td>
+    </tr>`;
+  }).join("");
+}
+
 function renderMain(){
-  const rows = sorted(visibleRows());
+  const rows = renderAgenda(sorted(visibleRows()));
   const companies = new Set(rows.map(row=>row.co.trim()).filter(Boolean));
   const summary = document.getElementById("summary");
   summary.textContent = view.cat === "plan" ? state.plan.length + " 项待办"
-    : (view.q.trim() ? "找到 " : "") + rows.length + " 场面试 · " + companies.size + " 家公司";
+    : `${rows.length} 条记录 · 已面 ${rows.filter(completed).length} 场 · ${companies.size} 家公司`;
   if (view.recent) rows.reverse();
-  groupAccent = state.settings.showArrows ? buildAccent(rows.filter(row=>!row.linkOff)) : new Map();
-  const body = document.querySelector("#tMain tbody");
+  const minimal = state.settings.layout==="minimal";
+  groupAccent = !minimal && state.settings.showArrows ? buildAccent(rows.filter(row=>!row.linkOff)) : new Map();
+  document.querySelector(".page").classList.toggle("linked",view.cat!=="plan" && groupAccent.size>0);
+  const overview = minimal || state.settings.layout==="overview";
+  document.getElementById("boardWrap").classList.toggle("minimal",minimal);
+  document.getElementById("boardWrap").classList.toggle("flat",overview);
+  const table = document.getElementById("tMain");
+  const columns = minimal ? [["日期","105px"],["时间","15%"],["公司 / 部门","auto"],["轮次","20%"],["结果","19%"]]
+    : overview ? [["日期","100px"],["时间","105px"],["公司 / 部门","24%"],["轮次","13%"],["摘要","auto"],["结果","16%"]]
+    : [["公司 / 部门","23%"],["面试时间","17%"],["轮次 / 业务","15%"],["面试记录","28%"],["结果 / 反馈","17%"]];
+  table.querySelector("colgroup").innerHTML = columns.map(([,width])=>`<col style="width:${width}">`).join("");
+  table.tHead.innerHTML = `<tr>${columns.map(([label])=>`<th>${label}</th>`).join("")}</tr>`;
+  const body = table.tBodies[0];
   if (!rows.length){
-    body.innerHTML = `<tr><td colspan="5"><div class="empty"><b>${state.rows.length ? "没有匹配的面试" : "还没有面试记录"}</b>
-      ${state.rows.length ? "换个关键词，或从左侧查看全部面试" : "点击「新增面试」记录第一场面试"}</div></td></tr>`;
+    body.innerHTML = `<tr><td colspan="${columns.length}"><div class="empty"><b>${state.rows.length ? "没有匹配的面试" : "还没有面试记录"}</b>
+      <button class="btn" id="emptyAction">${state.rows.length ? "清除条件，查看全部" : "新增第一场面试"}</button></div></td></tr>`;
+    document.getElementById("emptyAction").onclick = ()=>{
+      if (!state.rows.length) document.getElementById("btnAdd").click();
+      else { clearFilters(); render(); }
+    };
     return;
   }
   const today = todayISO(), tomorrow = shiftISO(today, 1);
-  const colors = [pal().blue,pal().green,pal().hr,pal().pending,pal().navy];
+  if (overview){ body.innerHTML = overviewRows(rows,today,tomorrow,minimal); return; }
   body.innerHTML = rows.map(row=>{
     const parts = dateParts(row.d);
     const kind = classify(row);
     const coColor = toneColor(toneOf(row,state.rows));
     const avatar = Array.from(row.co.trim())[0] || "·";
-    const tint = colors[avatar.codePointAt(0)%colors.length];
-    const tag = state.settings.showDayTag && (row.d===today || row.d===tomorrow) ? (row.d===today ? "今天" : "明天") : parts.wd;
-    return `<tr data-id="${row.id}" class="${kind==='fail'||kind==='drop'?'dead':''}" style="--tone:${tint}">
+    const upcoming = state.settings.showDayTag && (row.d===today || row.d===tomorrow);
+    const tag = upcoming ? (row.d===today ? "今天" : "明天") : parts.wd;
+    return `<tr data-id="${row.id}" class="${row.co.trim()?'company-row':''} ${kind==='fail'||kind==='drop'?'dead':''}" style="${companyHue(row.co)}">
       <td><div class="identity"><span class="avatar" aria-hidden="true">${esc(avatar)}</span><div>
         <div class="c-co" data-field="co" style="color:${coColor}">${esc(row.co)||"未命名"}</div>
         <div class="muted ${row.deptHot?'hot':''}" data-field="dept">${fmt(row.dept)||"添加部门"}</div>
       </div></div></td>
-      <td><div class="c-date" data-field="d"><b>${esc(parts.label)}</b><span class="today">${tag}</span></div>
+      <td><div class="c-date" data-field="d"><b>${esc(parts.label)}</b><span class="today ${upcoming?'upcoming':''}">${tag}</span></div>
         <div class="c-time" data-field="t">${esc(row.t)||"添加时间"}</div></td>
-      <td><div data-field="round">${esc(rawValue(row,"round"))}</div><div class="muted" data-field="biz">${fmt(row.biz)||"添加业务"}</div></td>
+      <td><div data-field="round">${!row.stage && /^\d+$/.test(row.rn) ? `第 ${row.rn} 轮` : esc(rawValue(row,"round"))}</div><div class="muted" data-field="biz">${fmt(row.biz)||"添加业务"}</div></td>
       <td><div class="c-content" data-field="content" title="${esc(row.content)}">${fmt(row.content)||"添加记录"}</div>
         <div class="muted c-algo" data-field="algo">${fmt(row.algo)||"—"}</div></td>
       <td class="c-status" data-field="status">
@@ -593,7 +1041,7 @@ function renderPlan(){
     const tColor = /笔试/.test(p.type) ? pal().blue
       : /约面|信息收集/.test(p.type) ? pal().pending
       : /HR/.test(p.type) ? pal().hr : pal().plain;
-    return `<tr data-id="${p.id}">
+    return `<tr data-id="${p.id}" class="${p.co.trim()?'company-row':''}" style="${companyHue(p.co)}">
       <td class="c-date" data-field="reg"><b>${esc(p.reg)}</b></td>
       <td class="c-time" data-field="due">${esc(p.due)}</td>
       <td class="c-co" data-field="co" style="color:${pal().blue}">${esc(p.co)}</td>
@@ -610,10 +1058,10 @@ function drawArrows(){
   const wrap = document.getElementById("boardWrap");
   const rows = [...document.querySelectorAll("#tMain tbody tr[data-id]")];
   svg.innerHTML = "";
-  if (view.cat==="plan" || !state.settings.showArrows || !rows.length){ svg.setAttribute("height", 0); return; }
+  if (view.cat==="plan" || !groupAccent.size || !rows.length){ svg.setAttribute("height", 0); return; }
 
   const wrapRect = wrap.getBoundingClientRect();
-  svg.setAttribute("height", wrap.scrollHeight);
+  svg.setAttribute("height", wrapRect.height);
 
   const map = new Map();
   rows.forEach(tr=>{
@@ -628,16 +1076,22 @@ function drawArrows(){
   const defs = document.createElementNS(NS,"defs");
   svg.appendChild(defs);
   const used = new Set();
+  const laneEnds = [];
 
   map.forEach((trs, k)=>{
     if (trs.length < 2) return;
     const style = groupStyle(k);
     const color = groupAccent.get(k) || ACCENTS[0];
     const ys = trs.map(tr=>{
-      const r = tr.getBoundingClientRect();
+      const r = (tr.querySelector(".toggle-row") || tr).getBoundingClientRect();
       return r.top - wrapRect.top + r.height/2;
     });
-    const X = 9, XR = 26, y0 = ys[0], yN = ys[ys.length-1];
+    let lane = laneEnds.findIndex(end=>end<ys[0]);
+    if (lane<0) lane = laneEnds.length;
+    laneEnds[lane] = ys[ys.length-1];
+    if (view.recent) ys.reverse();
+    const direction = view.recent ? -1 : 1;
+    const X = 10+(lane%4)*7, XR = 48, y0 = ys[0], yN = ys[ys.length-1];
     const id = "ar" + color.replace("#","");
 
     if (!used.has(color)){
@@ -646,7 +1100,7 @@ function drawArrows(){
       mk.setAttribute("id", id);
       mk.setAttribute("viewBox","0 0 10 10");
       mk.setAttribute("refX","9.2"); mk.setAttribute("refY","5");
-      mk.setAttribute("markerWidth","9"); mk.setAttribute("markerHeight","9");
+      mk.setAttribute("markerWidth","12"); mk.setAttribute("markerHeight","12");
       mk.setAttribute("orient","auto-start-reverse"); mk.setAttribute("markerUnits","userSpaceOnUse");
       const p = document.createElementNS(NS,"path");
       p.setAttribute("d","M0,0 L10,5 L0,10 Z"); p.setAttribute("fill", color);
@@ -656,29 +1110,29 @@ function drawArrows(){
     const g = document.createElementNS(NS,"g");
     g.dataset.groupKey = k;
 
-    const dash = style.dash ? "5 4" : "none";
+    const dash = style.dash ? "7 6" : "none";
     const main = document.createElementNS(NS,"path");
     main.setAttribute("class","line");
-    main.setAttribute("d", `M ${XR} ${y0} C ${X+16} ${y0}, ${X} ${y0+8}, ${X} ${y0+24} L ${X} ${yN-14}`);
+    main.setAttribute("d", `M ${XR} ${y0} Q ${X} ${y0}, ${X} ${y0+direction*18} V ${yN-direction*15}`);
     main.setAttribute("fill","none"); main.setAttribute("stroke",color);
-    main.setAttribute("stroke-width","1.6"); main.setAttribute("stroke-dasharray",dash);
+    main.setAttribute("stroke-dasharray",dash);
     g.appendChild(main);
 
     ys.slice(1).forEach(y=>{
       const h = document.createElementNS(NS,"path");
       h.setAttribute("class","line");
-      h.setAttribute("d", `M ${X} ${y-13} C ${X} ${y-3}, ${X+6} ${y}, ${XR-7} ${y}`);
+      h.setAttribute("d", `M ${X} ${y-direction*15} Q ${X} ${y}, ${X+12} ${y} H ${XR}`);
       h.setAttribute("fill","none"); h.setAttribute("stroke",color);
-      h.setAttribute("stroke-width","1.6"); h.setAttribute("stroke-dasharray",dash);
+      h.setAttribute("stroke-dasharray",dash);
       h.setAttribute("marker-end", `url(#${id})`);
       g.appendChild(h);
     });
 
     const hit = document.createElementNS(NS,"path");
     hit.setAttribute("class","hit");
-    hit.setAttribute("d", `M ${XR} ${y0} C ${X+16} ${y0}, ${X} ${y0+8}, ${X} ${y0+24} L ${X} ${yN-14}`);
+    hit.setAttribute("d",main.getAttribute("d"));
     hit.setAttribute("fill","none"); hit.setAttribute("stroke","transparent");
-    hit.setAttribute("stroke-width","18");
+    hit.setAttribute("stroke-width","7");
     g.appendChild(hit);
 
     svg.appendChild(g);
@@ -689,13 +1143,14 @@ function drawArrows(){
    编辑单元格
    ========================================================= */
 function rawValue(r, field){
-  if (field==="round") return r.rn + r.sep + r.stage;
+  if (field==="round") return r.stage ? r.rn + r.sep + r.stage : String(r.rn);
   return r[field] == null ? "" : String(r[field]);
 }
 function applyValue(r, field, val){
   if (field==="round"){
     const m = /^\s*(\S+?)\s*([·•\.\->→]+)\s*(.+)$/.exec(val);
     if (m){ r.rn = m[1]; r.sep = /→|->/.test(m[2]) ? "→" : "·"; r.stage = m[3].trim(); }
+    else if (/^\d+$/.test(val.trim())){ r.rn = val.trim(); r.stage = ""; }
     else if (val.trim()){ r.stage = val.trim(); }
     return;
   }
@@ -727,11 +1182,21 @@ document.addEventListener("click", (e)=>{
   const stat = e.target.closest(".stat");
   if (stat){
     const cat = stat.dataset.cat || null;
-    clearFilters(); view.cat = cat;
+    if (cat==="plan") clearFilters();
+    view.cat = cat; view.follow = "";
     render(); window.scrollTo(0,0); return;
   }
 
   const tr = e.target.closest("tr[data-id]");
+  if (tr && e.target.closest(".toggle-row,[data-expand]")){
+    const id = tr.dataset.id;
+    view.expanded = view.expanded===id ? null : id;
+    renderMain(); requestAnimationFrame(drawArrows);
+    const updated = document.querySelector(`#tMain tr[data-id="${id}"]`);
+    updated.querySelector(".toggle-row").focus({preventScroll:true});
+    updated.querySelector(".company-cell").scrollIntoView({block:"nearest"});
+    return;
+  }
   const td = e.target.closest("[data-field]");
   if (!tr || !td || td.classList.contains("editing")) return;
   const isMain = !!tr.closest("#tMain");
@@ -793,7 +1258,7 @@ function startEdit(td, row, field = td.dataset.field){
 /* =========================================================
    弹层
    ========================================================= */
-const STATUS_PRESETS = ["待面试","约面","通过","未通过","一面过","二面过","准备谈薪","收到 Offer","待约","放弃"];
+const STATUS_PRESETS = ["待面试","待反馈","通过","未通过","一面过","二面过","准备谈薪","收到 Offer","待约","约面","放弃","不面了"];
 
 function placePop(pop, rect){
   pop.classList.add("show");
@@ -844,7 +1309,7 @@ function openRowMenu(btn, tr){
     <div class="sep"></div>
     <div class="item" data-act="strike"><span class="tick">${row.strike?'✓':''}</span>划掉这条结果（旧记录）</div>
     <div class="item" data-act="dup">复制此条</div>
-    <div class="item" data-act="insert">新增同公司面试</div>
+    <div class="item" data-act="insert">安排下一轮…</div>
     <div class="item danger" data-act="del">删除此条</div>`;
   placePop(pop, btn.getBoundingClientRect());
 }
@@ -933,8 +1398,7 @@ document.getElementById("pop").addEventListener("click",(e)=>{
   if (act === "solo"){ row.linkOff = false; row.linkGroup = "solo:" + row.id; }
   if (act === "strike") row.strike = !row.strike;
   if (act === "dup"){ const c = clone(row); c.id = uid(); state.rows.splice(state.rows.indexOf(row)+1,0,c); }
-  if (act === "insert"){ const c = clone(row); c.id = uid(); c.status="待面试"; c.note=""; c.strike=false;
-    state.rows.splice(state.rows.indexOf(row)+1,0,c); }
+  if (act === "insert"){ hidePop(); openEntry(row); return; }
   if (act === "del"){ hidePop(); deleteRecord(state.rows, row.id); return; }
 
   hidePop(); render();
@@ -952,6 +1416,11 @@ function deleteRecord(list, id){
 }
 
 function clearFilters(){
+  view.expanded = null;
+  view.follow = "";
+  selections.forEach(selected=>selected.clear());
+  fromFilter.value = toFilter.value = "";
+  showFilters(false);
   view.cat = null;
   view.q = qEl.value = "";
   boxEl.classList.remove("has");
@@ -975,12 +1444,56 @@ function editNewRecord(row){
 /* =========================================================
    顶部操作 / 设置
    ========================================================= */
-document.getElementById("btnAdd").addEventListener("click", ()=>{
-  state.rows.push({ id:uid(), d:todayISO(), t:"14:00-15:00", co:"新公司", dept:"", deptHot:false, biz:"",
-    rn:"1", sep:"·", stage:"同事", algo:"—", algoKind:"plain", content:"", status:"待面试", note:"",
-    strike:false, tone:"auto", linkOff:false, linkGroup:"" });
-  clearFilters();
-  editNewRecord(state.rows[state.rows.length-1]);
+const composer = document.getElementById("composer");
+const entryForm = document.getElementById("entryForm");
+const fields = entryForm.elements;
+const entryError = document.getElementById("entryError");
+let previousRound = null;
+for (const status of STATUS_PRESETS) fields.status.add(new Option(status,status));
+
+function openEntry(previous = null){
+  previousRound = previous;
+  entryForm.reset();
+  entryError.hidden = true;
+  document.getElementById("entryTitle").textContent = previous ? "安排下一轮" : "新增面试";
+  document.getElementById("knownCompanies").innerHTML = [...new Set(state.rows.map(row=>row.co.trim()).filter(Boolean))]
+    .map(name=>`<option value="${esc(name)}"></option>`).join("");
+  fields.company.value = previous?.co || "";
+  fields.department.value = previous?.dept || "";
+  fields.business.value = previous?.biz || "";
+  fields.date.value = previous && previous.d>todayISO() ? previous.d : todayISO();
+  const related = previous ? state.rows.filter(row=>groupKeyOf(row)===groupKeyOf(previous)) : [];
+  const number = related.reduce((highest,row)=>Math.max(highest,parseInt(row.rn,10)||0),0)+1;
+  fields.round.defaultValue = fields.round.value = String(number);
+  composer.hidden = false;
+  document.body.classList.add("composing");
+  (previous ? fields.date : fields.company).focus();
+}
+
+function closeEntry(){
+  composer.hidden = true;
+  previousRound = null;
+  document.body.classList.remove("composing");
+  document.getElementById("btnAdd").focus({preventScroll:true});
+}
+document.getElementById("btnAdd").onclick = ()=>openEntry();
+document.getElementById("cancelEntry").onclick = closeEntry;
+entryForm.addEventListener("submit",event=>{
+  event.preventDefault();
+  const company = fields.company.value.trim();
+  if (!company){
+    entryError.textContent = "请填写公司名称"; entryError.hidden = false; fields.company.focus(); return;
+  }
+  const row = interviewRow({co:company,dept:fields.department.value.trim(),biz:fields.business.value.trim(),
+    d:fields.date.value,t:fields.time.value,status:fields.status.value,rn:fields.round.defaultValue});
+  const round = fields.round.value.trim();
+  if (round) applyValue(row,"round",round);
+  if (previousRound && baseKey(row)===baseKey(previousRound)) row.linkGroup = previousRound.linkGroup;
+  state.rows.push(row);
+  closeEntry();
+  if (view.follow || !visibleRows().includes(row)) clearFilters();
+  render(); locateRow(row.id);
+  toast(`已添加「${company}」`,()=>{ state.rows = state.rows.filter(record=>record.id!==row.id); render(); toast("已撤销新增"); });
 });
 
 document.getElementById("btnAddPlan").addEventListener("click", ()=>{
@@ -1020,14 +1533,16 @@ document.getElementById("btnTheme").addEventListener("click", ()=>{
   state.settings.theme = isDark() ? "light" : "dark";
   render();
 });
-document.getElementById("segTheme").addEventListener("click",(e)=>{
-  const b = e.target.closest("button"); if (!b) return;
-  state.settings.theme = b.dataset.v; render();
-});
-document.getElementById("segDensity").addEventListener("click",(e)=>{
-  const b = e.target.closest("button"); if (!b) return;
-  state.settings.density = b.dataset.v; render();
-});
+const segments = {segTheme:"theme",segDensity:"density",segCompany:"companyBg",segLayout:"layout"};
+for (const [id,key] of Object.entries(segments)){
+  document.getElementById(id).addEventListener("click",event=>{
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (key==="layout") view.expanded = null;
+    state.settings[key] = button.dataset.v;
+    render();
+  });
+}
 document.getElementById("swArrows").addEventListener("click", ()=>{ state.settings.showArrows = !state.settings.showArrows; render(); });
 document.getElementById("swDayTag").addEventListener("click", ()=>{ state.settings.showDayTag = !state.settings.showDayTag; render(); });
 document.getElementById("swTone").addEventListener("click", ()=>{ state.settings.toneByStatus = !state.settings.toneByStatus; render(); });
@@ -1047,8 +1562,13 @@ document.getElementById("btnEmpty").addEventListener("click", ()=>resetDemo(true
 
 function syncSettingsUI(){
   const s = state.settings;
-  document.querySelectorAll("#segTheme button").forEach(b=>b.classList.toggle("on", b.dataset.v===s.theme));
-  document.querySelectorAll("#segDensity button").forEach(b=>b.classList.toggle("on", b.dataset.v===s.density));
+  for (const [id,key] of Object.entries(segments)){
+    document.querySelectorAll(`#${id} button`).forEach(button=>{
+      const selected = button.dataset.v===s[key];
+      button.classList.toggle("on",selected);
+      button.setAttribute("aria-pressed",String(selected));
+    });
+  }
   for (const [id,enabled] of Object.entries({swArrows:s.showArrows,swDayTag:s.showDayTag,swTone:s.toneByStatus})){
     const control = document.getElementById(id);
     control.classList.toggle("on", !!enabled);
@@ -1062,9 +1582,10 @@ function syncSettingsUI(){
 const qEl = document.getElementById("q");
 const boxEl = document.getElementById("searchBox");
 qEl.addEventListener("input", ()=>{
+  view.follow = "";
   view.q = qEl.value;
   boxEl.classList.toggle("has", !!qEl.value);
-  renderMain(); requestAnimationFrame(drawArrows);
+  renderStats(); renderMain(); requestAnimationFrame(drawArrows);
 });
 qEl.addEventListener("keydown",(e)=>{ if (e.key==="Escape"){ qEl.value=""; qEl.dispatchEvent(new Event("input")); qEl.blur(); } });
 document.getElementById("qClear").addEventListener("click",()=>{ qEl.value=""; qEl.dispatchEvent(new Event("input")); qEl.focus(); });
@@ -1076,7 +1597,7 @@ function toCSV(){
   const head = ["日期","时间","公司","部门","业务","轮次","算法题","面试内容","结果","备注"];
   const lines = [head.join(",")];
   sorted(state.rows).forEach(r=>{
-    const cells = [r.d, r.t, r.co, r.dept, r.biz, r.rn+r.sep+r.stage, r.algo, r.content, r.status, r.note];
+    const cells = [r.d, r.t, r.co, r.dept, r.biz, rawValue(r,"round"), r.algo, r.content, r.status, r.note];
     lines.push(cells.map(c=>{
       const s = String(c==null?"":c);
       return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s;
@@ -1183,13 +1704,43 @@ document.getElementById("source").addEventListener("blur",(e)=>{ state.meta.sour
 document.addEventListener("keydown",(e)=>{
   const meta = e.metaKey || e.ctrlKey;
   if (e.isComposing || e.keyCode === 229) return;
+  if (!composer.hidden){
+    if (e.key==="Escape"){ e.preventDefault(); closeEntry(); }
+    if (meta && ["s","n","f"].includes(e.key.toLowerCase())){
+      e.preventDefault();
+      if (e.key.toLowerCase()==="s") entryForm.requestSubmit();
+    }
+    if (e.key==="Tab"){
+      const first = fields.company, last = entryForm.querySelector('[type="submit"]');
+      if (e.shiftKey && e.target===first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && e.target===last){ e.preventDefault(); first.focus(); }
+    }
+    return;
+  }
   if (meta && e.key.toLowerCase()==="s"){ e.preventDefault(); document.activeElement.blur(); save(true); }
   if (meta && e.key.toLowerCase()==="f"){ e.preventDefault(); if (view.cat==="plan"){ clearFilters(); render(); } qEl.focus(); qEl.select(); }
   if (meta && e.key.toLowerCase()==="n"){ e.preventDefault(); document.activeElement.blur(); document.getElementById(view.cat==="plan" ? "btnAddPlan" : "btnAdd").click(); }
-  if (e.key === "Escape"){ hidePop(); closeDrawer(); }
+  if (e.key === "Escape"){
+    if (document.querySelector(".popover.show")) hidePop();
+    else if (document.querySelector(".drawer.show")) closeDrawer();
+    else if (e.target===qEl || e.target.closest?.(".editing,[contenteditable]")) return;
+    else if (!filters.hidden) showFilters(false);
+    else if (view.expanded){ view.expanded = null; renderMain(); requestAnimationFrame(drawArrows); }
+  }
 });
 darkQuery.addEventListener("change", ()=>{ if (state && state.settings.theme==="auto") render(); });
 window.addEventListener("resize", ()=> requestAnimationFrame(drawArrows));
+
+let agendaDay = todayISO();
+function refreshAgenda(){
+  if (document.hidden || document.querySelector(".editing") || !composer.hidden || agenda.contains(document.activeElement)) return;
+  if (agendaDay!==todayISO()){
+    agendaDay = todayISO();
+    renderMain(); requestAnimationFrame(drawArrows);
+  }else renderAgenda(sorted(visibleRows()));
+}
+setInterval(refreshAgenda,60000);
+document.addEventListener("visibilitychange",refreshAgenda);
 
 load();
 lastSnapshot = JSON.stringify(state);

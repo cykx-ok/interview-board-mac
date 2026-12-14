@@ -1,81 +1,85 @@
 import Cocoa
 
-// 面试记录小助手 图标：深蓝渐变底 + 白色记录卡 + 三条彩色状态点 + 绿色对勾徽章
-let S: CGFloat = 1024
-let img = NSImage(size: NSSize(width: S, height: S))
-img.lockFocus()
-
-// 背景圆角方块
-let rect = NSRect(x: 24, y: 24, width: S - 48, height: S - 48)
-let bg = NSBezierPath(roundedRect: rect, xRadius: 226, yRadius: 226)
-let grad = NSGradient(colors: [
-    NSColor(calibratedRed: 0.29, green: 0.35, blue: 0.83, alpha: 1),
-    NSColor(calibratedRed: 0.10, green: 0.12, blue: 0.42, alpha: 1)
-])!
-grad.draw(in: bg, angle: -74)
-
-// 左上柔和光（用独立渐变，边缘不可见）
-let halo = NSGradient(colors: [NSColor(calibratedWhite: 1, alpha: 0.14), NSColor(calibratedWhite: 1, alpha: 0)])!
-NSGraphicsContext.saveGraphicsState()
-bg.addClip()
-halo.draw(fromCenter: NSPoint(x: 190, y: 880), radius: 0,
-          toCenter: NSPoint(x: 190, y: 880), radius: 620, options: [])
-NSGraphicsContext.restoreGraphicsState()
-
-// 卡片阴影
-let shadow = NSShadow()
-shadow.shadowColor = NSColor(calibratedWhite: 0, alpha: 0.30)
-shadow.shadowBlurRadius = 60
-shadow.shadowOffset = NSSize(width: 0, height: -14)
-NSGraphicsContext.saveGraphicsState()
-shadow.set()
-
-// 白色卡片
-let card = NSBezierPath(roundedRect: NSRect(x: 208, y: 276, width: 500, height: 470), xRadius: 56, yRadius: 58)
-NSColor(calibratedWhite: 1, alpha: 0.98).setFill()
-card.fill()
-NSGraphicsContext.restoreGraphicsState()
-
-// 卡片里的三行：彩点 + 灰条
-let rows: [(CGFloat, NSColor, CGFloat)] = [
-    (640, NSColor(calibratedRed: 0.78, green: 0.16, blue: 0.16, alpha: 1), 296),
-    (556, NSColor(calibratedRed: 0.91, green: 0.35, blue: 0.05, alpha: 1), 232),
-    (472, NSColor(calibratedRed: 0.18, green: 0.49, blue: 0.20, alpha: 1), 170)
-]
-for (y, color, w) in rows {
-    let dot = NSBezierPath(ovalIn: NSRect(x: 262, y: y - 20, width: 40, height: 40))
-    color.setFill(); dot.fill()
-
-    let bar = NSBezierPath(roundedRect: NSRect(x: 324, y: y - 14, width: w, height: 28), xRadius: 15, yRadius: 15)
-    NSColor(calibratedRed: 0.84, green: 0.86, blue: 0.90, alpha: 1).setFill()
-    bar.fill()
+func color(_ hex: Int) -> NSColor {
+    NSColor(srgbRed: CGFloat(hex >> 16) / 255, green: CGFloat((hex >> 8) & 255) / 255,
+            blue: CGFloat(hex & 255) / 255, alpha: 1)
 }
 
-// 右下角对勾徽章
-let badgeC = NSPoint(x: 742, y: 286)
-let badgeR: CGFloat = 146
-let ring = NSBezierPath(ovalIn: NSRect(x: badgeC.x - badgeR - 18, y: badgeC.y - badgeR - 18,
-                                       width: (badgeR + 18) * 2, height: (badgeR + 18) * 2))
-NSColor(calibratedRed: 0.10, green: 0.12, blue: 0.42, alpha: 1).setFill()
-ring.fill()
+func disc(_ center: CGPoint, _ radius: CGFloat, _ tint: NSColor) {
+    tint.setFill()
+    NSBezierPath(ovalIn: CGRect(x: center.x - radius, y: center.y - radius,
+                                width: radius * 2, height: radius * 2)).fill()
+}
 
-let badge = NSBezierPath(ovalIn: NSRect(x: badgeC.x - badgeR, y: badgeC.y - badgeR, width: badgeR*2, height: badgeR*2))
-NSColor(calibratedRed: 0.13, green: 0.66, blue: 0.44, alpha: 1).setFill()
-badge.fill()
+let image = NSImage(size: NSSize(width: 1024, height: 1024))
+image.lockFocusFlipped(true)
+let tile = NSBezierPath(roundedRect: CGRect(x: 72, y: 72, width: 880, height: 880), xRadius: 198, yRadius: 198)
+NSGradient(colors: [color(0x111a32), color(0x393973)])!.draw(in: tile, angle: 30)
+tile.addClip()
+disc(CGPoint(x: 585, y: 503), 292, color(0x494982))
+color(0x8994dc).withAlphaComponent(0.43).setStroke()
+let orbit = NSBezierPath(ovalIn: CGRect(x: 259, y: 177, width: 652, height: 652))
+orbit.lineWidth = 4
+orbit.stroke()
+color(0x80edda).withAlphaComponent(0.32).setStroke()
+for offset in stride(from: CGFloat(0), through: 128, by: 32) {
+    let wave = NSBezierPath()
+    wave.move(to: CGPoint(x: 0, y: 670 + offset))
+    wave.curve(to: CGPoint(x: 1024, y: 590 + offset), controlPoint1: CGPoint(x: 380, y: 270 + offset),
+               controlPoint2: CGPoint(x: 640, y: 930 + offset))
+    wave.lineWidth = 6
+    wave.stroke()
+}
 
-let check = NSBezierPath()
-check.move(to: NSPoint(x: badgeC.x - 66, y: badgeC.y + 4))
-check.line(to: NSPoint(x: badgeC.x - 16, y: badgeC.y - 48))
-check.line(to: NSPoint(x: badgeC.x + 70, y: badgeC.y + 48))
-check.lineWidth = 40
-check.lineCapStyle = .round
-check.lineJoinStyle = .round
-NSColor.white.setStroke()
-check.stroke()
+let context = NSGraphicsContext.current!.cgContext
+context.translateBy(x: -134, y: 208)
+context.scaleBy(x: 6.4, y: 6.4)
+let fins = CGMutablePath()
+fins.move(to: CGPoint(x: 81, y: 61))
+fins.addQuadCurve(to: CGPoint(x: 43, y: 48), control: CGPoint(x: 61, y: 48))
+fins.addQuadCurve(to: CGPoint(x: 53, y: 88), control: CGPoint(x: 59, y: 59))
+fins.addQuadCurve(to: CGPoint(x: 81, y: 61), control: CGPoint(x: 71, y: 78))
+fins.move(to: CGPoint(x: 92, y: 44))
+fins.addQuadCurve(to: CGPoint(x: 111, y: 23), control: CGPoint(x: 87, y: 29))
+fins.addLine(to: CGPoint(x: 126, y: 34))
+context.addPath(fins)
+context.setFillColor(color(0x62bdd9).cgColor)
+context.fillPath()
 
-img.unlockFocus()
+let body = CGMutablePath()
+body.move(to: CGPoint(x: 77, y: 61))
+body.addQuadCurve(to: CGPoint(x: 159, y: 40), control: CGPoint(x: 102, y: 10))
+body.addQuadCurve(to: CGPoint(x: 77, y: 61), control: CGPoint(x: 125, y: 96))
+context.saveGState()
+context.addPath(body)
+context.clip()
+NSGradient(colors: [color(0x62bdd9), color(0x9ef6d7)])!.draw(in: body.boundingBox, angle: 5)
+context.move(to: CGPoint(x: 77, y: 61))
+context.addQuadCurve(to: CGPoint(x: 159, y: 40), control: CGPoint(x: 126, y: 71))
+context.addLine(to: CGPoint(x: 159, y: 90))
+context.addLine(to: CGPoint(x: 77, y: 90))
+context.setFillColor(color(0xc0fae9).cgColor)
+context.fillPath()
+context.move(to: CGPoint(x: 120, y: 29))
+context.addQuadCurve(to: CGPoint(x: 131, y: 71), control: CGPoint(x: 112, y: 54))
+context.setStrokeColor(color(0x24375c).cgColor)
+context.setLineWidth(3)
+context.strokePath()
+context.restoreGState()
+disc(CGPoint(x: 140, y: 42), 4.6, color(0x151d38))
+disc(CGPoint(x: 141, y: 40.5), 1.5, .white)
+let peach = color(0xffbf8e)
+disc(CGPoint(x: 153, y: 23), 3.5, peach)
+disc(CGPoint(x: 158, y: 14), 2, peach)
+context.move(to: CGPoint(x: 65, y: 0))
+for point in [CGPoint(x: 76, y: 11), CGPoint(x: 65, y: 22), CGPoint(x: 54, y: 11), CGPoint(x: 65, y: 0)] {
+    context.addQuadCurve(to: point, control: CGPoint(x: 65, y: 11))
+}
+context.setFillColor(peach.cgColor)
+context.fillPath()
+image.unlockFocus()
 
-guard let tiff = img.tiffRepresentation,
-      let rep = NSBitmapImageRep(data: tiff),
-      let png = rep.representation(using: .png, properties: [:]) else { exit(1) }
-try! png.write(to: URL(fileURLWithPath: CommandLine.arguments[1]))
+guard let tiff = image.tiffRepresentation,
+      let bitmap = NSBitmapImageRep(data: tiff),
+      let png = bitmap.representation(using: .png, properties: [:]) else { exit(1) }
+try png.write(to: URL(fileURLWithPath: CommandLine.arguments[1]))

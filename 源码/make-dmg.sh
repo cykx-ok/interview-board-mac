@@ -2,7 +2,7 @@
 # 打 dmg 安装包：./make-dmg.sh 1.2
 set -e
 VER="${1:-1.2}"
-NAME="面试记录小助手"
+NAME="菜鱼面试小助手"
 APP="$(cd "$(dirname "$0")/.." && pwd)/$NAME.app"
 OUT="$(cd "$(dirname "$0")/.." && pwd)/$NAME-$VER.dmg"
 BG="/tmp/bg11.png"          # 640x360 @72dpi 背景图

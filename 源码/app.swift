@@ -2,6 +2,8 @@ import Cocoa
 import WebKit
 import UniformTypeIdentifiers
 
+let appName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "菜鱼面试小助手"
+
 // MARK: - 路径
 let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
 let appSupport: URL = {
@@ -54,11 +56,15 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithRe
             contentRect: NSRect(x: 0, y: 0, width: 1240, height: 800),
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered, defer: false)
-        window.title = "面试手记"
+        window.title = appName
         window.minSize = NSSize(width: 1000, height: 620)
-        window.appearance = nil   // 跟随系统，深色模式下标题栏也会变深
-        window.backgroundColor = NSColor.windowBackgroundColor
-        window.titlebarAppearsTransparent = false
+        window.appearance = NSAppearance(named: .darkAqua)
+        window.backgroundColor = NSColor(name: nil) { appearance in
+            appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+                ? NSColor(srgbRed: 18/255, green: 26/255, blue: 50/255, alpha: 1)
+                : NSColor(srgbRed: 247/255, green: 249/255, blue: 252/255, alpha: 1)
+        }
+        window.titlebarAppearsTransparent = true
         window.contentView = webView
         window.center()
         window.setFrameAutosaveName("InterviewHelperMain")
@@ -146,11 +152,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithRe
         let appItem = NSMenuItem()
         main.addItem(appItem)
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "关于 面试记录小助手", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: "关于 \(appName)", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "隐藏 面试记录小助手", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        appMenu.addItem(withTitle: "隐藏 \(appName)", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "退出 面试记录小助手", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "退出 \(appName)", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
 
         let editItem = NSMenuItem()

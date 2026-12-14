@@ -1,9 +1,9 @@
 #!/bin/bash
-# 构建「面试记录小助手」Mac 应用
+# 构建「菜鱼面试小助手」Mac 应用
 set -e
 cd "$(dirname "$0")"
 
-APP_NAME="面试记录小助手"
+APP_NAME="菜鱼面试小助手"
 BUNDLE="../${APP_NAME}.app"
 BUILD=".build"
 rm -rf "$BUILD" "$BUNDLE"
@@ -28,13 +28,13 @@ cp "$BUILD/AppIcon.iconset/icon_512x512.png"   "$BUILD/AppIcon.iconset/icon_256x
 cp "$BUILD/AppIcon.iconset/icon_1024x1024.png" "$BUILD/AppIcon.iconset/icon_512x512@2x.png"
 iconutil -c icns "$BUILD/AppIcon.iconset" -o "$BUNDLE/Contents/Resources/AppIcon.icns"
 
-cat > "$BUNDLE/Contents/Info.plist" <<'PLIST'
+cat > "$BUNDLE/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>面试记录小助手</string>
-  <key>CFBundleDisplayName</key><string>面试记录小助手</string>
+  <key>CFBundleName</key><string>$APP_NAME</string>
+  <key>CFBundleDisplayName</key><string>$APP_NAME</string>
   <key>CFBundleExecutable</key><string>InterviewHelper</string>
   <key>CFBundleIdentifier</key><string>com.kasa.interviewhelper</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
