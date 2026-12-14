@@ -15,20 +15,20 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 [下载](#下载--download) · [从源码构建](#从源码构建--build-from-source) · [界面截图](#界面截图--screenshots) · [使用说明](使用说明.md) · [数据与备份](#数据与备份--data--backup) · [English](#english)
 
-![菜鱼面试小助手操作演示：切换极简视图，筛选两家公司，展开面试记录，切换白天模式并安排下一轮](screenshots/demo.gif)
+![菜鱼面试小助手 1.6.0 操作演示：极简切换总览、展开面试详情、打开设置与筛选](screenshots/demo-1.6.gif)
 
 > 演示使用当前源码和虚构数据。安装包见下方下载表。
 
-> **1.5.0**：手机端推倒重做。左侧图标栏换成底部五个导航页签，主体彻底扁平：没有卡片、没有阴影、没有圆角泡泡，只剩发丝般的行分隔线。极简视图压到 30dp 高的单行——日期与星期并排，公司名、时间、结果同处一行，一屏 24 场面试，比上一版多一半。总览把副标题收成一行小字，结果去掉胶囊底色改成圆点加文字；同一天多场时日期自动跨行，今天高亮。搜索收进右上角图标，「日期已过·待更新」改成一行可横滑的标签，设置从右侧抽屉改成底部半屏面板。长按任意一行呼出「更多」菜单（连线、标红、拆分、安排下一轮）。浅色模式下状态栏和导航栏跟着反色。
-> **1.5.0**: phones, rebuilt from scratch. The left icon rail becomes a five-tab bottom bar and the page is flattened — no cards, no shadows, no pill bubbles, only hairline dividers. The minimal view collapses into one 30dp row: date and weekday side by side, company, time and result on the same line, 24 interviews per screen. Overview folds the sub-line into one small line, results trade their pill background for a dot plus text, settings become a half-height bottom sheet, search hides behind a top-bar icon, and long-pressing a row opens the "more" menu (linking, highlight, split, next round).
+> **1.6.0**：手机端第二轮重构。设置、筛选、改结果、行菜单全部改成带抓手的底部面板；设置项改「标签在上、控件在下」，窄屏不再裁「跟随系统」；筛选补了底部吸附的「完成」按钮，状态改三列并高亮当前状态。日期顶对齐，时间统一右对齐并去掉斜体，状态列固定 56dp。极简一行 28dp，总览一行 50dp；展开详情改整行虚线分隔，列表底部留白 96dp，最后一行不再被悬浮按钮压住。三端版本统一 1.6.0。
+> **1.6.0**: the phone UI, second pass. Settings, filters, status and the row menu are now bottom sheets with grab handles; settings rows stack label above a full-width control so “Follow system” no longer clips; filters gain a sticky “Done” button and the status picker becomes a 3-column grid with the current status highlighted. Date cells top-align, times are right-aligned without italics, and the status column is a fixed 56dp. Minimal rows are 28dp, overview rows 50dp; expanded detail is a full-width dashed row, and 96dp of bottom padding keeps the last row clear of the FAB. All three platforms report 1.6.0.
 
 ## 下载 / Download
 
 | 平台 | 文件 | 大小 | 系统要求 |
 | --- | --- | --- | --- |
-| macOS | [CaiyuInterview-1.5.0.dmg](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 1.2 MB | macOS 13+（Apple Silicon / Intel） |
-| Android | [CaiyuInterview-1.5.0.apk](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 113 KB | Android 7.0+（arm64 / armv7 / x86_64） |
-| iOS | [CaiyuInterview-1.5.0-unsigned.ipa](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 2.2 MB | iOS 15+，需自行签名 |
+| macOS | [CaiyuInterview-1.6.0.dmg](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 1.1 MB | macOS 13+（Apple Silicon / Intel） |
+| Android | [CaiyuInterview-1.6.0.apk](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 113 KB | Android 7.0+（arm64 / armv7 / x86_64） |
+| iOS | [CaiyuInterview-1.6.0-unsigned.ipa](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 2.2 MB | iOS 15+，需自行签名 |
 
 **macOS**：打开 dmg，把应用拖到 Applications。首次启动如提示「未验证的开发者」，右键 → 打开。
 
@@ -105,17 +105,21 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 | --- | --- |
 | ![安卓端列表](screenshots/08-安卓.jpg) | ![iOS 端极简视图](screenshots/09-iOS.jpg) |
 
-手机端（1.5.0，真机截图 / real device shots）：
+手机端（1.6.0，412×842 实拍 / real renders at 412×842）：
 
-| 极简 · 深海 | 极简 · 白天 |
+| 极简 · 深海 | 总览 · 深海 |
 | --- | --- |
-| ![极简深色](screenshots/手机-极简-深色.png) | ![极简浅色](screenshots/手机-极简-浅色.png) |
+| ![极简深色](screenshots/手机-极简-深色.png) | ![总览深色](screenshots/手机-总览-深色.png) |
 
-| 总览 · 两行一场 | 待办 · 三列 |
+| 总览 · 白天 | 设置 · 底部面板 |
 | --- | --- |
-| ![总览](screenshots/手机-总览-深色.png) | ![待办](screenshots/手机-待办-深色.png) |
+| ![总览浅色](screenshots/手机-总览-浅色.png) | ![设置](screenshots/手机-设置.png) |
 
-底部五个页签常驻，右上角是搜索、外观和设置。极简一屏 24 场，总览一屏 15 场，待办一屏 8 条。
+| 筛选 · 多选与日期 | 长按 · 行菜单 |
+| --- | --- |
+| ![筛选](screenshots/手机-筛选.png) | ![行菜单](screenshots/手机-行菜单.png) |
+
+底部五个页签常驻，右上角是搜索、外观和设置。极简一行 28dp，总览一行 50dp；设置与筛选都是带抓手的底部面板，筛选底部有吸附的「完成」。
 
 </details>
 
@@ -133,10 +137,10 @@ cd interview-board-mac
 
 # macOS
 bash 源码/build.sh && open 菜鱼面试小助手.app
-bash 源码/make-dmg.sh 1.5.0            # 可选：打 dmg
+bash 源码/make-dmg.sh 1.6.0            # 可选：打 dmg
 
 # Android（需 JDK 17+ 与 Android SDK build-tools 34+）
-bash 安卓/build_android.sh           # 输出 CaiyuInterview-1.5.0.apk
+bash 安卓/build_android.sh           # 输出 CaiyuInterview-1.6.0.apk
 
 # iOS（需 Xcode 15+）
 open iOS/CaiyuInterview.xcodeproj    # 改 Bundle Identifier 后 Run
@@ -155,6 +159,7 @@ open iOS/CaiyuInterview.xcodeproj    # 改 Bundle Identifier 后 Run
 
 | 版本 | 主要变化 |
 | --- | --- |
+| 1.6.0 | 手机端二轮：四类底部面板统一、设置上下排、筛选取向与完成按钮、状态三列高亮、日期顶对齐、时间右对齐、极简 28dp / 总览 50dp、整行详情、96dp 底部留白、滚动条隐藏 |
 | 1.5.0 | 手机端重构：底部五页签、发丝分隔的扁平列表、极简 30dp 单行、设置改底部面板、搜索收纳、长按菜单；总览日期跨行对齐今天高亮 |
 | 1.4.0 | 手机端三列布局、悬浮新增、待办重排、浅色状态栏跟随 |
 | 1.3.x | 极简与明细视图、同类连线可编辑、数据导入导出与撤销 |
@@ -182,9 +187,9 @@ open iOS/CaiyuInterview.xcodeproj    # 改 Bundle Identifier 后 Run
 
 | Platform | File | Size | Requirements |
 | --- | --- | --- | --- |
-| macOS | `CaiyuInterview-1.5.0.dmg` | 1.2 MB | macOS 13+ (Apple Silicon / Intel) |
-| Android | `CaiyuInterview-1.5.0.apk` | 113 KB | Android 7.0+ |
-| iOS | `CaiyuInterview-1.5.0-unsigned.ipa` | 2.2 MB | iOS 15+, self-sign required |
+| macOS | `CaiyuInterview-1.6.0.dmg` | 1.1 MB | macOS 13+ (Apple Silicon / Intel) |
+| Android | `CaiyuInterview-1.6.0.apk` | 113 KB | Android 7.0+ |
+| iOS | `CaiyuInterview-1.6.0-unsigned.ipa` | 2.2 MB | iOS 15+, self-sign required |
 
 The iOS archive is **unsigned** on purpose — there is no paid developer certificate behind this project. Re-sign it with your own Apple ID (Sideloadly, AltStore, or a free Xcode account), or open `iOS/CaiyuInterview.xcodeproj`, change the bundle identifier and run it from Xcode.
 

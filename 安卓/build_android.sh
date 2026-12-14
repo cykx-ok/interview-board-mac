@@ -15,7 +15,7 @@ cp "$SRC_DIR/index.html" assets/index.html
 "$BT/aapt2" compile --dir res -o work/res.zip
 "$BT/aapt2" link -o work/base.apk -I "$PLAT" --manifest AndroidManifest.xml \
   -A assets --min-sdk-version 24 --target-sdk-version 34 \
-  --version-code 17 --version-name 1.5.0 work/res.zip
+  --version-code 18 --version-name 1.6.0 work/res.zip
 
 javac -nowarn -source 17 -target 17 -encoding UTF-8 -classpath "$PLAT" \
   -d work/classes java/com/kasa/caiyu/MainActivity.java
