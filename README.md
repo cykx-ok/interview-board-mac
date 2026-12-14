@@ -19,13 +19,16 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 > 演示使用当前源码和虚构数据。安装包见下方下载表。
 
+> **1.3.1**：窄屏（≤780px）下隐藏侧栏品牌位 —— 之前 52px 图标栏顶部那条鱼会压住页面标题。三端已重新打包。
+> **1.3.1**: the sidebar brand mark is now hidden below 780px — the fish used to overlap the page title in the 52px icon rail. All three builds re-packaged.
+
 ## 下载 / Download
 
 | 平台 | 文件 | 大小 | 系统要求 |
 | --- | --- | --- | --- |
-| macOS | [CaiyuInterview-1.3.dmg](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 1.2 MB | macOS 13+（Apple Silicon / Intel） |
-| Android | [CaiyuInterview-1.3.apk](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 105 KB | Android 7.0+（arm64 / armv7 / x86_64） |
-| iOS | [CaiyuInterview-1.3-unsigned.ipa](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 2.2 MB | iOS 15+，需自行签名 |
+| macOS | [CaiyuInterview-1.3.1.dmg](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 1.2 MB | macOS 13+（Apple Silicon / Intel） |
+| Android | [CaiyuInterview-1.3.1.apk](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 105 KB | Android 7.0+（arm64 / armv7 / x86_64） |
+| iOS | [CaiyuInterview-1.3.1-unsigned.ipa](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 2.2 MB | iOS 15+，需自行签名 |
 
 **macOS**：打开 dmg，把应用拖到 Applications。首次启动如提示「未验证的开发者」，右键 → 打开。
 
@@ -118,10 +121,10 @@ cd interview-board-mac
 
 # macOS
 bash 源码/build.sh && open 菜鱼面试小助手.app
-bash 源码/make-dmg.sh 1.3            # 可选：打 dmg
+bash 源码/make-dmg.sh 1.3.1            # 可选：打 dmg
 
 # Android（需 JDK 17+ 与 Android SDK build-tools 34+）
-bash 安卓/build_android.sh           # 输出 CaiyuInterview-1.3.apk
+bash 安卓/build_android.sh           # 输出 CaiyuInterview-1.3.1.apk
 
 # iOS（需 Xcode 15+）
 open iOS/CaiyuInterview.xcodeproj    # 改 Bundle Identifier 后 Run
@@ -159,9 +162,9 @@ open iOS/CaiyuInterview.xcodeproj    # 改 Bundle Identifier 后 Run
 
 | Platform | File | Size | Requirements |
 | --- | --- | --- | --- |
-| macOS | `CaiyuInterview-1.3.dmg` | 1.2 MB | macOS 13+ (Apple Silicon / Intel) |
-| Android | `CaiyuInterview-1.3.apk` | 105 KB | Android 7.0+ |
-| iOS | `CaiyuInterview-1.3-unsigned.ipa` | 2.2 MB | iOS 15+, self-sign required |
+| macOS | `CaiyuInterview-1.3.1.dmg` | 1.2 MB | macOS 13+ (Apple Silicon / Intel) |
+| Android | `CaiyuInterview-1.3.1.apk` | 105 KB | Android 7.0+ |
+| iOS | `CaiyuInterview-1.3.1-unsigned.ipa` | 2.2 MB | iOS 15+, self-sign required |
 
 The iOS archive is **unsigned** on purpose — there is no paid developer certificate behind this project. Re-sign it with your own Apple ID (Sideloadly, AltStore, or a free Xcode account), or open `iOS/CaiyuInterview.xcodeproj`, change the bundle identifier and run it from Xcode.
 

@@ -6,7 +6,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 BT="$HOME/Library/Android/sdk/build-tools/36.0.0"
 PLAT="$HOME/Library/Android/sdk/platforms/android-36/android.jar"
 SRC_DIR="${1:-/tmp/iblatest2/源码}"
-OUT="${2:-/tmp/android/CaiyuInterview-1.3.apk}"
+OUT="${2:-/tmp/android/CaiyuInterview-1.3.1.apk}"
 
 cd "$(dirname "$0")"
 rm -rf work && mkdir -p work/classes work/dex
@@ -15,7 +15,7 @@ cp "$SRC_DIR/index.html" assets/index.html
 "$BT/aapt2" compile --dir res -o work/res.zip
 "$BT/aapt2" link -o work/base.apk -I "$PLAT" --manifest AndroidManifest.xml \
   -A assets --min-sdk-version 24 --target-sdk-version 34 \
-  --version-code 13 --version-name 1.3 work/res.zip
+  --version-code 14 --version-name 1.3.1 work/res.zip
 
 javac -nowarn -source 17 -target 17 -encoding UTF-8 -classpath "$PLAT" \
   -d work/classes java/com/kasa/caiyu/MainActivity.java
