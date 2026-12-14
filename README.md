@@ -19,16 +19,16 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 > 演示使用当前源码和虚构数据。安装包见下方下载表。
 
-> **1.3.1**：窄屏（≤780px）下隐藏侧栏品牌位 —— 之前 52px 图标栏顶部那条鱼会压住页面标题。三端已重新打包。
-> **1.3.1**: the sidebar brand mark is now hidden below 780px — the fish used to overlap the page title in the 52px icon rail. All three builds re-packaged.
+> **1.4.0**：手机端重做。日期、公司、结果收成三列，时间跟公司名同行，部门、轮次、摘要压成第二行小字，一屏能看二十场；表头收进抽屉，新增按钮变成右下角悬浮圆钮，待办列表同样重排；浅色模式下状态栏和导航栏跟着变白。箭头和「挂了」的横杠都还在。
+> **1.4.0**: rebuilt for phones. Date, company and result collapse into three columns, the time sits beside the company name, and department / round / summary drop into a smaller second line — twenty interviews fit on one screen. The table header moves out, "add" becomes a floating button, the to-do list is relaid out the same way, and the status bar follows the light theme. Arrows and the strike-through for rejections are untouched.
 
 ## 下载 / Download
 
 | 平台 | 文件 | 大小 | 系统要求 |
 | --- | --- | --- | --- |
-| macOS | [CaiyuInterview-1.3.1.dmg](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 1.2 MB | macOS 13+（Apple Silicon / Intel） |
-| Android | [CaiyuInterview-1.3.1.apk](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 105 KB | Android 7.0+（arm64 / armv7 / x86_64） |
-| iOS | [CaiyuInterview-1.3.1-unsigned.ipa](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 2.2 MB | iOS 15+，需自行签名 |
+| macOS | [CaiyuInterview-1.4.0.dmg](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 1.2 MB | macOS 13+（Apple Silicon / Intel） |
+| Android | [CaiyuInterview-1.4.0.apk](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 105 KB | Android 7.0+（arm64 / armv7 / x86_64） |
+| iOS | [CaiyuInterview-1.4.0-unsigned.ipa](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 2.2 MB | iOS 15+，需自行签名 |
 
 **macOS**：打开 dmg，把应用拖到 Applications。首次启动如提示「未验证的开发者」，右键 → 打开。
 
@@ -103,7 +103,17 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 | Android | iOS |
 | --- | --- |
-| ![安卓端极简视图](screenshots/08-安卓.jpg) | ![iOS 端极简视图](screenshots/09-iOS.jpg) |
+| ![安卓端列表](screenshots/08-安卓.jpg) | ![iOS 端极简视图](screenshots/09-iOS.jpg) |
+
+手机端（1.4.0，真机截图 / real device shots）：
+
+| 深色列表 | 浅色列表 |
+| --- | --- |
+| ![深色列表](screenshots/手机-深色.png) | ![浅色列表](screenshots/手机-浅色.png) |
+
+| 展开一条记录 | 待办事项 |
+| --- | --- |
+| ![展开记录](screenshots/手机-展开.png) | ![待办](screenshots/手机-待办.png) |
 
 </details>
 
@@ -121,10 +131,10 @@ cd interview-board-mac
 
 # macOS
 bash 源码/build.sh && open 菜鱼面试小助手.app
-bash 源码/make-dmg.sh 1.3.1            # 可选：打 dmg
+bash 源码/make-dmg.sh 1.4.0            # 可选：打 dmg
 
 # Android（需 JDK 17+ 与 Android SDK build-tools 34+）
-bash 安卓/build_android.sh           # 输出 CaiyuInterview-1.3.1.apk
+bash 安卓/build_android.sh           # 输出 CaiyuInterview-1.4.0.apk
 
 # iOS（需 Xcode 15+）
 open iOS/CaiyuInterview.xcodeproj    # 改 Bundle Identifier 后 Run
@@ -162,9 +172,9 @@ open iOS/CaiyuInterview.xcodeproj    # 改 Bundle Identifier 后 Run
 
 | Platform | File | Size | Requirements |
 | --- | --- | --- | --- |
-| macOS | `CaiyuInterview-1.3.1.dmg` | 1.2 MB | macOS 13+ (Apple Silicon / Intel) |
-| Android | `CaiyuInterview-1.3.1.apk` | 105 KB | Android 7.0+ |
-| iOS | `CaiyuInterview-1.3.1-unsigned.ipa` | 2.2 MB | iOS 15+, self-sign required |
+| macOS | `CaiyuInterview-1.4.0.dmg` | 1.2 MB | macOS 13+ (Apple Silicon / Intel) |
+| Android | `CaiyuInterview-1.4.0.apk` | 105 KB | Android 7.0+ |
+| iOS | `CaiyuInterview-1.4.0-unsigned.ipa` | 2.2 MB | iOS 15+, self-sign required |
 
 The iOS archive is **unsigned** on purpose — there is no paid developer certificate behind this project. Re-sign it with your own Apple ID (Sideloadly, AltStore, or a free Xcode account), or open `iOS/CaiyuInterview.xcodeproj`, change the bundle identifier and run it from Xcode.
 
