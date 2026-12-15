@@ -688,6 +688,19 @@
     #taskCount{grid-column:span 2}
     #insights{margin:6px 0}
   }
+  #entryForm .session-block{border:1px solid var(--chip-line);border-radius:16px;padding:2px 13px;background:var(--bg)}
+  #entryForm .session-block[open]{padding-bottom:14px}
+  #entryForm .session-block summary{font-weight:650;line-height:46px}
+  .session-summary{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+  #prepCount,#reviewCount{float:right;font-size:12px;font-variant-numeric:tabular-nums}
+  #prepList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+  #entryForm #prepList label{display:flex;flex-direction:row;align-items:center;gap:7px;margin:0;min-height:46px;padding:0 8px;border-radius:12px;border:1px solid var(--chip-line);cursor:pointer;font-size:13px}
+  #entryForm #prepList input{width:18px;height:18px;min-height:18px;flex:none;accent-color:#107767;margin:0;padding:0;appearance:auto;-webkit-appearance:checkbox}
+  #prepList label:has(:checked){background:rgba(34,185,148,.15);color:var(--ink)}
+  #prepMeter{display:flex;gap:4px;margin-bottom:14px}
+  #prepMeter i{height:4px;flex:1;border-radius:3px;background:var(--chip-line)}
+  #prepMeter i.ready{background:#22ad90}
+  @media(max-width:355px){#prepList{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -820,6 +833,22 @@
     <label data-interview>轮次<input name="round" placeholder="例如 2·技术面"></label>
     <label data-interview>状态<input name="status" list="knownStatuses" placeholder="例如 待反馈"></label>
     <datalist id="knownStatuses"></datalist>
+    <details class="wide session-block" id="entryPrep" data-interview><summary>面试准备 <span id="prepCount" aria-live="polite"></span></summary>
+      <div id="prepMeter" aria-hidden="true"></div>
+      <label>应聘职位<input name="position" placeholder="例如 产品设计师"></label>
+      <label>面试方式<input name="channel" list="channels" placeholder="视频、现场或电话"></label>
+      <datalist id="channels"><option value="视频"><option value="现场"><option value="电话"><option value="在线笔试"></datalist>
+      <label>会议号或地址<input name="venue" placeholder="仅保存在本机"></label>
+      <label>岗位要求<textarea name="requirements" rows="2" placeholder="粘贴关键要求，职位下架后仍能查看"></textarea></label>
+      <label>想问面试官<textarea name="questions" rows="2" placeholder="团队目标、协作方式、入职预期…"></textarea></label>
+      <div id="prepList"></div>
+      <button type="button" class="btn" id="togglePrep" style="margin-top:12px;min-height:44px;width:100%">全部确认</button>
+    </details>
+    <details class="wide session-block" id="entryReview" data-interview><summary>面后复盘 <span id="reviewCount" aria-live="polite"></span></summary>
+      <label>答得好的地方<textarea name="strength" rows="2" placeholder="值得复用的案例和表达"></textarea></label>
+      <label>卡住的问题<textarea name="gap" rows="2" placeholder="哪一步没讲清楚？"></textarea></label>
+      <label>下次怎么答<textarea name="improve" rows="2" placeholder="补充数据、调整思路或重练一遍"></textarea></label>
+    </details>
     <details class="wide" id="entryNotes" data-interview><summary>面试内容、算法题与反馈</summary>
       <label>面试内容<textarea name="content" rows="2"></textarea></label>
       <label>算法题<textarea name="algo" rows="2"></textarea></label>
@@ -1013,11 +1042,22 @@ function load(){
 function interviewRow(values){
   return Object.assign({
     d:todayISO(),t:"",co:"",dept:"",deptHot:false,biz:"",rn:"1",sep:"·",stage:"",
-    algo:"—",algoKind:"plain",content:"",status:"待面试",note:"",contact:"",contactEmail:"",contactPhone:"",jobUrl:"",strike:false,tone:"auto",
+    algo:"—",algoKind:"plain",content:"",status:"待面试",note:"",contact:"",contactEmail:"",contactPhone:"",jobUrl:"",...Object.fromEntries(Object.keys(sessionColumns).map(key=>[key,""])),strike:false,tone:"auto",
     linkOff:false,linkGroup:"",id:uid()
   },values);
 }
 
+const sessionColumns = {position:"应聘职位",channel:"面试方式",venue:"会议号或地址",requirements:"岗位要求",questions:"想问面试官",strength:"答得好的地方",gap:"卡住的问题",improve:"下次怎么答",prep:"准备清单"};
+const prepItems = ["读过岗位", "备好简历", "练过案例", "准备反问", "确认时间", "确认环境"];
+function sessionSummary(row){
+  const count = prepDone(row.prep).length;
+  const summary = [count ? `准备 ${count}/${prepItems.length}` : "",row.channel,row.position].filter(Boolean);
+  return summary.length ? `<small class="session-summary">${summary.map(value=>hlText(value)).join(" · ")}</small>` : "";
+}
+function prepDone(value){
+  const tokens = String(value || "").split("|");
+  return prepItems.filter(item=>tokens.includes(item));
+}
 function normalize(s){
   s.meta = Object.assign({asOf:"", source:"面试记录.csv", savedAt:"", styleV:0}, s.meta||{});
   // 一次性把旧数据升级到新配色（部门标红、重点公司深蓝），不动用户改过的文字
@@ -1121,7 +1161,7 @@ function applyTheme(){
 function esc(s){
   return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
-const APP_VER = "1.9.1";
+const APP_VER = "1.10.0";
 function searchWords(query){
   const text = query.trim().toLowerCase();
   return text ? (window.innerWidth<=820 ? text.split(/\s+/) : [text]) : [];
@@ -1298,7 +1338,7 @@ function filteredRows(){
   if (words.length){
     rows = rows.filter(row=>{
       const date = dateParts(row.d);
-      const values = [row.co,row.dept,row.biz,row.content,row.status,row.note,row.algo,row.stage,row.contact,row.contactEmail,row.contactPhone,row.jobUrl,row.d,date.label,date.wd,row.t,rawValue(row,"round")].join("\n").toLowerCase();
+      const values = [row.co,row.dept,row.biz,row.content,row.status,row.note,row.algo,row.stage,row.contact,row.contactEmail,row.contactPhone,row.jobUrl,...Object.keys(sessionColumns).map(key=>row[key]),row.d,date.label,date.wd,row.t,rawValue(row,"round")].join("\n").toLowerCase();
       return words.every(word=>values.includes(word));
     });
   }
@@ -1570,6 +1610,7 @@ function phoneRows(rows,today,tomorrow,minimal){
       <td class="p-main"><button class="toggle-row" aria-label="编辑${esc(row.co || '该场')}面试" title="${esc(row.co)} ${esc(row.dept)}">
           <span class="p-line"><strong>${hlText(row.co)||"未命名"}</strong><em class="p-time">${esc(row.t)||"时间待定"}${roundLabel ? ` · ${esc(roundLabel)}` : ""}</em></span>
           ${sub ? `<small>${hlText(sub)}</small>` : ""}
+          ${sessionSummary(row)}
           ${sub2 ? `<small class="p-sub2">${hlText(sub2)}</small>` : ""}
         </button></td>
       <td class="c-status" data-field="status"><div class="p-actions"><button class="st ${row.strike?'s-strike':''}" aria-label="修改结果：${esc(row.status || '未设置')}" style="color:${statusColor(kind)}"><i class="dot"></i><span>${esc(phoneStatus(row))||"设结果"}</span></button><button class="row-menu-btn" aria-label="${esc(row.co || '该场')}的更多操作">⋯</button></div></td>
@@ -2323,6 +2364,29 @@ const entryTitle = document.getElementById("entryTitle");
 const entryNotes = document.getElementById("entryNotes");
 for (const status of STATUS_PRESETS) document.getElementById("knownStatuses").append(new Option(status));
 
+const prepList = document.getElementById("prepList");
+prepList.innerHTML = prepItems.map(item=>`<label><input type="checkbox" name="prep" value="${item}">${item}</label>`).join("");
+function checkedPrep(){ return [...prepList.querySelectorAll(":checked")].map(input=>input.value); }
+function paintPrep(){
+  const count = checkedPrep().length;
+  document.getElementById("togglePrep").textContent = count === prepItems.length ? "清空勾选" : "全部确认";
+  document.getElementById("prepCount").textContent = count === prepItems.length ? "准备就绪 ✓" : `还差 ${prepItems.length-count} 项`;
+  document.getElementById("prepMeter").innerHTML = prepItems.map((item,index)=>`<i class="${index<count?'ready':''}"></i>`).join("");
+}
+prepList.addEventListener("change",paintPrep);
+document.getElementById("togglePrep").onclick = ()=>{
+  const check = checkedPrep().length !== prepItems.length;
+  for(const input of prepList.querySelectorAll("input")) input.checked = check;
+  paintPrep();
+};
+function paintReview(){
+  const count = [fields.strength,fields.gap,fields.improve].filter(field=>field.value.trim()).length;
+  document.getElementById("reviewCount").textContent = count ? `已记录 ${count}/3` : "";
+}
+document.getElementById("entryReview").addEventListener("input",paintReview);
+function sessionValues(){
+  return Object.fromEntries(Object.keys(sessionColumns).map(key=>[key,key==="prep" ? checkedPrep().join("|") : fields[key].value.trim()]));
+}
 function entryValues(){ return JSON.stringify([...new FormData(entryForm)]); }
 
 function setEntryMode(mode){
@@ -2368,6 +2432,13 @@ function openEntry(previous = null, editing = null, focusField = "", copied = nu
   fields.content.value = source?.content || "";
   fields.algo.value = source?.algo === "—" ? "" : source?.algo || "";
   fields.note.value = source?.note || "";
+  for(const key of ["position","requirements"]) fields[key].value = (source || previous)?.[key] || "";
+  for(const key of ["channel","venue","questions","strength","gap","improve"]) fields[key].value = editing?.[key] || "";
+  for(const input of prepList.querySelectorAll("input")) input.checked = prepDone(editing?.prep).includes(input.value);
+  paintPrep();
+  paintReview();
+  document.getElementById("entryPrep").open = false;
+  document.getElementById("entryReview").open = false;
   const contactKeys = ["contact","contactEmail","contactPhone","jobUrl"];
   for (const key of contactKeys) fields[key].value = (source || previous)?.[key] || "";
   document.getElementById("entryContact").open = contactKeys.some(key=>fields[key].value);
@@ -2457,7 +2528,7 @@ entryForm.addEventListener("submit",event=>{
   const status = fields.status.value.trim() || "待面试";
   Object.assign(row,{co:company,dept:fields.department.value.trim(),biz:fields.business.value.trim(),
     d:fields.date.value,t:fields.time.value.trim(),status,content:fields.content.value.trim(),note:fields.note.value.trim(),
-    contact:fields.contact.value.trim(),contactEmail:fields.contactEmail.value.trim(),contactPhone:fields.contactPhone.value.trim(),jobUrl:fields.jobUrl.value.trim()});
+    ...sessionValues(),contact:fields.contact.value.trim(),contactEmail:fields.contactEmail.value.trim(),contactPhone:fields.contactPhone.value.trim(),jobUrl:fields.jobUrl.value.trim()});
   if (status!==before?.status && /待面试|约面/.test(status)) row.strike = false;
   if (algorithm!==row.algo){
     row.algo = algorithm;
@@ -2586,10 +2657,10 @@ document.getElementById("qClear").addEventListener("click",()=>{ qEl.value=""; q
    CSV
    ========================================================= */
 function toCSV(){
-  const head = ["日期","时间","公司","部门","业务","轮次","算法题","面试内容","结果","备注","联系人","联系人邮箱","联系人电话","职位链接"];
+  const head = ["日期","时间","公司","部门","业务","轮次","算法题","面试内容","结果","备注","联系人","联系人邮箱","联系人电话","职位链接",...Object.values(sessionColumns)];
   const lines = [head.join(",")];
   sorted(state.rows).forEach(r=>{
-    const cells = [r.d, r.t, r.co, r.dept, r.biz, rawValue(r,"round"), r.algo, r.content, r.status, r.note,r.contact,r.contactEmail,r.contactPhone,r.jobUrl];
+    const cells = [r.d, r.t, r.co, r.dept, r.biz, rawValue(r,"round"), r.algo, r.content, r.status, r.note,r.contact,r.contactEmail,r.contactPhone,r.jobUrl,...Object.keys(sessionColumns).map(key=>r[key])];
     lines.push(cells.map(c=>{
       const s = String(c==null?"":c);
       return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s;
@@ -2643,6 +2714,7 @@ function importCSV(text){
     const roundRaw = pick(iR);
     const m = /^\s*(\S+?)\s*([·•\.\->→]+)\s*(.+)$/.exec(roundRaw);
     out.push({ id:uid(), d:normDate(pick(iD)), t:pick(iT), co:pick(iC), dept:pick(iDept), deptHot:false,
+      ...Object.fromEntries(Object.entries(sessionColumns).map(([key,label])=>[key,pick(head.indexOf(label))])),
       biz:pick(iBiz), contact:pick(iContact),contactEmail:pick(iEmail),contactPhone:pick(iPhone),jobUrl:pick(iJob),
       rn:m?m[1]:roundRaw, sep:m?(/→|->/.test(m[2])?"→":"·"):"·", stage:m?m[3].trim():"",
       algo:pick(iA)||"—", algoKind: pick(iA)&&pick(iA)!=="—"&&pick(iA)!=="无手撕" ? "q":"plain",

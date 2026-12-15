@@ -5,6 +5,43 @@ import { fixture, formField, noHorizontalOverflow, row, rowIds, saveEntry, saved
 
 const withBoard = setupBrowser();
 
+test('准备与复盘：小屏保存、重载、检索和 CSV 往返',async()=>{
+  await withBoard({seed:fixture(),viewport:{width:320,height:740}},async(page,tap)=>{
+    await tap(page.locator('#tMain tr[data-id=morning] .toggle-row'));
+    await tap(page.locator('#entryPrep summary'));
+    const values={position:'架构师',channel:'视频',venue:'会议 019',requirements:'存储,\n计算',questions:'团队规模？'};
+    for(const [key,value] of Object.entries(values)) await formField(page,key).fill(value);
+    for(const box of await page.locator('#prepList input').all()) await box.check();
+    assert.match(await page.locator('#prepCount').innerText(),/准备就绪/);
+    await noHorizontalOverflow(page,320,['#entryForm','#entryPrep']);
+    await tap(page.locator('#entryReview summary'));
+    await formField(page,'improve').fill('补充压测指标');
+    await saveEntry(page,tap);
+    await page.reload();
+    await tap(page.locator('#btnSearchM'));
+    await page.locator('#q').fill('压测指标');
+    assert.deepEqual(await rowIds(page),['morning']);
+    const csv=await page.evaluate(()=>toCSV());
+    await withConfirmation(page,true,()=>page.evaluate(text=>importCSV(text),csv));
+    const restored=(await savedState(page)).rows.find(item=>item.position==='架构师');
+    for(const [key,value] of Object.entries(values)) assert.equal(restored[key],value);
+    assert.equal(restored.prep.split('|').length,6);
+    assert.equal(restored.improve,'补充压测指标');
+  });
+});
+
+test('下一轮只复用岗位信息，不复用会场、清单和复盘',async()=>{
+  const seed=fixture();
+  Object.assign(seed.rows[0],{position:'研发',requirements:'存储',venue:'旧会场',prep:'确认时间',gap:'卡点'});
+  await withBoard({seed},async page=>{
+    await page.evaluate(()=>openEntry(state.rows.find(item=>item.position==='研发')));
+    assert.equal(await formField(page,'position').inputValue(),'研发');
+    assert.equal(await formField(page,'requirements').inputValue(),'存储');
+    for(const key of ['venue','gap']) assert.equal(await formField(page,key).inputValue(),'');
+    assert.equal(await page.locator('#prepList :checked').count(),0);
+  });
+});
+
 test('跨年回到前台时自动刷新到期筛选，不写回原始日期',async()=>{
   const seed=fixture();
   seed.plan=[{id:'dec',co:'云帆',due:'2026-12-31'},{id:'jan',co:'星河',due:'2027-01-01'}];
