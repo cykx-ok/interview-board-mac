@@ -71,7 +71,11 @@
   #entryForm h2{font-size:20px;margin:0 0 3px}
   #entryForm .wide{grid-column:1/-1}
   #entryForm label{display:grid;gap:6px;font-size:12px;font-weight:600;color:var(--ink-2)}
-  #entryForm input,#entryForm select{width:100%;min-width:0;height:37px;padding:0 10px;font:400 14px -apple-system,'PingFang SC',sans-serif;color:var(--ink);border:1px solid var(--chip-line);border-radius:8px;background:var(--bg);-webkit-user-select:text}
+  #entryForm input,#entryForm textarea{width:100%;min-width:0;height:37px;padding:0 10px;font:400 14px system-ui,sans-serif;color:var(--ink);border:1px solid var(--chip-line);border-radius:8px;background:var(--bg);-webkit-user-select:text}
+  #entryForm textarea{height:auto;min-height:68px;padding:8px 10px;resize:vertical;line-height:1.45}
+  #entryForm textarea:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+  #entryForm details summary{cursor:pointer;color:var(--navy);font-size:13px;line-height:40px}
+  #entryForm details label + label{margin-top:12px}
   #entryForm footer{display:flex;justify-content:flex-end;gap:9px;padding-top:16px;border-top:1px solid var(--line)}
   #entryError{font-size:12px;color:var(--red)}
   body.composing{overflow:hidden}
@@ -155,19 +159,19 @@
     html{overflow-x:clip;-webkit-tap-highlight-color:transparent}
     body{overscroll-behavior-x:contain;touch-action:manipulation;overflow-x:visible;max-width:100%}
     :root{--side:0px;--hdh:92px}
-    .page,.page.linked{margin-left:0!important;padding:0 14px 96px!important;max-width:none}
+    .page,.page.linked{margin-left:0!important;padding:0 14px calc(110px + env(safe-area-inset-bottom))!important;max-width:none}
     .rail{display:none}
     #savedAt{display:none}
 
     /* ---------- 顶部：标题 + 三个幽灵图标 ---------- */
     .sec{position:sticky;top:0;z-index:56;display:block;margin:0;padding:10px 0 4px;background:var(--bg);transition:padding .16s ease}
     body.scrolled .sec{padding:6px 0 7px;box-shadow:0 1px 0 color-mix(in srgb,var(--line) 65%,transparent)}
-    h1{font-size:19px;line-height:1.15;letter-spacing:-.02em;font-weight:700;padding-right:112px;transition:font-size .16s ease}
+    h1{font-size:19px;line-height:1.15;letter-spacing:-.02em;font-weight:700;padding-right:134px;transition:font-size .16s ease}
     body.scrolled h1{font-size:15px}
     #summary{font-size:10.8px;margin-top:4px;color:var(--ink-4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em;transition:opacity .12s ease}
     body.scrolled #summary{opacity:0;height:0;margin:0}
     .topacts{position:absolute;right:-4px;top:6px;display:flex;gap:0}
-    .topacts button{width:34px;height:34px;padding:0;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font-size:13px;line-height:1}
+    .topacts button{width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font-size:13px;line-height:1}
     .topacts button:active{background:var(--active);color:var(--navy)}
     .topacts svg{width:19px;height:19px;stroke-width:1.6}
 
@@ -196,12 +200,11 @@
     .actions #btnAdd svg,.actions #btnAddPlan svg{width:22px;height:22px;stroke-width:2}
 
     /* ---------- 跟进提示：细字，不做胶囊 ---------- */
-    #agenda{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;margin:8px 0 2px;padding:0 0 2px;scrollbar-width:none;align-items:center}
-    #agenda::-webkit-scrollbar{display:none}
-    #agenda button{flex:none;height:24px;padding:0 8px;border-radius:6px;font-size:11px;font-weight:500;color:var(--ink-3);background:transparent;border:0}
+    #agenda{gap:4px 6px;margin:8px 0 4px;align-items:center}
+    #agenda button{min-height:34px;padding:0 8px;border-radius:8px;font-size:12px;font-weight:600;color:var(--ink-3);background:var(--rail);border:0}
     #agenda button[aria-pressed=true]{color:var(--navy);background:color-mix(in srgb,var(--navy) 9%,transparent);font-weight:600}
     #agenda button:active{background:var(--active)}
-    #agenda .next{max-width:84%}
+    #agenda .next{flex:1 1 100%;max-width:100%;min-width:0;justify-content:flex-start;color:var(--navy);background:var(--active)}
 
     /* ---------- 列表 ---------- */
     .card{background:transparent;border:0;border-radius:0;box-shadow:none}
@@ -231,18 +234,17 @@
     #tMain thead,#tPlan thead{display:none}
     #tMain th,#tMain td,#tPlan td{padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:0}
     #tMain tr[data-id] td.p-main,#tMain tr[data-id] td.c-status{border-bottom:1px solid color-mix(in srgb,var(--line) 52%,transparent)}
-    #tMain tr[data-id].has-detail td.p-main,#tMain tr[data-id].has-detail td.c-status{border-bottom:0}
     #tPlan td{border-bottom:1px solid color-mix(in srgb,var(--line) 52%,transparent)}
     #tMain tbody tr:last-child td{border-bottom:0}
     #tMain tbody tr:active td{background:color-mix(in srgb,var(--ink) 4%,transparent)}
     #tMain tbody tr.expanded td{background:color-mix(in srgb,var(--ink) 3%,transparent)}
     #tMain tr{height:50px}
     #tMain tr.month-row{height:26px}
-    #tMain tr.company-row td{background:transparent!important}
-    #tMain tr.company-row td:first-child{box-shadow:none!important}
-    #tMain tr.company-row td.p-main{box-shadow:none!important}
+    #tMain tr.company-row td.day{background:transparent;box-shadow:none}
+    #tMain tr.company-row td.p-main{padding-left:7px!important}
+    html:not([data-company-bg=off]) #tMain tr.company-row td.p-main{box-shadow:inset 2px 0 var(--accent)}
     #tMain .toggle-row::before{display:none!important}
-    #tMain .toggle-row:focus,#tMain .toggle-row:focus-visible,#tMain .st:focus-visible,#tPlan button:focus-visible{outline:none!important}
+    #tMain :is(.toggle-row,.st,.row-menu-btn):focus-visible,#tPlan button:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
 
     /* 日期列 */
     #tMain td.day{width:48px;padding:9px 2px 0 0!important;vertical-align:top;font-size:12px;font-weight:650;color:var(--ink);letter-spacing:-.01em;overflow:visible;text-overflow:clip}
@@ -256,7 +258,6 @@
     #tMain .toggle-row{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:3px;width:100%;height:100%;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit}
     html{scrollbar-width:none}
     body ::-webkit-scrollbar{width:0!important;height:0!important}
-    #tMain{padding-bottom:96px}
     #tMain td.day{vertical-align:top!important;padding-top:9px!important}
     #boardWrap.minimal #tMain td.day{padding-top:6px!important}
     #tMain .toggle-row{width:100%;display:block;text-align:left}
@@ -264,7 +265,7 @@
     #tMain .p-line{display:flex;align-items:baseline;gap:6px;min-width:0;width:100%}
     #tMain td.c-status{width:56px!important;padding:0 4px 0 0!important}
     #tMain .p-line strong{font-size:14px;font-weight:650;letter-spacing:-.01em;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto;max-width:70%}
-    #tMain .p-time{font-size:10.3px;color:var(--ink-4);font-variant-numeric:tabular-nums;font-style:normal;white-space:nowrap;flex:none;margin-left:auto;padding-left:5px;letter-spacing:.01em}
+    #tMain .p-time{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;font-style:normal;white-space:nowrap;flex:0 1 auto;margin-left:auto;padding-left:4px;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;max-width:45%}
     #tMain .toggle-row small{display:block;margin:0;line-height:1.32;font-size:11.2px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     #tMain .toggle-row small.p-sub2{color:var(--ink-4);font-size:10.6px}
 
@@ -275,6 +276,14 @@
     #tMain td.c-status .st i.dot,#tPlan td.c-status .st i.dot{width:4.5px;height:4.5px;border-radius:50%;background:currentColor;flex:none;opacity:.9;display:block}
     #tMain td.c-status .st span{overflow:hidden;text-overflow:ellipsis}
     #tMain td.c-status .row-menu-btn,#tPlan td.c-status .row-menu-btn{display:none}
+    #tMain .p-actions{display:flex;justify-content:flex-end;align-items:stretch;min-height:48px;gap:2px}
+    #tMain td.c-status .p-actions .st{flex:1;min-width:0;min-height:inherit}
+    #tMain td.c-status .p-actions .row-menu-btn{display:grid;place-items:center;position:static;transform:none;width:32px;height:auto;min-height:inherit;flex:none;opacity:1;line-height:1}
+    #tMain tr.phone-record .toggle-row{min-height:48px;height:auto}
+    #tMain tr.phone-record .p-line{height:auto;line-height:1.2}
+    #boardWrap.minimal #tMain tr.phone-record .toggle-row,#boardWrap.minimal #tMain tr.phone-record .p-actions{min-height:36px}
+    #boardWrap.minimal #tMain tr.phone-record .p-line strong{font-size:13px}
+    #boardWrap.minimal #tMain tr.phone-record .p-time{font-size:10.5px}
 
     /* ---------- 极简：一行 30dp ---------- */
     #boardWrap.minimal #tMain tr{height:28px}
@@ -308,14 +317,6 @@
     #tMain .more-fields>div{display:flex;gap:8px;font-size:11.4px;line-height:1.55;align-items:flex-start}
     #tMain .more-fields label{flex:0 0 46px;color:var(--ink-4);font-size:10.4px;padding-top:1px}
     #tMain .more-fields div[data-field]{flex:1;min-width:0;color:var(--ink-2);white-space:pre-wrap;word-break:break-word}
-    #tMain tr.expanded td.p-main{padding-top:0!important;padding-bottom:0!important}
-    #tMain tr.expanded{height:50px}
-    #tMain tr.has-detail td{border-bottom:0}
-    #tMain tr.detail-row{height:auto}
-    #tMain tr.detail-row td{padding:0 2px 14px 46px!important;border-bottom:1px solid color-mix(in srgb,var(--line) 52%,transparent);background:transparent;white-space:normal}
-    #tMain tr.detail-row .more-fields{margin-top:0;padding:11px 4px 0 0;border-top:1px dashed color-mix(in srgb,var(--line) 80%,transparent);gap:9px}
-    #tMain tr.detail-row .more-fields>div{font-size:11.6px}
-    #tMain tr.detail-row .more-fields label{flex:0 0 44px}
     @keyframes detailIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 
     /* ---------- 待办表 ---------- */
@@ -325,6 +326,10 @@
     #tPlan tr{height:54px}
     #tPlan tr:last-child td{border-bottom:0}
     #tPlan td{padding:8px 4px;font-size:12.4px;vertical-align:middle;border-bottom:1px solid color-mix(in srgb,var(--line) 52%,transparent)}
+    #tPlan .plan-edit{display:block;width:100%;text-align:left;min-height:44px}
+    #tPlan .plan-edit strong{overflow:hidden;text-overflow:ellipsis}
+    #tPlan .plan-done{height:44px;width:44px;border-radius:8px;color:var(--navy);font-size:17px}
+    #tPlan tr.done .plan-edit strong{text-decoration:line-through;color:var(--ink-3)!important}
     #tPlan td.day{width:52px;padding:9px 2px 9px 0;font-size:9.6px;font-weight:500;color:var(--ink-4);line-height:1.35;overflow:visible;text-overflow:clip;white-space:normal}
     #tPlan td.day b{display:block;font-size:12px;font-weight:650;color:var(--ink);letter-spacing:-.01em}
     #tPlan td.day span{display:block;font-size:9.2px;font-weight:500;color:var(--ink-4);margin-top:2px}
@@ -333,7 +338,7 @@
     #tPlan .p-line strong{font-size:13.8px;font-weight:650;letter-spacing:-.01em;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     #tPlan td.c-status{width:26px;padding:0!important}
     #tPlan .row-menu-btn{width:26px!important;font-size:15px!important;color:var(--ink-4)!important;opacity:.55;background:none!important;border:0!important;padding:0!important;line-height:1!important}
-    #tPlan .p-time{margin-left:auto;font-style:normal;font-size:10px;color:var(--ink-3);flex:none}
+    #tPlan .p-time{margin-left:auto;font-style:normal;font-size:11px;color:var(--ink-3);max-width:55%;overflow:hidden;text-overflow:ellipsis}
     #tPlan .p-main small{display:block;margin-top:3px;font-size:11px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     #tPlan .p-main small.p-sub2{color:var(--ink-4)}
 
@@ -374,6 +379,16 @@
     body .popover .grid{grid-template-columns:repeat(3,1fr);gap:6px;padding:2px 6px 6px}
     body .popover .grid .item{height:36px;justify-content:center;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:8px;font-size:12px;padding:0 6px}
     body .popover .sep{margin:4px 8px;opacity:.6}
+    body .popover.show{max-height:74vh;max-height:74dvh;overscroll-behavior:contain}
+    body #filters{max-height:84dvh;overscroll-behavior:contain}
+    body .drawer{max-height:86dvh}
+    body #composer{align-items:end;padding:0;background:rgba(4,9,20,.52)}
+    body #entryForm{box-sizing:border-box;width:100%;max-height:100%;padding:18px 16px max(12px,env(safe-area-inset-bottom));gap:12px;border:1px solid var(--line);border-radius:20px 20px 0 0;overscroll-behavior:contain}
+    body #entryForm h2{font-size:18px;outline:none}
+    body #entryForm :is(input,textarea){min-height:44px;font-size:16px}
+    body #entryForm input[type=date]{padding-inline:5px}
+    body #entryForm footer{position:sticky;bottom:-12px;background:var(--card);padding:10px 0 12px;margin-bottom:-12px;z-index:1}
+    body #entryForm footer .btn{min-height:44px}
     body .pop-scrim{position:fixed;inset:0;z-index:94;background:rgba(4,9,20,.52);display:none}
     body .pop-scrim.show{display:block;animation:fadeIn .16s ease}
     @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -389,6 +404,9 @@
     .empty .empty-ic svg{width:20px;height:20px}
     .empty .empty-tip{margin:0 0 14px;font-size:11.5px;color:var(--ink-4)}
     .empty .btn{height:34px;padding:0 14px;border-radius:9px;font-size:12.5px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:transparent;color:var(--navy);font-weight:600}
+    .empty #emptyDemo{min-height:44px}
+    body .toast{bottom:calc(62px + env(safe-area-inset-bottom));min-height:44px;width:max-content;max-width:calc(100% - 24px);padding:6px 12px;display:flex;align-items:center}
+    body .toast button{min-height:36px;flex:none}
 
     @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
   }
@@ -410,6 +428,7 @@
   .popover .item{padding:7px 10px;border-radius:7px;font-size:13px;color:var(--ink-2);cursor:pointer;white-space:nowrap;
     display:flex;align-items:center;gap:6px;}
   .popover .item:hover{background:var(--row-hover);}
+  .popover button.item{width:100%;text-align:left;white-space:normal}
   .popover .item.danger{color:var(--red);}
   .popover .item .tick{font-size:11px;color:var(--navy);width:10px;flex:none;}
   .keys-pop .item .tick{width:46px;font-size:12px;font-weight:700;color:var(--ink-2)}
@@ -631,15 +650,27 @@
 </nav>
 <div id="composer" role="dialog" aria-modal="true" aria-labelledby="entryTitle" hidden>
   <form id="entryForm" autocomplete="off">
-    <h2 class="wide" id="entryTitle">新增面试</h2>
+    <h2 class="wide" id="entryTitle" tabindex="-1">新增面试</h2>
     <label class="wide">公司<input name="company" placeholder="输入或选择公司" list="knownCompanies" required></label>
     <datalist id="knownCompanies"></datalist>
-    <label>日期<input name="date" type="date" required></label>
-    <label>开始时间<input name="time" type="time"></label>
+    <label data-interview>日期<input name="date" type="date" required></label>
+    <label data-interview>时间<input name="time" placeholder="例如 14:30 或 14:30-15:30"></label>
     <label>部门<input name="department" placeholder="选填"></label>
-    <label>业务<input name="business" placeholder="选填"></label>
-    <label>轮次<input name="round" placeholder="例如 2·技术面"></label>
-    <label>状态<select name="status"></select></label>
+    <label data-interview>业务<input name="business" placeholder="选填"></label>
+    <label data-interview>轮次<input name="round" placeholder="例如 2·技术面"></label>
+    <label data-interview>状态<input name="status" list="knownStatuses" placeholder="例如 待反馈"></label>
+    <datalist id="knownStatuses"></datalist>
+    <details class="wide" id="entryNotes" data-interview><summary>面试内容、算法题与反馈</summary>
+      <label>面试内容<textarea name="content" rows="2"></textarea></label>
+      <label>算法题<textarea name="algo" rows="2"></textarea></label>
+      <label>反馈备注<textarea name="note" rows="2"></textarea></label>
+    </details>
+    <label data-plan hidden>类型<input name="taskType" list="knownTaskTypes" placeholder="例如 笔试"></label>
+    <datalist id="knownTaskTypes"><option>笔试</option><option>准备约面</option><option>信息收集</option><option>HR 投递</option><option>跟进反馈</option></datalist>
+    <label data-plan hidden>登记日期<input name="taskDate" placeholder="例如 12月15日"></label>
+    <label data-plan hidden>截止时间<input name="taskDue" placeholder="例如 12月20日"></label>
+    <label data-plan class="wide" hidden>行动备注<textarea name="taskNote" rows="2"></textarea></label>
+    <button type="button" class="btn wide" id="deleteTask" hidden>删除这项待办</button>
     <div class="wide" id="entryError" role="alert" hidden></div>
     <footer class="wide"><button type="button" class="btn" id="cancelEntry">取消</button><button class="btn primary" type="submit">保存面试</button></footer>
   </form>
@@ -651,6 +682,7 @@
 <div class="toast" id="toast" role="status"></div>
 <div id="saveError" role="alert" hidden>未能保存，请重试或导出 JSON 备份。 <button class="btn" id="retry">重试</button></div>
 <input type="file" id="fileInput" accept=".csv,text/csv" class="hidden">
+<input type="file" id="backupInput" accept=".json,application/json" class="hidden">
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer">
@@ -691,6 +723,9 @@
       <div class="set-row">统计截至 <span contenteditable="true" id="asOf"></span></div>
       <div class="hint" id="dataPath">数据文件：~/Library/Application Support/面试记录小助手/data.json</div>
       <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+      <button class="btn" id="btnRestoreJson">恢复 JSON 备份</button>
+      <button class="btn" id="btnImportCSV">导入 CSV</button>
+      <button class="btn" id="btnExportCSV">导出 CSV</button>
       <button class="btn" id="btnEmpty">清空记录，开始使用</button>
       <button class="btn" id="btnReset">恢复示例数据</button>
     </div>
@@ -802,7 +837,8 @@ function load(){
   if (!raw){
     try{ const s = localStorage.getItem(KEY); if (s) raw = JSON.parse(s); }catch(e){}
   }
-  state = normalize(raw || clone(DEMO));
+  state = normalize(raw || (window.caiyu ? {rows:[],plan:[],settings:{layout:"overview"}} : clone(DEMO)));
+  if (!raw && !window.caiyu && window.innerWidth<=820) state.settings.layout = "minimal";
 }
 
 function interviewRow(values){
@@ -830,7 +866,7 @@ function normalize(s){
   s.settings = Object.assign({theme:"dark", density:"normal", layout:"overview", companyBg:"soft", showArrows:true, showDayTag:true, toneByStatus:true}, s.settings||{});
   s.groups = s.groups || {};
   s.rows = (s.rows||[]).map(interviewRow);
-  s.plan = (s.plan||[]).map(r=>Object.assign({reg:"",due:"—",co:"",dept:"",type:"笔试",expect:"—",id:uid()}, r));
+  s.plan = (s.plan||[]).map(r=>Object.assign({reg:"",due:"—",co:"",dept:"",type:"笔试",expect:"—",done:false,id:uid()}, r));
   return s;
 }
 
@@ -891,12 +927,16 @@ function paintTopActions(){
 }
 function applyTheme(){
   const dark = isDark();
-  if (document.documentElement.dataset.preference !== state.settings.theme){
-    document.documentElement.dataset.preference = state.settings.theme;
+  const root = document.documentElement;
+  if (root.dataset.preference !== state.settings.theme){
+    root.dataset.preference = state.settings.theme;
     window.webkit?.messageHandlers?.appearance?.postMessage(state.settings.theme);
-    try { window.caiyu?.appearance?.(dark ? "dark" : "light"); } catch (error) {}
   }
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  if (root.dataset.theme !== (dark ? "dark" : "light") || !root.dataset.nativeThemeReady){
+    try { window.caiyu?.appearance?.(dark ? "dark" : "light"); } catch (error) {}
+    root.dataset.nativeThemeReady = "true";
+  }
+  root.dataset.theme = dark ? "dark" : "light";
   document.documentElement.dataset.density = state.settings.density || "normal";
   document.documentElement.dataset.companyBg = state.settings.companyBg;
   const btn = document.getElementById("btnTheme");
@@ -974,22 +1014,20 @@ function statusColor(kind){
 }
 function toneColor(tone){ return pal()[tone] || pal().black; }
 
-function toneOf(r, all){
+let progressingCompanies = new Set();
+function toneOf(r){
   if (!state.settings.toneByStatus) return "black";
   if (r.tone && r.tone !== "auto") return r.tone;
-  const same = all.filter(x=>x.co===r.co);
-  const hasPass = same.some(x=>{const k=classify(x); return k==="pass"||k==="offer";});
+  if (progressingCompanies.has(r.co)) return "green";
   const k = classify(r);
-  if (hasPass) return "green";
   if (k==="pending"||k==="hr") return "blue";
   if (k==="fail") return "black";
   if (k==="drop") return "gray";
   return "black";
 }
 
-function sorted(rows){
-  return rows.slice().sort((left,right)=>left.d.localeCompare(right.d) || left.t.localeCompare(right.t,"zh-CN",{numeric:true}));
-}
+const timeOrder = new Intl.Collator("zh-CN",{numeric:true});
+function sorted(rows){ return rows.slice().sort((left,right)=>left.d.localeCompare(right.d) || timeOrder.compare(left.t,right.t)); }
 
 /* ---------- 连线分组 ---------- */
 const ACCENTS = ["#087d70","#8053bc","#316dc2","#bb631c","#22778b","#bb4c78"];
@@ -1003,17 +1041,13 @@ function groupStyle(key){
   return { color: g.color || "", dash: g.dash !== false };
 }
 function buildAccent(rows){
-  const order = [];
-  rows.forEach(r=>{ const k = groupKeyOf(r); if (!order.includes(k)) order.push(k); });
-  const map = new Map(); let i = 0;
-  order.forEach(k=>{
-    if (rows.filter(x=>groupKeyOf(x)===k).length > 1){
-      const st = groupStyle(k);
-      const palette = isDark() ? DARK_ACCENTS : ACCENTS;
-      map.set(k, st.color || palette[i % palette.length]);
-      i++;
-    }
-  });
+  const sizes = new Map();
+  for (const row of rows){ const key = groupKeyOf(row); sizes.set(key,(sizes.get(key)||0)+1); }
+  const palette = isDark() ? DARK_ACCENTS : ACCENTS;
+  const map = new Map();
+  for (const [key,size] of sizes){
+    if (size>1) map.set(key,groupStyle(key).color || palette[map.size%palette.length]);
+  }
   return map;
 }
 
@@ -1025,7 +1059,7 @@ const CATS = {
   fail: {test:(row)=> classify(row)==="fail"},
   pending:{test:(row)=> ["pending","hr"].includes(classify(row))},
   offer:{test:(row)=> classify(row)==="offer"},
-  progress:{test:(row,all)=>all.some(record=>record.co===row.co && ["pass","offer"].includes(classify(record)))}
+  progress:{test:(row)=>progressingCompanies.has(row.co)}
 };
 const filterToggle = document.getElementById("filterToggle");
 const filters = document.getElementById("filters");
@@ -1148,6 +1182,7 @@ function companyHue(name){
 
 function render(){
   applyTheme();
+  progressingCompanies = new Set(state.rows.filter(row=>["pass","offer"].includes(classify(row))).map(row=>row.co));
   for (const row of [...state.rows,...state.plan]) companyHue(row.co);
   fillOptions(companyFilter,"co");
   fillOptions(roundFilter,"rn");
@@ -1173,8 +1208,9 @@ function renderStats(){
   for (const [key,category] of Object.entries(CATS)){
     counts[key] = rows.filter(row=>category.test(row,state.rows)).length;
   }
+  const remaining = state.plan.filter(task=>!task.done).length;
   const sections = [
-    ["", "全部面试", "grid", rows.length], ["plan", "待办事项", "list", state.plan.length],
+    ["", "全部面试", "grid", rows.length], ["plan", "待办事项", "list", remaining],
     ["pending", "待进行", "clock", counts.pending], ["pass", "已通过", "check", counts.pass],
     ["offer", "谈薪 / Offer", "award", counts.offer], ["fail", "未通过", "archive", counts.fail],
     ["progress", "通过公司全程", "folder", counts.progress]
@@ -1185,14 +1221,20 @@ function renderStats(){
     (index===2 ? '<hr><small>面试进度</small>' : '') +
     `<button title="${label}" class="stat ${current===key?'active':''}" aria-pressed="${current===key}" data-cat="${key}">${icon(symbol)}<span>${label}</span><b>${count}</b></button>`).join("");
   document.getElementById("sectionTitle").textContent = sections.find(section=>section[0]===current)[1];
-  document.querySelectorAll("#tabbar .stat").forEach(button=>button.classList.toggle("on", (button.dataset.cat||"")===(current||"")));
+  document.querySelectorAll("#tabbar .stat").forEach(button=>{
+    const active = button.dataset.cat===current;
+    button.classList.toggle("on",active);
+    if (active) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  });
+  document.getElementById("btnSearchM").hidden = planning;
   const planTab = document.querySelector('#tabbar .stat[data-cat=plan]');
   if (planTab){
     planTab.querySelector("i.badge")?.remove();
-    if (state.plan.length){
+    if (remaining){
       const badge = document.createElement("i");
       badge.className = "badge";
-      badge.textContent = state.plan.length > 99 ? "99+" : state.plan.length;
+      badge.textContent = remaining > 99 ? "99+" : remaining;
       planTab.appendChild(badge); planTab.classList.add("has-badge");
     } else planTab.classList.remove("has-badge");
   }
@@ -1216,16 +1258,21 @@ function renderAgenda(rows){
   const today = todayISO();
   const now = new Date();
   const minutes = now.getHours()*60+now.getMinutes();
-  const groups = {feedback:[],review:[]};
+  const groups = {today:[],feedback:[],review:[]};
   let next;
   for (const row of rows){
     const kind = classify(row);
+    if (row.d===today) groups.today.push(row);
     if (kind==="feedback") groups.feedback.push(row);
     if (kind!=="pending" || /待约/.test(row.status)) continue;
     if (row.d<today){ groups.review.push(row); continue; }
     const time = /^(\d{1,2})[:：](\d{2})/.exec(row.t.trim());
     if (!time || +time[1]>23 || +time[2]>59) continue;
-    if (row.d===today && +time[1]*60 + +time[2]<minutes) continue;
+    if (row.d===today && +time[1]*60 + +time[2]<minutes){
+      const end = /[-–—~～至]\s*(\d{1,2})[:：](\d{2})/.exec(row.t.trim());
+      if (!end || +end[1]*60 + +end[2]<minutes) groups.review.push(row);
+      continue;
+    }
     next ||= row;
   }
   if (next && !view.follow){
@@ -1236,13 +1283,19 @@ function renderAgenda(rows){
     button.onclick = ()=>locateRow(next.id);
     agenda.appendChild(button);
   }
-  for (const [key,label] of [["feedback","待反馈"],["review","日期已过 · 待更新"]]){
+  for (const [key,label] of [["today","今天"],["feedback","待反馈"],["review","已过期 · 待更新"]]){
     if (!groups[key].length && view.follow!==key) continue;
     const button = document.createElement("button");
     const active = view.follow===key;
     button.setAttribute("aria-pressed",String(active));
     button.innerHTML = `${label} <b>${groups[key].length}</b>${active ? " ×" : ""}`;
-    button.onclick = ()=>{ view.follow = active ? "" : key; renderMain(); requestAnimationFrame(drawArrows); };
+    button.dataset.follow = key;
+    button.onclick = ()=>{
+      view.follow = active ? "" : key;
+      renderMain();
+      agenda.querySelector(`[data-follow="${key}"]`)?.focus({preventScroll:true});
+      requestAnimationFrame(drawArrows);
+    };
     agenda.appendChild(button);
   }
   return groups[view.follow] || rows;
@@ -1287,7 +1340,7 @@ function overviewRows(rows,today,tomorrow,minimal){
     return `<tr data-id="${row.id}" class="${classes}" style="${companyHue(row.co)}">
       ${days[index] ? `<td class="day" rowspan="${days[index]}" title="${esc(row.d)}">${esc(date)}<span class="${tag?'upcoming':''}">${weekday}</span></td>` : ""}
       ${slots[index] ? `<td class="slot ${slotEnd?'end-slot':''}" rowspan="${slots[index]}" title="${esc(row.t)}">${esc(row.t)||"—"}</td>` : ""}
-      <td class="company-cell"><button class="toggle-row" aria-expanded="${expanded}" title="${expanded?'收起':'展开'} · ${esc(row.co)} ${esc(row.dept)}"><strong style="color:${minimal?'var(--ink)':toneColor(toneOf(row,state.rows))}">${esc(row.co)||"未命名"}</strong><small>${esc(row.dept)}</small></button>
+      <td class="company-cell"><button class="toggle-row" aria-expanded="${expanded}" title="${expanded?'收起':'展开'} · ${esc(row.co)} ${esc(row.dept)}"><strong style="color:${minimal?'var(--ink)':toneColor(toneOf(row))}">${esc(row.co)||"未命名"}</strong><small>${esc(row.dept)}</small></button>
         ${expanded ? extraFields(row,companyFields) : ""}</td>
       <td><button class="brief" data-expand title="${esc(round)}">${esc(round)||"—"}</button>
         ${expanded ? extraFields(row,[["d","日期"],["t","时间"],["round","轮次"]]) : ""}</td>
@@ -1304,15 +1357,14 @@ function phoneStatus(row){
 }
 function phoneRows(rows,today,tomorrow,minimal){
   const days = groupSpans(rows,row=>row.d);
+  const months = groupSpans(rows,row=>row.d.slice(0,7));
   const crossYear = rows.some(row=>row.d.slice(0,4)!==today.slice(0,4));
   return rows.map((row,index)=>{
     const kind = classify(row);
-    const expanded = view.expanded===row.id;
     const tag = state.settings.showDayTag && (row.d===today || row.d===tomorrow);
     const date = row.d.slice(8);
     const weekday = tag ? (row.d===today ? "今天" : "明天") : dateParts(row.d).wd;
-    const monthShift = index===0 || rows[index-1].d.slice(0,7)!==row.d.slice(0,7);
-    const monthCount = monthShift ? rows.filter(r=>r.d.slice(0,7)===row.d.slice(0,7)).length : 0;
+    const monthCount = months[index];
     const round = row.stage ? rawValue(row,"round") : (/^\d+$/.test(row.rn) ? `第 ${row.rn} 轮` : row.rn);
     const notes = [row.note,row.content,row.algo].filter(text=>text && text!=="—");
     const brief = notes.find(text=>text.toLowerCase().includes(view.q.trim().toLowerCase())) || notes[0] || "";
@@ -1321,20 +1373,17 @@ function phoneRows(rows,today,tomorrow,minimal){
     const sub2 = detail ? [row.content,row.algo].filter(t=>t && t!=="—").map(t=>String(t).replace(/\n/g," ")).join(" · ") : "";
     const roundLabel = row.stage ? String(row.stage).trim() : (/^\d+$/.test(String(row.rn)) ? `第 ${row.rn} 轮` : String(row.rn||"").trim());
     const sub = minimal ? "" : [row.dept,roundLabel,other].map(text=>String(text||"").trim()).filter(Boolean).join(" · ");
-    const dayLabel = minimal ? (tag ? weekday : weekday.slice(-1)) : "";
-    const classes = [row.co.trim() && "company-row",["fail","drop"].includes(kind) && "dead",expanded && "expanded",expanded && "has-detail",row.d===today && "is-today"].filter(Boolean).join(" ");
-    const fields = [["content","面试内容"],["algo","算法题"],["note","反馈备注"],["biz","业务"],["d","日期"],["t","时间"],["round","轮次"]];
-    return `${monthShift ? `<tr class="month-row"><td colspan="3"><div class="mrow"><span>${Number(row.d.slice(5,7))} 月${crossYear ? " " + row.d.slice(0,4) : ""}</span><b>${monthCount} 场</b></div></td></tr>` : ""}
+    const classes = ["phone-record",row.co.trim() && "company-row",["fail","drop"].includes(kind) && "dead",row.d===today && "is-today"].filter(Boolean).join(" ");
+    return `${monthCount ? `<tr class="month-row"><td colspan="3"><div class="mrow"><span>${Number(row.d.slice(5,7))} 月${crossYear ? " " + row.d.slice(0,4) : ""}</span><b>${monthCount} 场</b></div></td></tr>` : ""}
       <tr data-id="${row.id}" class="${classes}" style="${companyHue(row.co)}">
       ${days[index] ? `<td class="day${row.d===today?' is-today':''}" rowspan="${days[index]}" title="${esc(row.d)}"><span class="dwrap"><b>${esc(date)}</b><span class="${tag?'upcoming':''}">${esc(weekday)}</span></span></td>` : ""}
-      <td class="p-main"><button class="toggle-row" aria-expanded="${expanded}" title="${expanded?'收起':'展开'} · ${esc(row.co)} ${esc(row.dept)}">
-          <span class="p-line"><strong style="color:${minimal?'var(--ink)':`color-mix(in srgb, ${toneColor(toneOf(row,state.rows))} 58%, var(--ink))`}">${hlText(row.co)||"未命名"}</strong><em class="p-time">${esc(row.t)||"—"}</em></span>
+      <td class="p-main"><button class="toggle-row" aria-label="编辑${esc(row.co || '该场')}面试" title="${esc(row.co)} ${esc(row.dept)}">
+          <span class="p-line"><strong style="color:${minimal?'var(--ink)':`color-mix(in srgb, ${toneColor(toneOf(row))} 58%, var(--ink))`}">${hlText(row.co)||"未命名"}</strong><em class="p-time">${esc(row.t)||"—"}</em></span>
           ${minimal ? "" : `<small>${sub ? hlText(sub) : "补充部门、轮次"}</small>`}
           ${sub2 ? `<small class="p-sub2">${hlText(sub2)}</small>` : ""}
         </button></td>
-      <td class="c-status" data-field="status"><button class="st ${row.strike?'s-strike':''}" style="color:${statusColor(kind)}"><i class="dot"></i><span>${esc(phoneStatus(row))||"设置结果"}</span></button><button class="row-menu-btn" title="更多操作">⋯</button></td>
-    </tr>
-    ${expanded ? `<tr class="detail-row"><td colspan="3">${extraFields(row,fields)}</td></tr>` : ""}`;
+      <td class="c-status" data-field="status"><div class="p-actions"><button class="st ${row.strike?'s-strike':''}" aria-label="修改结果：${esc(row.status || '未设置')}" style="color:${statusColor(kind)}"><i class="dot"></i><span>${esc(phoneStatus(row))||"设结果"}</span></button><button class="row-menu-btn" aria-label="${esc(row.co || '该场')}的更多操作">⋯</button></div></td>
+    </tr>`;
   }).join("");
 }
 
@@ -1342,7 +1391,8 @@ function renderMain(){
   const rows = renderAgenda(sorted(visibleRows()));
   const companies = new Set(rows.map(row=>row.co.trim()).filter(Boolean));
   const summary = document.getElementById("summary");
-  summary.textContent = view.cat === "plan" ? state.plan.length + " 项待办"
+  const done = view.cat==="plan" ? state.plan.filter(task=>task.done).length : 0;
+  summary.textContent = view.cat === "plan" ? `${state.plan.length-done} 项待办${done ? ` · ${done} 项已完成` : ""}`
     : `${rows.length} 条记录 · 已面 ${rows.filter(completed).length} 场 · ${companies.size} 家公司`;
   if (view.recent) rows.reverse();
   const minimal = state.settings.layout==="minimal";
@@ -1354,7 +1404,7 @@ function renderMain(){
   document.getElementById("boardWrap").classList.toggle("flat",overview);
   const table = document.getElementById("tMain");
   const phone = window.innerWidth <= 820;
-  const columns = phone ? (minimal ? [["日","52px"],["面试","auto"],["结果","60px"]] : [["日","56px"],["面试","auto"],["结果","70px"]])
+  const columns = phone ? [["日","44px"],["面试","auto"],["结果","96px"]]
     : minimal ? [["日期","105px"],["时间","15%"],["公司 / 部门","auto"],["轮次","20%"],["结果","19%"]]
     : overview ? [["日期","100px"],["时间","105px"],["公司 / 部门","24%"],["轮次","13%"],["摘要","auto"],["结果","16%"]]
     : [["公司 / 部门","23%"],["面试时间","17%"],["轮次 / 业务","15%"],["面试记录","28%"],["结果 / 反馈","17%"]];
@@ -1364,7 +1414,8 @@ function renderMain(){
   if (!rows.length){
     body.innerHTML = `<tr><td colspan="${columns.length}"><div class="empty"><span class="empty-ic">${icon(state.rows.length ? "search" : "plus")}</span><b>${state.rows.length ? "没有匹配的面试" : "还没有面试记录"}</b>
       <p class="empty-tip">${state.rows.length ? "换个关键词试试，或清除筛选条件" : "记下第一场，之后自动统计进度"}</p>
-      <button class="btn" id="emptyAction">${state.rows.length ? "清除条件，查看全部" : "新增第一场面试"}</button></div></td></tr>`;
+      <button class="btn" id="emptyAction">${state.rows.length ? "清除条件，查看全部" : "新增第一场面试"}</button>${!state.rows.length && window.caiyu ? '<button class="btn" id="emptyDemo">查看示例</button>' : ''}</div></td></tr>`;
+    document.getElementById("emptyDemo")?.addEventListener("click",()=>resetDemo());
     document.getElementById("emptyAction").onclick = ()=>{
       if (!state.rows.length) document.getElementById("btnAdd").click();
       else { clearFilters(); render(); }
@@ -1377,7 +1428,7 @@ function renderMain(){
   body.innerHTML = rows.map(row=>{
     const parts = dateParts(row.d);
     const kind = classify(row);
-    const coColor = toneColor(toneOf(row,state.rows));
+    const coColor = toneColor(toneOf(row));
     const avatar = Array.from(row.co.trim())[0] || "·";
     const upcoming = state.settings.showDayTag && (row.d===today || row.d===tomorrow);
     const tag = upcoming ? (row.d===today ? "今天" : "明天") : parts.wd;
@@ -1403,24 +1454,27 @@ function renderMain(){
 function renderPlan(){
   const tb = document.querySelector("#tPlan tbody");
   const planTable = document.querySelector("#tPlan");
-  if (window.innerWidth <= 820){
-    planTable.querySelector("colgroup").innerHTML = '<col style="width:64px"><col><col style="width:64px">';
-    if (!planTable.tHead.rows.length) planTable.tHead.innerHTML = "<tr><th>日</th><th>事项</th><th></th></tr>";
-  }
-  if (!state.plan.length){ tb.innerHTML = `<tr><td colspan="6"><div class="empty"><b>暂无待办</b>添加笔试、投递或跟进事项</div></td></tr>`; return; }
-  tb.innerHTML = state.plan.map(p=>{
+  const phone = window.innerWidth<=820;
+  const columns = phone ? [["日","60px"],["事项","auto"],["完成","48px"]]
+    : [["登记日期","11%"],["期限","10%"],["公司","13%"],["部门 / 业务","27%"],["类型","11%"],["预期","28%"]];
+  planTable.querySelector("colgroup").innerHTML = columns.map(([,width])=>`<col style="width:${width}">`).join("");
+  planTable.tHead.innerHTML = `<tr>${columns.map(([title])=>`<th>${title}</th>`).join("")}</tr>`;
+  if (!state.plan.length){ tb.innerHTML = `<tr><td colspan="${columns.length}"><div class="empty"><b>暂无待办</b>添加笔试、投递或跟进事项</div></td></tr>`; return; }
+  tb.innerHTML = state.plan.slice().sort((left,right)=>Number(left.done)-Number(right.done)).map(p=>{
     const tColor = /笔试/.test(p.type) ? pal().blue
       : /约面|信息收集/.test(p.type) ? pal().pending
       : /HR/.test(p.type) ? pal().hr : pal().plain;
-    if (window.innerWidth <= 820){
-      return `<tr data-id="${p.id}" class="${p.co.trim()?'company-row':''}" style="${companyHue(p.co)}">
-        <td class="day" data-field="reg"><b>${esc(p.reg||"—")}</b><span>${esc(p.type||"")}</span></td>
+    if (phone){
+      return `<tr data-id="${p.id}" class="${p.co.trim()?'company-row':''} ${p.done?'done':''}" style="${companyHue(p.co)}">
+        <td class="day"><b>${esc(p.reg||"—")}</b><span>${esc(p.type||"")}</span></td>
         <td class="p-main">
-          <span class="p-line"><strong data-field="co" style="color:${pal().blue}">${esc(p.co)||"未命名"}</strong><em class="p-time" data-field="due">${esc(p.due)? "退 " + esc(p.due) : ""}</em></span>
-          <small data-field="dept">${fmt(p.dept)||"补充部门"}</small>
-          <small class="p-sub2" data-field="expect">${fmt(p.expect)||"—"}</small>
+          <button class="plan-edit" aria-label="编辑${esc(p.co || '这项')}待办">
+            <span class="p-line"><strong style="color:${pal().blue}">${esc(p.co)||"未命名"}</strong><em class="p-time">${p.due && p.due!=="—" ? "截止 " + esc(p.due) : ""}</em></span>
+            ${p.dept ? `<small>${fmt(p.dept)}</small>` : ""}
+            ${p.expect && p.expect!=="—" ? `<small class="p-sub2">${fmt(p.expect)}</small>` : ""}
+          </button>
         </td>
-        <td class="c-status"><button class="row-menu-btn" title="删除此流程" style="position:static;transform:none;display:block;width:100%;font-size:15px">×</button></td>
+        <td class="c-status"><button class="plan-done" aria-label="${p.done?'标为未完成':'完成待办'}" aria-pressed="${p.done}">${p.done?'✓':'○'}</button></td>
       </tr>`;
     }
     return `<tr data-id="${p.id}" class="${p.co.trim()?'company-row':''}" style="${companyHue(p.co)}">
@@ -1555,7 +1609,6 @@ document.addEventListener("mousedown", event=>{
 });
 
 document.addEventListener("click", (e)=>{
-  if (lpFired){ lpFired = false; return; }
   if (e.target.closest(".row-menu-btn")) return;
   if (e.target.closest(".popover")) return;
   if (e.target.closest(".drawer")) return;
@@ -1579,6 +1632,25 @@ document.addEventListener("click", (e)=>{
   }
 
   const tr = e.target.closest("tr[data-id]");
+  if (tr && e.target.closest(".plan-edit,.plan-done")){
+    const task = state.plan.find(record=>record.id===tr.dataset.id);
+    if (!task) return;
+    if (e.target.closest(".plan-edit")) openTask(task);
+    else {
+      const previous = task.done;
+      task.done = !previous;
+      render();
+      document.querySelector(`#tPlan tr[data-id="${task.id}"] .plan-done`)?.focus({preventScroll:true});
+      toast(task.done ? "已完成待办" : "已重新打开待办",()=>{ task.done = previous; render(); toast("已撤销"); });
+    }
+    return;
+  }
+  const phoneRow = tr?.classList.contains("phone-record");
+  if (phoneRow && e.target.closest("td.p-main")){
+    const row = state.rows.find(record=>record.id===tr.dataset.id);
+    if (row) openEntry(null, row);
+    return;
+  }
   if (tr && !e.target.closest("[data-field],.row-menu-btn,.st,button:not(.toggle-row)") && e.target.closest("td.day,td.p-main,.toggle-row,[data-expand]")){
     const id = tr.dataset.id;
     view.expanded = view.expanded===id ? null : id;
@@ -1682,10 +1754,10 @@ function openStatusPicker(el, row){
   delete pop.dataset.group;
   pop.dataset.id = row.id;
   pop.innerHTML = `<div class="title">改结果</div>
-    <div class="grid">${STATUS_PRESETS.map(s=>`<div class="item ${fmt(row.status)===s?'sel':''}" data-status="${esc(s)}">${esc(s)}</div>`).join("")}</div>
+    <div class="grid">${STATUS_PRESETS.map(s=>`<button class="item ${row.status===s?'sel':''}" aria-pressed="${row.status===s}" data-status="${esc(s)}">${esc(s)}</button>`).join("")}</div>
     <div class="sep"></div>
-    <div class="item" data-status-edit="status">手动输入结果…</div>
-    <div class="item" data-status-edit="note">${row.note ? "编辑" : "添加"}反馈备注…</div>`;
+    <button class="item" data-status-edit="status">手动输入结果…</button>
+    <button class="item" data-status-edit="note">${row.note ? "编辑" : "添加"}反馈备注…</button>`;
   placePop(pop, el.getBoundingClientRect());
 }
 
@@ -1705,6 +1777,15 @@ function openRowMenu(btn, tr){
   pop.className = "popover";
   delete pop.dataset.group;
   pop.dataset.id = row.id;
+  if (tr.classList.contains("phone-record")){
+    pop.innerHTML = `<div class="title">${esc(row.co || "这条记录")}</div>
+      <button class="item" data-act="edit">编辑面试</button>
+      <button class="item" data-act="insert">安排下一轮</button>
+      <button class="item" data-act="dup">复制此条</button>
+      <button class="item danger" data-act="del">删除此条</button>`;
+    placePop(pop, btn.getBoundingClientRect());
+    return;
+  }
   pop.innerHTML = `
     <div class="title">这条记录</div>
     <div class="item" data-act="deptHot"><span class="tick">${row.deptHot?'✓':''}</span>部门标红</div>
@@ -1750,27 +1831,7 @@ document.addEventListener("click", (event)=>{
   if (!event.target.closest(".popover")) hidePop();
 }, true);
 
-/* 手机：长按一行呼出「更多」菜单（替代默认隐藏的 ⋯ 按钮） */
-let lpTimer = null, lpMoved = false, lpFired = false, lpStart = null;
-document.addEventListener("touchstart", (e)=>{
-  const tr = e.target.closest("tr[data-id]");
-  if (!tr || e.touches.length !== 1 || tr.closest("#tPlan")) return;
-  lpMoved = false; lpStart = {x:e.touches[0].clientX, y:e.touches[0].clientY};
-  lpTimer = setTimeout(()=>{
-    if (lpMoved) return;
-    const ghost = document.createElement("i");
-    ghost.style.cssText = `position:fixed;left:${lpStart.x}px;top:${lpStart.y}px;width:1px;height:1px;pointer-events:none`;
-    document.body.appendChild(ghost);
-    openRowMenu(ghost, tr);
-    requestAnimationFrame(()=>ghost.remove());
-    lpFired = true;
-    try { navigator.vibrate?.(12); } catch (err) {}
-  }, 430);
-}, {passive:true});
-document.addEventListener("touchmove", ()=>{ lpMoved = true; clearTimeout(lpTimer); }, {passive:true});
-document.addEventListener("touchend", ()=>clearTimeout(lpTimer), {passive:true});
-document.addEventListener("touchcancel", ()=>clearTimeout(lpTimer), {passive:true});
-window.addEventListener("scroll", hidePop);
+window.addEventListener("scroll", ()=>{ if (window.innerWidth>820) hidePop(); }, {passive:true});
 
 /* ---------- 手机端：吸顶高度 / 回到今天 / 滚动压缩标题 ---------- */
 function syncHeadHeight(){
@@ -1838,14 +1899,22 @@ document.getElementById("pop").addEventListener("click",(e)=>{
   if (!row) return;
 
   if (item.dataset.status !== undefined){
+    const previous = {status:row.status,strike:row.strike};
     row.status = item.dataset.status;
     if (/待面试|约面/.test(row.status)) row.strike = false;
-    hidePop(); render(); toast("已更新"); return;
+    hidePop(); render();
+    document.querySelector(`#tMain tr[data-id="${row.id}"] .st`)?.focus({preventScroll:true});
+    toast("已更新结果",()=>{ Object.assign(row,previous); render(); toast("已撤销结果更新"); });
+    return;
   }
   if (item.dataset.statusEdit !== undefined){
     hidePop();
     const td = document.querySelector(`#tMain tr[data-id="${row.id}"] td.c-status`);
     if (!td) return;
+    if (td.closest(".phone-record")){
+      openEntry(null, row, item.dataset.statusEdit);
+      return;
+    }
     startEdit(td, row, item.dataset.statusEdit);
     return;
   }
@@ -1864,7 +1933,8 @@ document.getElementById("pop").addEventListener("click",(e)=>{
   }
   if (act === "solo"){ row.linkOff = false; row.linkGroup = "solo:" + row.id; }
   if (act === "strike") row.strike = !row.strike;
-  if (act === "dup"){ const c = clone(row); c.id = uid(); state.rows.splice(state.rows.indexOf(row)+1,0,c); }
+  if (act === "dup"){ hidePop(); openEntry(null, null, "company", row); return; }
+  if (act === "edit"){ hidePop(); openEntry(null, row); return; }
   if (act === "insert"){ hidePop(); openEntry(row); return; }
   if (act === "del"){ hidePop(); deleteRecord(state.rows, row.id); return; }
 
@@ -1891,6 +1961,8 @@ function clearFilters(){
   view.cat = null;
   view.q = qEl.value = "";
   boxEl.classList.remove("has");
+  document.body.classList.remove("searching");
+  btnSearchM.classList.remove("on");
 }
 
 document.getElementById("sortDate").addEventListener("click",event=>{
@@ -1916,54 +1988,153 @@ const entryForm = document.getElementById("entryForm");
 const fields = entryForm.elements;
 const entryError = document.getElementById("entryError");
 let previousRound = null;
-for (const status of STATUS_PRESETS) fields.status.add(new Option(status,status));
+let editingRound = null;
+let copiedRound = null;
+let entryMode = "interview";
+let editingTask = null;
+let entryOrigin = null;
+let entryInitial = "";
+const entryTitle = document.getElementById("entryTitle");
+const entryNotes = document.getElementById("entryNotes");
+for (const status of STATUS_PRESETS) document.getElementById("knownStatuses").append(new Option(status));
 
-function openEntry(previous = null){
-  previousRound = previous;
-  entryForm.reset();
-  entryError.hidden = true;
-  document.getElementById("entryTitle").textContent = previous ? "安排下一轮" : "新增面试";
-  document.getElementById("knownCompanies").innerHTML = [...new Set(state.rows.map(row=>row.co.trim()).filter(Boolean))]
-    .map(name=>`<option value="${esc(name)}"></option>`).join("");
-  fields.company.value = previous?.co || "";
-  fields.department.value = previous?.dept || "";
-  fields.business.value = previous?.biz || "";
-  fields.date.value = previous && previous.d>todayISO() ? previous.d : todayISO();
-  const related = previous ? state.rows.filter(row=>groupKeyOf(row)===groupKeyOf(previous)) : [];
-  const number = related.reduce((highest,row)=>Math.max(highest,parseInt(row.rn,10)||0),0)+1;
-  fields.round.defaultValue = fields.round.value = String(number);
+function entryValues(){ return JSON.stringify([...new FormData(entryForm)]); }
+
+function setEntryMode(mode){
+  entryMode = mode;
+  for (const element of entryForm.querySelectorAll("[data-interview],[data-plan]")){
+    const hidden = mode==="task" ? element.hasAttribute("data-interview") : element.hasAttribute("data-plan");
+    element.hidden = hidden;
+    for (const field of element.querySelectorAll("input,textarea")) field.disabled = hidden;
+  }
+  document.getElementById("deleteTask").hidden = mode!=="task" || !editingTask;
+  entryForm.querySelector('[type="submit"]').textContent = mode==="task" ? "保存待办" : "保存面试";
+}
+
+function showEntry(focus){
+  entryInitial = entryValues();
   composer.hidden = false;
   document.body.classList.add("composing");
-  (previous ? fields.date : fields.company).focus();
+  entryForm.scrollTop = 0;
+  focus.focus();
 }
 
-function closeEntry(){
+function openEntry(previous = null, editing = null, focusField = "", copied = null){
+  previousRound = previous;
+  editingRound = editing;
+  copiedRound = copied;
+  entryOrigin = document.activeElement;
+  const source = editing || copied;
+  entryForm.reset();
+  setEntryMode("interview");
+  entryError.hidden = true;
+  entryTitle.textContent = editing ? "编辑面试" : copied ? "复制面试" : previous ? "安排下一轮" : "新增面试";
+  document.getElementById("knownCompanies").innerHTML = [...new Set(state.rows.map(row=>row.co.trim()).filter(Boolean))]
+    .map(name=>`<option value="${esc(name)}"></option>`).join("");
+  fields.company.value = source?.co || previous?.co || "";
+  fields.department.value = source?.dept || previous?.dept || "";
+  fields.business.value = source?.biz || previous?.biz || "";
+  fields.date.value = source?.d || (previous && previous.d>todayISO() ? previous.d : todayISO());
+  fields.time.value = source?.t || "";
+  fields.status.value = source?.status || "待面试";
+  fields.content.value = source?.content || "";
+  fields.algo.value = source?.algo === "—" ? "" : source?.algo || "";
+  fields.note.value = source?.note || "";
+  const related = previous ? state.rows.filter(row=>groupKeyOf(row)===groupKeyOf(previous)) : [];
+  const number = related.reduce((highest,row)=>Math.max(highest,parseInt(row.rn,10)||0),0)+1;
+  fields.round.value = source ? rawValue(source,"round") : String(number);
+  entryNotes.open = !!(fields.content.value || fields.algo.value || fields.note.value || focusField==="note");
+  showEntry(focusField ? fields[focusField] : window.innerWidth<=820 ? entryTitle : previous ? fields.date : fields.company);
+}
+
+function openTask(task = null){
+  editingTask = task;
+  entryOrigin = document.activeElement;
+  entryForm.reset();
+  setEntryMode("task");
+  entryError.hidden = true;
+  entryTitle.textContent = task ? "编辑待办" : "新增待办";
+  fields.company.value = task?.co || "";
+  fields.department.value = task?.dept || "";
+  fields.taskType.value = task?.type || "笔试";
+  fields.taskDate.value = task?.reg || dateParts(todayISO()).label;
+  fields.taskDue.value = task?.due && task.due!=="—" ? task.due : "";
+  fields.taskNote.value = task?.expect && task.expect!=="—" ? task.expect : "";
+  showEntry(entryTitle);
+}
+
+function closeEntry(discardCheck = true){
+  if (discardCheck && entryInitial!==entryValues() && !confirm("放弃尚未保存的修改？")) return;
   composer.hidden = true;
-  previousRound = null;
+  previousRound = editingRound = copiedRound = editingTask = null;
   document.body.classList.remove("composing");
-  document.getElementById("btnAdd").focus({preventScroll:true});
+  if (entryOrigin?.isConnected) entryOrigin.focus({preventScroll:true});
 }
 document.getElementById("btnAdd").onclick = ()=>openEntry();
-document.getElementById("cancelEntry").onclick = closeEntry;
+document.getElementById("cancelEntry").onclick = ()=>closeEntry();
+document.getElementById("deleteTask").onclick = ()=>{
+  if (!editingTask || !confirm(`删除「${editingTask.co}」待办？`)) return;
+  const id = editingTask.id;
+  closeEntry(false);
+  deleteRecord(state.plan,id);
+};
 entryForm.addEventListener("submit",event=>{
   event.preventDefault();
   const company = fields.company.value.trim();
   if (!company){
     entryError.textContent = "请填写公司名称"; entryError.hidden = false; fields.company.focus(); return;
   }
-  const row = interviewRow({co:company,dept:fields.department.value.trim(),biz:fields.business.value.trim(),
-    d:fields.date.value,t:fields.time.value,status:fields.status.value,rn:fields.round.defaultValue});
+  if (entryMode==="task"){
+    const existing = editingTask;
+    const before = existing && clone(existing);
+    const task = existing || {id:uid(),done:false};
+    Object.assign(task,{co:company,dept:fields.department.value.trim(),type:fields.taskType.value.trim() || "笔试",
+      reg:fields.taskDate.value.trim(),due:fields.taskDue.value.trim(),expect:fields.taskNote.value.trim()});
+    if (!existing) state.plan.push(task);
+    closeEntry(false);
+    render();
+    const control = document.querySelector(`#tPlan tr[data-id="${task.id}"] .plan-edit`);
+    control?.scrollIntoView({block:"nearest"});
+    control?.focus({preventScroll:true});
+    toast(existing ? "已保存待办" : "已添加待办",()=>{
+      if (existing) Object.assign(task,before);
+      else state.plan = state.plan.filter(record=>record.id!==task.id);
+      render(); toast("已撤销");
+    });
+    return;
+  }
+  const isEditing = !!editingRound;
+  const before = editingRound && clone(editingRound);
+  const source = editingRound || copiedRound;
+  const row = isEditing ? editingRound : copiedRound ? {...copiedRound,id:uid()} : interviewRow();
+  const algorithm = fields.algo.value.trim() || "—";
+  const status = fields.status.value.trim() || "待面试";
+  Object.assign(row,{co:company,dept:fields.department.value.trim(),biz:fields.business.value.trim(),
+    d:fields.date.value,t:fields.time.value.trim(),status,content:fields.content.value.trim(),note:fields.note.value.trim()});
+  if (status!==before?.status && /待面试|约面/.test(status)) row.strike = false;
+  if (algorithm!==row.algo){
+    row.algo = algorithm;
+    row.algoKind = algorithm!=="—" && algorithm!=="无手撕" ? "q" : "plain";
+  }
   const round = fields.round.value.trim();
-  if (round) applyValue(row,"round",round);
+  if (round && (!source || round!==rawValue(source,"round"))) applyValue(row,"round",round);
+  if (source && baseKey(row)!==baseKey(before || source)) row.linkGroup = "";
   if (previousRound && baseKey(row)===baseKey(previousRound)) row.linkGroup = previousRound.linkGroup;
-  state.rows.push(row);
-  closeEntry();
-  if (view.follow || !visibleRows().includes(row)) clearFilters();
-  render(); locateRow(row.id);
+  if (!isEditing) state.rows.push(row);
+  closeEntry(false);
+  if (!isEditing && (view.follow || !visibleRows().includes(row))) clearFilters();
+  render();
+  if (isEditing){
+    document.querySelector(`#tMain tr[data-id="${row.id}"] .toggle-row`)?.focus({preventScroll:true});
+    toast(`已保存「${company}」`,()=>{ Object.assign(row,before); render(); toast("已撤销修改"); });
+    return;
+  }
+  locateRow(row.id);
   toast(`已添加「${company}」`,()=>{ state.rows = state.rows.filter(record=>record.id!==row.id); render(); toast("已撤销新增"); });
 });
 
 document.getElementById("btnAddPlan").addEventListener("click", ()=>{
+  if (window.innerWidth<=820){ openTask(); return; }
   state.plan.push({id:uid(), reg:"", due:"—", co:"新公司", dept:"", type:"笔试", expect:"—"});
   editNewRecord(state.plan[state.plan.length-1]);
 });
@@ -2014,6 +2185,9 @@ document.getElementById("swArrows").addEventListener("click", ()=>{ state.settin
 document.getElementById("swDayTag").addEventListener("click", ()=>{ state.settings.showDayTag = !state.settings.showDayTag; render(); });
 document.getElementById("swTone").addEventListener("click", ()=>{ state.settings.toneByStatus = !state.settings.toneByStatus; render(); });
 document.getElementById("btnExportJson").addEventListener("click", ()=> exportFile("面试记录.json", JSON.stringify(state,null,2), "application/json"));
+document.getElementById("btnRestoreJson").addEventListener("click", ()=> document.getElementById("backupInput").click());
+document.getElementById("btnImportCSV").addEventListener("click", ()=> document.getElementById("fileInput").click());
+document.getElementById("btnExportCSV").addEventListener("click", ()=> exportFile("面试记录.csv", toCSV(), "text/csv"));
 function resetDemo(empty = false){
   const action = empty ? "清空看板将删除" : "恢复示例将替换";
   if (!confirm(`${action} ${state.rows.length} 条面试和 ${state.plan.length} 条剩余流程。外观设置会保留。`)) return;
@@ -2128,15 +2302,60 @@ function importCSV(text){
     toast("已导入 "+out.length+" 条", ()=>{ state.rows = previous; render(); toast("已撤销导入"); });
   }
 }
-document.getElementById("fileInput").addEventListener("change",(e)=>{
-  const f = e.target.files[0]; if (!f) return;
-  const rd = new FileReader();
-  rd.onload = ()=> importCSV(String(rd.result));
-  rd.onerror = ()=> toast("文件读取失败，请检查文件后重试");
-  rd.readAsText(f, "utf-8");
-  e.target.value = "";
-});
+function importBackup(text){
+  const record = value=>value!==null && typeof value==="object" && !Array.isArray(value);
+  const fieldsMatch = (value,sample)=>record(value) && Object.keys(sample).every(key=>
+    !Object.prototype.hasOwnProperty.call(value,key) || typeof value[key]===typeof sample[key]);
+  let backup;
+  try {
+    backup = JSON.parse(text);
+    if (!record(backup) || !Array.isArray(backup.rows) || !Array.isArray(backup.plan)) throw new Error();
+    const seen = new Set();
+    const validId = item=>{
+      if (typeof item.id!=="string" || !/^[\w-]{1,80}$/.test(item.id) || seen.has(item.id)) return false;
+      seen.add(item.id);
+      return true;
+    };
+    if (!backup.rows.every(row=>fieldsMatch(row,interviewRow()) && validId(row) && row.d && normDate(row.d)===row.d)) throw new Error();
+    if (!backup.plan.every(row=>fieldsMatch(row,{id:"",reg:"",due:"",co:"",dept:"",type:"",expect:"",done:false}) && validId(row))) throw new Error();
+    if (backup.meta!==undefined && !fieldsMatch(backup.meta,{asOf:"",source:"",savedAt:"",styleV:0})) throw new Error();
+    if (backup.settings!==undefined && !fieldsMatch(backup.settings,normalize({}).settings)) throw new Error();
+    if (backup.groups!==undefined && (!record(backup.groups) || !Object.entries(backup.groups).every(([key,style])=>
+      !["__proto__","prototype","constructor"].includes(key) && fieldsMatch(style,{color:"",dash:false}) &&
+        (!style.color || /^#[0-9a-f]{6}$/i.test(style.color))))) throw new Error();
+    backup = normalize(backup);
+    for (const [key,options] of Object.entries({theme:["dark","light","auto"],density:["normal","compact","relaxed"],
+      layout:["overview","minimal","detail"],companyBg:["off","soft","bold"]})){
+      if (!options.includes(backup.settings[key])) throw new Error();
+    }
+  } catch (error){ toast("这不是有效的菜鱼 JSON 备份，原记录未改动"); return; }
+  if (!confirm(`恢复 ${backup.rows.length} 条面试和 ${backup.plan.length} 项待办？这会替换当前记录和外观设置。`)) return;
+  const previous = state;
+  state = backup;
+  closeDrawer(); clearFilters(); render();
+  window.scrollTo(0,0);
+  toast("已恢复备份",()=>{ state = previous; clearFilters(); render(); toast("已撤销恢复"); });
+}
+
+function readImport(id, consume){
+  document.getElementById(id).addEventListener("change",event=>{
+    const file = event.target.files[0];
+    if (!file) return;
+    event.target.value = "";
+    if (file.size>8*1024*1024){ toast("文件超过 8 MB，未导入"); return; }
+    const reader = new FileReader();
+    reader.onload = ()=>consume(String(reader.result));
+    reader.onerror = ()=>toast("文件读取失败，请检查文件后重试");
+    reader.readAsText(file,"utf-8");
+  });
+}
+readImport("fileInput",importCSV);
+readImport("backupInput",importBackup);
 async function exportFile(name, content, mime){
+  if (window.caiyu && typeof window.caiyu.saveFile==="function"){
+    try{ window.caiyu.saveFile(name,mime,content); }catch(error){ toast("导出失败，请重试"); }
+    return;
+  }
   if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.export){
     try{
       const filename = await window.webkit.messageHandlers.export.postMessage({name, content});
@@ -2168,6 +2387,18 @@ function toast(msg, undo){
 document.getElementById("asOf").addEventListener("blur",(e)=>{ state.meta.asOf = e.target.textContent.trim(); save(); });
 document.getElementById("source").addEventListener("blur",(e)=>{ state.meta.source = e.target.textContent.trim(); save(); });
 
+window.caiyuHandleBack = ()=>{
+  if (!composer.hidden) closeEntry();
+  else if (document.querySelector(".popover.show")) hidePop();
+  else if (!filters.hidden) showFilters(false);
+  else if (document.querySelector(".drawer.show")) closeDrawer();
+  else if (document.body.classList.contains("searching")) btnSearchM.click();
+  else if (view.follow){ view.follow = ""; renderMain(); requestAnimationFrame(drawArrows); }
+  else if (view.cat){ clearFilters(); render(); window.scrollTo(0,0); }
+  else return false;
+  return true;
+};
+
 document.addEventListener("keydown",(e)=>{
   const meta = e.metaKey || e.ctrlKey;
   if (e.isComposing || e.keyCode === 229) return;
@@ -2178,8 +2409,9 @@ document.addEventListener("keydown",(e)=>{
       if (e.key.toLowerCase()==="s") entryForm.requestSubmit();
     }
     if (e.key==="Tab"){
-      const first = fields.company, last = entryForm.querySelector('[type="submit"]');
-      if (e.shiftKey && e.target===first){ e.preventDefault(); last.focus(); }
+      const controls = [...entryForm.querySelectorAll("input,textarea,button,summary")].filter(el=>el.getClientRects().length);
+      const first = controls[0], last = controls[controls.length-1];
+      if (e.shiftKey && (e.target===first || e.target===entryTitle)){ e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && e.target===last){ e.preventDefault(); first.focus(); }
     }
     return;
@@ -2208,7 +2440,7 @@ window.addEventListener("resize", ()=>{
 let agendaDay = todayISO();
 function refreshAgenda(){
   if (document.hidden || document.querySelector(".editing") || !composer.hidden || agenda.contains(document.activeElement)) return;
-  if (agendaDay!==todayISO()){
+  if (agendaDay!==todayISO() || view.follow){
     agendaDay = todayISO();
     renderMain(); requestAnimationFrame(drawArrows);
   }else renderAgenda(sorted(visibleRows()));
@@ -2217,7 +2449,6 @@ setInterval(refreshAgenda,60000);
 document.addEventListener("visibilitychange",refreshAgenda);
 
 load();
-if(!localStorage.getItem(KEY) && window.innerWidth < 820) state.settings.layout = "minimal";
 lastSnapshot = JSON.stringify(state);
 document.getElementById("savedAt").textContent = state.meta.savedAt ? "上次保存 " + state.meta.savedAt : "编辑后自动保存";
 render();

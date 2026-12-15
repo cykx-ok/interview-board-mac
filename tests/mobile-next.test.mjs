@@ -1,0 +1,231 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+import { fixture, formField, noHorizontalOverflow, row, rowIds, saveEntry, savedState, setupBrowser } from './harness.mjs';
+
+const withBoard = setupBrowser();
+
+async function withConfirmation(page, accept, action) {
+  const confirmation = page.waitForEvent('dialog', { timeout: 5000 }).then(async dialog => {
+    await (accept ? dialog.accept() : dialog.dismiss());
+    assert.equal(dialog.type(), 'confirm');
+  });
+  const [result] = await Promise.all([action(), confirmation]);
+  return result;
+}
+
+test('Android 首次离线启动为空；可主动加载示例并撤销', async () => {
+  await withBoard({ init: () => { window.caiyu = {}; } }, async (page, tap) => {
+    assert.equal(await savedState(page), null);
+    assert.deepEqual(await rowIds(page), []);
+    await page.locator('#emptyAction').waitFor();
+    const demo = page.locator('#emptyDemo');
+    await withConfirmation(page, false, () => tap(demo));
+    assert.deepEqual(await rowIds(page), []);
+    await withConfirmation(page, true, () => tap(demo));
+    assert.ok((await rowIds(page)).length > 0);
+    await tap(page.locator('#toast button'));
+    assert.deepEqual(await rowIds(page), []);
+    await page.reload();
+    await demo.waitFor();
+    assert.deepEqual((await savedState(page)).rows, []);
+  });
+});
+
+test('触摸公司打开完整编辑表单；保存和撤销均保留 ID', async () => {
+  const seed = fixture();
+  await withBoard({ seed, viewport: { width: 320, height: 568 } }, async (page, tap) => {
+    const target = row(page, 'morning').locator('.toggle-row');
+    await tap(target);
+    await page.locator('#entryTitle').waitFor();
+    const updates = { note: '已复盘：同步与缓存', content: '第一题\n第二题', algo: '双指针' };
+    for (const [name, value] of Object.entries(updates)) {
+      assert.equal(await formField(page, name).inputValue(), seed.rows.find(record => record.id === 'morning')[name]);
+      await formField(page, name).fill(value);
+    }
+    assert.equal(await formField(page, 'company').inputValue(), '珊瑚研究所');
+    assert.equal(await formField(page, 'date').inputValue(), '2026-04-15');
+    await noHorizontalOverflow(page, 320, ['#entryForm', '#entryForm [name=note]', '#entryForm [type=submit]']);
+    await saveEntry(page, tap);
+    await page.locator('#composer').waitFor({ state: 'hidden' });
+    const assertFields = async expected => {
+      const rows = (await savedState(page)).rows;
+      assert.equal(rows.length, seed.rows.length);
+      const record = rows.find(item => item.id === 'morning');
+      for (const [name, value] of Object.entries(expected)) assert.equal(record?.[name], value, name);
+    };
+    await assertFields(updates);
+    await tap(page.locator('#toast button'));
+    await assertFields({ note: 'RANK signal', content: '系统设计\n本地索引', algo: '二分搜索' });
+    await tap(target);
+    for (const [name, value] of Object.entries(updates)) await formField(page, name).fill(value);
+    await saveEntry(page, tap);
+    await page.reload();
+    await assertFields(updates);
+    await tap(target);
+    assert.equal(await formField(page, 'note').inputValue(), updates.note);
+  });
+});
+
+test('手机可见菜单：无需长按，删除并撤销可恢复同一条记录', async () => {
+  await withBoard({ seed: fixture() }, async (page, tap) => {
+    const record = row(page, 'morning');
+    const menu = record.locator('.row-menu-btn');
+    const opacity = await menu.evaluate(button => getComputedStyle(button).opacity);
+    assert.ok(Number(opacity) > 0, '菜单不能依赖 hover 才可见');
+    await tap(menu);
+    await tap(page.locator('#pop.show [data-act="del"]'));
+    assert.ok(!(await rowIds(page)).includes('morning'));
+    await tap(page.locator('#toast button'));
+    assert.deepEqual(await rowIds(page), ['old', 'morning', 'afternoon', 'late']);
+  });
+});
+
+test('Android 返回：先关闭覆盖层；脏表单拒绝则保持、确认才丢弃', { timeout: 45_000 }, async () => {
+  await withBoard({ seed: fixture() }, async (page, tap) => {
+    assert.equal(await page.evaluate(() => typeof window.caiyuHandleBack), 'function');
+    const back = () => page.evaluate(() => window.caiyuHandleBack());
+    await tap(page.locator('#btnSearchM'));
+    await page.locator('#q').fill('珊瑚');
+    await tap(page.locator('#filterToggle'));
+    await back();
+    await page.locator('#filters').waitFor({ state: 'hidden' });
+    assert.equal(await page.locator('#q').inputValue(), '珊瑚');
+    await back();
+    await page.locator('#searchBox').waitFor({ state: 'hidden' });
+    assert.equal(await page.locator('#q').inputValue(), '');
+
+    await tap(page.locator('#btnSettingsM'));
+    await page.locator('#drawer.show').waitFor();
+    await back();
+    await page.locator('#drawer.show').waitFor({ state: 'hidden' });
+    await tap(row(page, 'morning').locator('.st'));
+    await page.locator('#pop.show').waitFor();
+    await back();
+    await page.locator('#pop.show').waitFor({ state: 'hidden' });
+
+    await tap(page.locator('#btnAdd'));
+    await back();
+    await page.locator('#composer').waitFor({ state: 'hidden' });
+    await tap(row(page, 'morning').locator('.toggle-row'));
+    await formField(page, 'note').fill('未保存的临时备注');
+    assert.equal(await withConfirmation(page, false, back), true);
+    await page.locator('#composer').waitFor();
+    assert.equal(await formField(page, 'note').inputValue(), '未保存的临时备注');
+    assert.equal(await withConfirmation(page, true, back), true);
+    await page.locator('#composer').waitFor({ state: 'hidden' });
+    assert.equal((await savedState(page)).rows.find(record => record.id === 'morning').note, 'RANK signal');
+    assert.equal(await back(), false, '顶层无可关闭界面时应允许系统返回');
+  });
+});
+
+test('Android 导出：caiyu.saveFile 接收文件名、MIME 和完整 JSON', async () => {
+  await withBoard({ seed: fixture(), init: () => {
+    window.testExports = [];
+    window.caiyu = { saveFile: (...args) => { window.testExports.push(args); } };
+  } }, async (page, tap) => {
+    await tap(page.locator('#btnSettingsM'));
+    await tap(page.locator('#btnExportJson'));
+    const calls = await page.evaluate(() => window.testExports);
+    assert.equal(calls.length, 1);
+    const [name, mime, content] = calls[0];
+    assert.match(name, /\.json$/i);
+    assert.equal(mime.split(';')[0], 'application/json');
+    const exported = JSON.parse(content);
+    assert.equal(exported.rows.length, 4);
+    assert.equal(exported.rows.find(record => record.id === 'morning').note, 'RANK signal');
+    assert.equal(exported.plan[0].id, 'task');
+  });
+});
+
+test('JSON 往返：真实下载、取消替换、恢复数据和设置，刷新后仍在', async () => {
+  const seed = fixture({ theme: 'light', companyBg: 'bold' });
+  seed.groups = { '珊瑚研究所||平台': { color: '#83edda', dash: true } };
+  seed.plan[0].done = true;
+  await withBoard({ seed }, async (page, tap) => {
+    await tap(page.locator('#btnSettingsM'));
+    const [download] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }), tap(page.locator('#btnExportJson'))]);
+    assert.match(download.suggestedFilename(), /\.json$/i);
+    const bytes = await readFile(await download.path());
+    const backup = JSON.parse(bytes.toString('utf8'));
+    assert.equal(backup.rows.length, seed.rows.length);
+    assert.equal(backup.plan[0].id, 'task');
+    assert.deepEqual(backup.groups, seed.groups);
+    await withConfirmation(page, true, () => tap(page.locator('#btnEmpty')));
+    assert.deepEqual(await rowIds(page), []);
+    const restore = async (payload, accept) => {
+      await tap(page.locator('#btnSettingsM'));
+      const [chooser] = await Promise.all([page.waitForEvent('filechooser', { timeout: 5000 }), tap(page.locator('#btnRestoreJson'))]);
+      const choose = () => chooser.setFiles({ name: 'backup.json', mimeType: 'application/json', buffer: payload });
+      if (accept === undefined) await choose();
+      else await withConfirmation(page, accept, choose);
+    };
+
+    await restore(Buffer.from('{ broken'), undefined);
+    await page.locator('#toast.show').filter({ hasText: /不是有效|无效|格式|失败/ }).waitFor();
+    assert.deepEqual(await rowIds(page), []);
+    await tap(page.locator('#btnCloseSet'));
+    await restore(bytes, false);
+    assert.deepEqual(await rowIds(page), []);
+    await tap(page.locator('#btnCloseSet'));
+    await restore(bytes, true);
+    await row(page, 'morning').waitFor();
+    await page.reload();
+    assert.deepEqual(await rowIds(page), ['old', 'morning', 'afternoon', 'late']);
+    const restored = await savedState(page);
+    for (const key of ['rows', 'plan', 'settings', 'groups']) assert.deepEqual(restored[key], backup[key], key);
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+  });
+});
+
+test('手机待办：取消不新增，编辑保留 ID，完成重排可撤销并能跨刷新保存', async () => {
+  await withBoard({ seed: fixture() }, async (page, tap) => {
+    const planningTab = page.locator('#tabbar [data-cat=plan]');
+    const add = page.locator('#btnAddPlan');
+    const planRows = page.locator('#tPlan tbody tr[data-id]');
+    const order = () => planRows.evaluateAll(rows => rows.map(item => item.dataset.id));
+    const summary = () => page.locator('#summary').innerText();
+    const submit = () => saveEntry(page, tap);
+    await tap(planningTab);
+    const before = await savedState(page);
+    await tap(add);
+    await formField(page, 'company').fill('未保存的待办');
+    assert.deepEqual(await savedState(page), before);
+    await withConfirmation(page, true, () => tap(page.locator('#cancelEntry')));
+    assert.deepEqual(await order(), ['task']);
+    assert.deepEqual(await savedState(page), before);
+
+    await tap(add);
+    const fields = { company: '章鱼设计', department: '平台开发', taskType: '跟进',
+      taskDate: '4月15日', taskDue: '4月20日', taskNote: '联系招聘方确认安排' };
+    for (const [name, value] of Object.entries(fields)) await formField(page, name).fill(value);
+    await submit();
+    const added = (await savedState(page)).plan.find(task => task.co === fields.company);
+    assert.ok(added?.id);
+    assert.deepEqual(await order(), ['task', added.id]);
+    assert.match(await summary(), /2 项待办/);
+
+    const edit = planRows.filter({ hasText: fields.company }).locator('.plan-edit');
+    await tap(edit);
+    for (const [name, value] of Object.entries(fields)) assert.equal(await formField(page, name).inputValue(), value);
+    await formField(page, 'taskNote').fill('已收到安排');
+    await submit();
+    assert.deepEqual(await order(), ['task', added.id]);
+    assert.equal((await savedState(page)).plan.find(task => task.id === added.id).expect, '已收到安排');
+
+    const originalCompletion = page.locator('#tPlan tr[data-id=task] .plan-done');
+    await tap(originalCompletion);
+    assert.equal(await originalCompletion.getAttribute('aria-pressed'), 'true');
+    assert.deepEqual(await order(), [added.id, 'task']);
+    assert.match(await summary(), /1 项待办 · 1 项已完成/);
+    await tap(page.locator('#toast button'));
+    assert.equal(await originalCompletion.getAttribute('aria-pressed'), 'false');
+    assert.deepEqual(await order(), ['task', added.id]);
+    await tap(originalCompletion);
+    await page.reload();
+    await tap(planningTab);
+    assert.deepEqual(await order(), [added.id, 'task']);
+    assert.equal(await originalCompletion.getAttribute('aria-pressed'), 'true');
+    assert.match(await edit.innerText(), /已收到安排/);
+  });
+});

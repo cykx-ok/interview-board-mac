@@ -15,9 +15,18 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 [下载](#下载--download) · [从源码构建](#从源码构建--build-from-source) · [界面截图](#界面截图--screenshots) · [使用说明](使用说明.md) · [数据与备份](#数据与备份--data--backup) · [English](#english)
 
-![菜鱼面试小助手 1.6.0 操作演示：极简切换总览、展开面试详情、打开设置与筛选](screenshots/demo-1.6.gif)
+### macOS · 看板实拍
 
-> 演示使用当前源码和虚构数据。安装包见下方下载表。
+![macOS 深海总览：按日期排列，多轮面试用连线串起](screenshots/mac-overview.jpg)
+
+<details>
+<summary>展开 macOS 操作 GIF · 多选筛选、查看反馈、安排下一轮</summary>
+
+![macOS 操作演示：切换视图、多选筛选、展开记录、安排下一轮](screenshots/mac-demo.gif)
+
+</details>
+
+以上使用虚构数据。手机操作演示在下方「界面截图」。
 
 > **1.6.0**：手机端第二轮重构。设置、筛选、改结果、行菜单全部改成带抓手的底部面板；设置项改「标签在上、控件在下」，窄屏不再裁「跟随系统」；筛选补了底部吸附的「完成」按钮，状态改三列并高亮当前状态。日期顶对齐，时间统一右对齐并去掉斜体，状态列固定 56dp。极简一行 28dp，总览一行 50dp；展开详情改整行虚线分隔，列表底部留白 96dp，最后一行不再被悬浮按钮压住。三端版本统一 1.6.0。
 > **1.6.0**: the phone UI, second pass. Settings, filters, status and the row menu are now bottom sheets with grab handles; settings rows stack label above a full-width control so “Follow system” no longer clips; filters gain a sticky “Done” button and the status picker becomes a 3-column grid with the current status highlighted. Date cells top-align, times are right-aligned without italics, and the status column is a fixed 56dp. Minimal rows are 28dp, overview rows 50dp; expanded detail is a full-width dashed row, and 96dp of bottom padding keeps the last row clear of the FAB. All three platforms report 1.6.0.
@@ -68,7 +77,7 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 ## 界面截图 / Screenshots
 
 <details>
-<summary>深海主题 · 总览、极简与明细</summary>
+<summary>macOS · 深海主题：总览、极简与明细</summary>
 
 ![按日期分组的面试总览](screenshots/01-看板.jpg)
 
@@ -79,7 +88,7 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 </details>
 
 <details>
-<summary>白天模式 · 组合筛选、编辑连线与安排下一轮</summary>
+<summary>macOS · 白天模式：组合筛选、编辑连线与安排下一轮</summary>
 
 ![多选公司和轮次，限定日期范围](screenshots/03-筛选.jpg)
 
@@ -90,7 +99,7 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 </details>
 
 <details>
-<summary>外观设置 · 跟随系统、表格密度与公司底色</summary>
+<summary>macOS · 外观设置：跟随系统、表格密度与公司底色</summary>
 
 默认深海主题，侧栏一键切换白天模式。同一公司的面试和待办共用底色；可选关闭、柔和或鲜明。极简视图只保留公司色条。
 
@@ -100,6 +109,8 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 <details>
 <summary>手机端 · 安卓与 iOS</summary>
+
+[播放手机端 1.6.0 操作 GIF](screenshots/demo-1.6.gif)：切换视图、展开面试详情、打开设置与筛选。
 
 | Android | iOS |
 | --- | --- |
@@ -139,19 +150,22 @@ cd interview-board-mac
 bash 源码/build.sh && open 菜鱼面试小助手.app
 bash 源码/make-dmg.sh 1.6.0            # 可选：打 dmg
 
-# Android（需 JDK 17+ 与 Android SDK build-tools 34+）
-bash 安卓/build_android.sh           # 输出 CaiyuInterview-1.6.0.apk
+# Android（JDK 17+、SDK Platform 35、Build Tools 36.0.0）
+bash 安卓/build_android.sh           # 输出 build/android/CaiyuInterview-debug.apk
+adb install -r build/android/CaiyuInterview-debug.apk
 
 # iOS（需 Xcode 15+）
 open iOS/CaiyuInterview.xcodeproj    # 改 Bundle Identifier 后 Run
 ~~~
 
-三个外壳都只是容器，页面改动只需替换 `源码/index.html`，`build_android.sh` 与 iOS 工程会在构建时各拷一份。
+Mac 和 Android 从 `源码/index.html` 取页面；iOS 工程仍使用自己的资源副本。安卓构建可用 `ANDROID_HOME` 和 `JAVA_HOME` 指定工具位置。调试包与正式版并存，不读取发布签名、不替换正式版数据；需要相同数据时，请用 JSON 备份迁移。
+
+本地安卓迭代加入了单击编辑、可见行菜单、待办完成/重新打开、今天筛选和系统文件保存。列表默认最早日期在上，极简保留紧凑布局。开发回归见 [tests/README.md](tests/README.md)。这些变化不代表已发布新版本。
 
 ## 数据与备份
 
 - macOS 为兼容旧版，继续使用 `~/Library/Application Support/面试记录小助手/data.json`。新旧应用不要同时编辑，换机前先退出应用并备份该文件。
-- iOS 和 Android 的数据在各自的 WebView 里，卸载 App 会一起清掉。跨设备迁移请用「数据管理 → 导出 JSON 备份」，到新设备再导入。
+- iOS 和 Android 的数据在各自的 WebView 里，卸载 App 会一起清掉。使用支持恢复的版本时，从「设置 → 导出 JSON 备份」保存文件，在新设备用「恢复 JSON 备份」恢复面试、待办和外观设置。
 - 「数据管理」可导出 JSON 和 CSV。CSV 导出不受筛选影响，导入确认后会覆盖全部面试记录，不影响待办。
 - 删除、导入和清空后可在提示消失前撤销。重要操作前建议先备份。
 
@@ -167,7 +181,7 @@ open iOS/CaiyuInterview.xcodeproj    # 改 Bundle Identifier 后 Run
 ## 已知限制
 
 - iOS 包未签名，必须自签；免费 Apple ID 签名的描述文件 7 天过期，到期需重签。
-- 手机端导出文件走浏览器下载通道，安卓会存到「下载」目录，iOS 暂不支持直接导出，建议用「导出 JSON」复制文本。
+- 本地新版 Android 导出让用户在系统文件选择器指定位置；当前 iOS 版仍不支持直接保存导出文件。
 - 手机端不显示桌面端的连线编辑弹层，连线颜色和线型在 Mac 上调整。
 
 ---
@@ -195,7 +209,7 @@ The iOS archive is **unsigned** on purpose — there is no paid developer certif
 
 ### Build
 
-`bash 源码/build.sh` builds the macOS app with the system Swift toolchain. `bash 安卓/build_android.sh` builds the APK with `aapt2` + `javac` + `d8` + `apksigner` — no Gradle, no network. The iOS target builds with `xcodebuild -project iOS/CaiyuInterview.xcodeproj`.
+`bash 源码/build.sh` builds the macOS app with the system Swift toolchain. `bash 安卓/build_android.sh` creates a separately installable debug APK with `aapt2` + `javac` + `d8` + `apksigner` — no Gradle, no network after tools are installed. The iOS target builds with `xcodebuild -project iOS/CaiyuInterview.xcodeproj`.
 
 ### How it is put together
 
