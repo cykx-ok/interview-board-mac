@@ -676,7 +676,18 @@
   #tPlan .urgent{color:var(--red);font-weight:650}
   #entryContact small{display:block;color:var(--ink-3);line-height:1.5;margin-top:10px}
   #entryContact input{box-sizing:border-box;min-width:0}
-  @media(max-width:820px){#taskTools{padding:0}#insights{margin:6px 0}#taskTools button{flex:1 0 auto}}
+  #dueHint,#taskCount{color:var(--ink-3);font-size:13px;line-height:1.6}
+  #dueHint.invalid{color:var(--red)}
+  #taskCount{flex:1;text-align:left;font-variant-numeric:tabular-nums}
+  #taskTools #deadlineSort{font-size:13px;font-weight:600}
+  @media(min-width:821px){#tPlan .plan-done{width:32px;height:32px;border-radius:50%;background:var(--rail);color:var(--navy)}#tPlan tr.done td[data-field]{opacity:.65}}
+  @media(max-width:820px){
+    #taskTools{padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    #taskTools progress,#taskTools input{grid-column:1/-1;width:100%}
+    #taskTools button{padding:0 3px;min-height:44px;font-size:13px}
+    #taskCount{grid-column:span 2}
+    #insights{margin:6px 0}
+  }
 </style>
 </head>
 <body>
@@ -771,6 +782,7 @@
       <input type="search" aria-label="搜索待办" placeholder="搜索公司、类型或行动备注" enterkeyhint="search">
       <button data-task="all">全部</button><button data-task="open">未完成</button><button data-task="done">已完成</button>
       <button data-task="late">已逾期</button><button data-task="today">今天到期</button><button data-task="week">未来七天</button>
+      <span id="taskCount" role="status"></span><button id="deadlineSort" aria-pressed="false">期限优先</button>
     </div>
     <table id="tPlan">
       <colgroup>
@@ -823,7 +835,8 @@
     <label data-plan hidden>类型<input name="taskType" list="knownTaskTypes" placeholder="例如 笔试"></label>
     <datalist id="knownTaskTypes"><option>笔试</option><option>准备约面</option><option>信息收集</option><option>HR 投递</option><option>跟进反馈</option></datalist>
     <label data-plan hidden>登记日期<input name="taskDate" placeholder="例如 12月15日"></label>
-    <label data-plan hidden>截止时间<input name="taskDue" placeholder="例如 12月20日"></label>
+    <label data-plan hidden>截止日期<input name="taskDue" aria-describedby="dueHint" placeholder="YYYY-MM-DD"></label>
+    <div data-plan class="wide" id="dueHint" role="status" hidden></div>
     <div class="mobile-tools wide" id="dueDates" data-plan hidden><button type="button">今天截止</button><button type="button">明天截止</button><button type="button">清空期限</button></div>
     <label data-plan class="wide" hidden>行动备注<textarea name="taskNote" rows="2"></textarea></label>
     <button type="button" class="btn wide" id="deleteTask" hidden>删除这项待办</button>
@@ -1108,7 +1121,7 @@ function applyTheme(){
 function esc(s){
   return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
-const APP_VER = "1.9.0";
+const APP_VER = "1.9.1";
 function searchWords(query){
   const text = query.trim().toLowerCase();
   return text ? (window.innerWidth<=820 ? text.split(/\s+/) : [text]) : [];
@@ -1650,6 +1663,11 @@ function renderMain(){
 const taskTools = document.getElementById("taskTools");
 const taskQuery = taskTools.querySelector("input");
 let taskScope = "all";
+const deadlineSort = document.getElementById('deadlineSort');
+deadlineSort.onclick = ()=>{
+  deadlineSort.setAttribute('aria-pressed',String(deadlineSort.getAttribute('aria-pressed')!=='true'));
+  renderPlan();
+};
 taskTools.onclick = event=>{
   if (!event.target.dataset.task) return;
   taskScope = event.target.dataset.task;
@@ -1658,15 +1676,14 @@ taskTools.onclick = event=>{
 taskQuery.oninput = renderPlan;
 taskQuery.onkeydown = event=>{ if (event.key==="Enter" && !event.isComposing) taskQuery.blur(); };
 function deadline(task){
-  const value = task.due.trim();
-  return /^\d{4}[-/]\d{1,2}[-/]\d{1,2}$/.test(value) ? normDate(value) : "";
+  return normDate(String(task.due || '').trim());
 }
 function renderPlan(){
   const tb = document.querySelector("#tPlan tbody");
   const planTable = document.querySelector("#tPlan");
   const phone = window.innerWidth<=820;
   const columns = phone ? [["日","60px"],["事项","auto"],["完成","48px"]]
-    : [["登记日期","11%"],["期限","10%"],["公司","13%"],["部门 / 业务","27%"],["类型","11%"],["预期","28%"]];
+    : [["完成","56px"],["登记日期","11%"],["期限","13%"],["公司","13%"],["部门 / 业务","20%"],["类型","11%"],["预期","auto"]];
   planTable.querySelector("colgroup").innerHTML = columns.map(([,width])=>`<col style="width:${width}">`).join("");
   planTable.tHead.innerHTML = `<tr>${columns.map(([title])=>`<th>${title}</th>`).join("")}</tr>`;
   taskTools.hidden = !state.plan.length;
@@ -1684,13 +1701,17 @@ function renderPlan(){
   const progress = taskTools.querySelector("progress");
   progress.max = state.plan.length;
   progress.value = state.plan.filter(task=>task.done).length;
-  for (const button of taskTools.querySelectorAll("button")) button.setAttribute("aria-pressed",String(button.dataset.task===taskScope));
+  document.getElementById('taskCount').textContent = `显示 ${tasks.length} 项 · 已完成 ${progress.value}/${progress.max}`;
+  for (const button of taskTools.querySelectorAll("[data-task]")) button.setAttribute("aria-pressed",String(button.dataset.task===taskScope));
   if (!tasks.length){
     tb.innerHTML = `<tr><td colspan="${columns.length}"><div class="empty"><b>没有匹配的待办</b><button class="btn">查看全部待办</button></div></td></tr>`;
     tb.querySelector("button").onclick = ()=>{ taskScope="all"; taskQuery.value=""; renderPlan(); };
     return;
   }
-  tb.innerHTML = tasks.sort((left,right)=>Number(left.done)-Number(right.done)).map(p=>{
+  const byDue = deadlineSort.getAttribute('aria-pressed')==='true';
+  const deadlines = new Map(tasks.map(task=>[task,deadline(task) || '9999-99-99']));
+  tb.innerHTML = tasks.sort((left,right)=>Number(left.done)-Number(right.done) ||
+    (byDue ? deadlines.get(left).localeCompare(deadlines.get(right)) : 0)).map(p=>{
     const due = deadline(p);
     const urgency = !p.done && due && due<=today ? (due<today ? "已逾期" : "今天到期") : "";
     const dueText = urgency ? `<span class="urgent">${urgency} · ${esc(p.due)}</span>` : esc(p.due);
@@ -1710,7 +1731,8 @@ function renderPlan(){
         <td class="c-status"><button class="plan-done" aria-label="${p.done?'标为未完成':'完成待办'}" aria-pressed="${p.done}">${p.done?'✓':'○'}</button></td>
       </tr>`;
     }
-    return `<tr data-id="${p.id}" class="${p.co.trim()?'company-row':''}" style="${companyHue(p.co)}">
+    return `<tr data-id="${p.id}" class="${p.co.trim()?'company-row':''} ${p.done?'done':''}" style="${companyHue(p.co)}">
+      <td><button class="plan-done" aria-label="${p.done?'重新打开':'完成'} ${esc(p.co)}" aria-pressed="${p.done}">${p.done?'✓':'○'}</button></td>
       <td class="c-date" data-field="reg"><b>${esc(p.reg)}</b></td>
       <td class="c-time" data-field="due">${dueText}</td>
       <td class="c-co" data-field="co" style="color:${pal().blue}">${esc(p.co)}</td>
@@ -2239,8 +2261,22 @@ quickDates.forEach((button,offset)=>button.onclick = ()=>{
   fields.date.dispatchEvent(new Event("input",{bubbles:true}));
 });
 fields.date.addEventListener("input",paintQuickDates);
+function paintDue(){
+  const raw = fields.taskDue.value.trim();
+  const date = normDate(raw);
+  const hint = document.getElementById('dueHint');
+  const today = todayISO();
+  hint.classList.toggle('invalid',Boolean(raw && !date));
+  hint.textContent = !raw ? '未设期限' : !date ? '仅作为文字保存，不参与到期筛选' :
+    `${date} · ${date<today?'已逾期':date===today?'今天到期':date===shiftISO(today,1)?'明天到期':dateParts(date).wd}`;
+  document.querySelectorAll('#dueDates button').forEach((button,index)=>{
+    button.setAttribute('aria-pressed',String(index===2 ? !raw : date===shiftISO(today,index)));
+  });
+}
+fields.taskDue.addEventListener('input',paintDue);
 document.querySelectorAll("#dueDates button").forEach((button,offset)=>button.onclick = ()=>{
   fields.taskDue.value = offset===2 ? "" : shiftISO(todayISO(),offset);
+  paintDue();
 });
 function timeSlot(value){
   const match = /^(\d{1,2})[:：](\d{2})(?:\s*[-–—~～至]\s*(\d{1,2})[:：](\d{2}))?$/.exec(value.trim());
@@ -2362,9 +2398,11 @@ function openTask(task = null,interview = null){
     fields.company.value = interview.co;
     fields.department.value = interview.dept;
     fields.taskType.value = "跟进反馈";
-    fields.taskDue.value = shiftISO(interview.d>todayISO() ? interview.d : todayISO(),3);
+    const interviewDay = normDate(interview.d || '');
+    fields.taskDue.value = shiftISO(interviewDay>todayISO() ? interviewDay : todayISO(),3);
     fields.taskNote.value = `跟进 ${interview.d} 的面试反馈${interview.contact ? " · "+interview.contact : ""}`;
   }
+  paintDue();
   showEntry(entryTitle);
 }
 
@@ -2646,10 +2684,20 @@ function importBackup(text){
   } catch (error){ toast("这不是有效的菜鱼 JSON 备份，原记录未改动"); return; }
   if (!confirm(`恢复 ${backup.rows.length} 条面试和 ${backup.plan.length} 项待办？这会替换当前记录和外观设置。`)) return;
   const previous = state;
+  const previousTasks = {query:taskQuery.value,scope:taskScope,sort:deadlineSort.getAttribute('aria-pressed')};
+  taskQuery.value = '';
+  taskScope = 'all';
+  deadlineSort.setAttribute('aria-pressed','false');
   state = backup;
   closeDrawer(); clearFilters(); render();
   window.scrollTo(0,0);
-  toast("已恢复备份",()=>{ state = previous; clearFilters(); render(); toast("已撤销恢复"); });
+  toast("已恢复备份",()=>{
+    state = previous;
+    taskQuery.value = previousTasks.query;
+    taskScope = previousTasks.scope;
+    deadlineSort.setAttribute('aria-pressed',previousTasks.sort);
+    clearFilters(); render(); toast("已撤销恢复");
+  });
 }
 
 function readImport(id, consume){

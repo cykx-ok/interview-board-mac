@@ -15,7 +15,7 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 [下载](#下载--download) · [从源码构建](#从源码构建--build-from-source) · [界面截图](#界面截图--screenshots) · [使用说明](使用说明.md) · [数据与备份](#数据与备份--data--backup) · [English](#english)
 
-### 1.9.0 · 从面试预约到结果跟进
+### 1.9.1 · 期限优先，恢复更安心
 
 面试结束后，点「⋯ → 跟进反馈」。公司、联系人和建议日期会自动填好，确认保存后就能在待办里找到。
 
@@ -23,7 +23,7 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 [查看排期演示](screenshots/01-interview-flow.gif) · [查看此前 24 项移动体验升级](发布说明-1.8.0.md)
 
-[查看 1.9.0 升级](发布说明-1.9.0.md) · [下载安装包与宣传动图](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.9.0)
+[查看 1.9.1 升级](发布说明-1.9.1.md) · [下载安装包与宣传动图](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.9.1)
 
 ### macOS · 看板实拍
 
@@ -42,9 +42,9 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 | 平台 | 文件 | 大小 | 系统要求 |
 | --- | --- | --- | --- |
-| macOS | [1.9.0 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/CaiyuInterview-1.9.0.dmg) | — | macOS 13+（Apple Silicon / Intel） |
-| Android | [1.9.0 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/CaiyuInterview-1.9.0-Android-preview.apk) | — | Android 7.0+ |
-| iOS | [1.9.0 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/CaiyuInterview-1.9.0-unsigned.ipa) | — | iOS 15+，需自行签名 |
+| macOS | [1.9.1 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.1/CaiyuInterview-1.9.1.dmg) | — | macOS 13+（Apple Silicon / Intel） |
+| Android | [1.9.1 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.1/CaiyuInterview-1.9.1-Android-preview.apk) | — | Android 7.0+ |
+| iOS | [1.9.1 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.1/CaiyuInterview-1.9.1-unsigned.ipa) | — | iOS 15+，需自行签名 |
 
 **macOS**：打开 DMG，把应用拖到「应用程序」。安装包未经 Apple 公证，系统可能拦截首次打开。
 

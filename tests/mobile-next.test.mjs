@@ -5,6 +5,83 @@ import { fixture, formField, noHorizontalOverflow, row, rowIds, saveEntry, saved
 
 const withBoard = setupBrowser();
 
+test('跨年回到前台时自动刷新到期筛选，不写回原始日期',async()=>{
+  const seed=fixture();
+  seed.plan=[{id:'dec',co:'云帆',due:'2026-12-31'},{id:'jan',co:'星河',due:'2027-01-01'}];
+  await withBoard({seed},async(page,tap)=>{
+    await tap(page.locator('#tabbar [data-cat=plan]'));
+    await tap(page.locator('[data-task=today]'));
+    for (const [time,id] of [['2026-12-31T23:59:59Z','dec'],['2027-01-01T00:00:01Z','jan']]){
+      await page.clock.setFixedTime(new Date(time));
+      await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+      assert.equal(await page.locator('#tPlan tr[data-id]').getAttribute('data-id'),id);
+    }
+    await tap(page.locator('[data-task=late]'));
+    assert.equal(await page.locator('#tPlan tr[data-id]').getAttribute('data-id'),'dec');
+    assert.deepEqual((await savedState(page)).plan.map(task=>task.due),seed.plan.map(task=>task.due));
+  });
+});
+
+test('期限优先：旧中文日期、无期限、无效日期与完成项稳定排序',async()=>{
+  const seed=fixture();
+  seed.plan=['','4月17日','2026/4/15','2026-02-29','2026-04-10'].map((due,index)=>({id:`item${index}`,co:'星河',due,done:index===4}));
+  await withBoard({seed,viewport:{width:320,height:700}},async(page,tap)=>{
+    await tap(page.locator('#tabbar [data-cat=plan]'));
+    const ids=()=>page.locator('#tPlan tr[data-id]').evaluateAll(rows=>rows.map(item=>item.dataset.id));
+    await tap(page.locator('#deadlineSort'));
+    assert.deepEqual(await ids(),['item2','item1','item0','item3','item4']);
+    await tap(page.locator('[data-task=week]'));
+    assert.deepEqual(await ids(),['item2','item1']);
+    await noHorizontalOverflow(page,320,['#taskCount','#deadlineSort','#taskTools']);
+    await tap(page.locator('#deadlineSort'));
+    assert.deepEqual(await ids(),['item1','item2']);
+    assert.deepEqual((await savedState(page)).plan.map(item=>item.due),seed.plan.map(item=>item.due));
+  });
+});
+
+test('期限预览：闰日、日历无效值、快捷选择与清空',async()=>{
+  await withBoard({seed:fixture()},async(page,tap)=>{
+    await tap(page.locator('#tabbar [data-cat=plan]'));
+    await tap(page.locator('#btnAddPlan'));
+    const input=formField(page,'taskDue');
+    for(const [raw,expected] of [['2028-02-29','2028-02-29'],['2026-02-29','仅作为文字'],['4月15日','今天到期'],['4月14日','已逾期']]){
+      await input.fill(raw);
+      assert.ok((await page.locator('#dueHint').innerText()).includes(expected));
+    }
+    await tap(page.locator('#dueDates button').nth(1));
+    assert.equal(await page.locator('#dueDates [aria-pressed=true]').innerText(),'明天截止');
+    await tap(page.locator('#dueDates button').last());
+    assert.equal(await page.locator('#dueHint').innerText(),'未设期限');
+  });
+});
+
+test('桌面待办：完成后重开，刷新保留',async()=>{
+  await withBoard({seed:fixture(),touch:false,viewport:{width:1320,height:860}},async(page,click)=>{
+    await click(page.locator('[data-cat=plan]:visible').first());
+    const button=page.locator('#tPlan .plan-done');
+    await click(button);
+    assert.equal((await savedState(page)).plan[0].done,true);
+    await click(button);
+    await page.reload();
+    assert.equal((await savedState(page)).plan[0].done,false);
+  });
+});
+
+test('跨年跟进三天，重复点跟进时沿用未完成的待办',async()=>{
+  const seed=fixture();
+  seed.rows.find(item=>item.id==='morning').d='2026-12-30';
+  await withBoard({seed},async(page,tap)=>{
+    for(const attempt of [1,2]){
+      await tap(page.locator('#tMain tr[data-id=morning] .row-menu-btn'));
+      await tap(page.locator('#pop [data-act=follow]'));
+      assert.equal(await formField(page,'taskDue').inputValue(),attempt===1?'2027-01-02':'2027-01-04');
+      await formField(page,'taskDue').fill('2027-01-04');
+      await saveEntry(page,tap);
+      assert.equal((await savedState(page)).plan.filter(task=>task.interviewId==='morning').length,1);
+    }
+  });
+});
+
 test('面试联系人可编辑、按邮箱搜索并通过 CSV 往返保留',async ()=>{
   await withBoard({seed:fixture()},async(page,tap)=>{
     await tap(page.locator('#tMain tr[data-id=morning] .toggle-row'));
@@ -148,6 +225,31 @@ async function withConfirmation(page, accept, action) {
   const [result] = await Promise.all([action(), confirmation]);
   return result;
 }
+
+test('恢复备份清除旧待办条件，取消和撤销保留原筛选',async()=>{
+  const backup=fixture();
+  backup.plan[0].co='新公司';
+  await withBoard({seed:fixture()},async(page,tap)=>{
+    const query=page.locator('#taskTools input');
+    const tab=page.locator('#tabbar [data-cat=plan]');
+    await tap(tab);
+    await query.fill('水母');
+    await tap(page.locator('[data-task=week]'));
+    await tap(page.locator('#deadlineSort'));
+    const restore=()=>page.evaluate(text=>importBackup(text),JSON.stringify(backup));
+    await withConfirmation(page,false,restore);
+    assert.equal(await query.inputValue(),'水母');
+    await withConfirmation(page,true,restore);
+    assert.equal(await query.inputValue(),'');
+    assert.equal(await page.locator('[data-task=all]').getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#deadlineSort').getAttribute('aria-pressed'),'false');
+    await tap(page.locator('#toast button'));
+    await tap(tab);
+    assert.equal(await query.inputValue(),'水母');
+    assert.equal(await page.locator('[data-task=week]').getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#deadlineSort').getAttribute('aria-pressed'),'true');
+  });
+});
 
 test('Android 首次离线启动为空；可主动加载示例并撤销', async () => {
   await withBoard({ init: () => { window.caiyu = {}; } }, async (page, tap) => {
