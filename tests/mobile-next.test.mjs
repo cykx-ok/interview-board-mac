@@ -5,6 +5,75 @@ import { fixture, formField, noHorizontalOverflow, row, rowIds, saveEntry, saved
 
 const withBoard = setupBrowser();
 
+test('按公司与星期联合搜索，快捷范围可清空，筛选按钮显示命中数', async () => {
+  await withBoard({seed:fixture()},async (page,tap)=>{
+    await tap(page.locator('#btnSearchM'));
+    await page.locator('#q').fill('海星 周三');
+    assert.deepEqual(await rowIds(page),['afternoon']);
+    await tap(page.locator('#qClear'));
+    await tap(page.locator('#filterToggle'));
+    await tap(page.locator('[data-period="7"]'));
+    assert.equal(await page.locator('#fromFilter').inputValue(),'2026-04-09');
+    assert.match(await page.locator('#applyFilters').textContent(),/3 场/);
+    await tap(page.locator('[data-period="month"]'));
+    assert.equal(await page.locator('#toFilter').inputValue(),'2026-04-30');
+    await tap(page.locator('[data-period="all"]'));
+    assert.equal(await page.locator('#fromFilter').inputValue(),'');
+  });
+});
+
+test('录入提示重叠、首尾相接不冲突、逆序时间有提示', async () => {
+  const seed=fixture();
+  seed.rows[0].t='13:00-14:00';
+  await withBoard({seed},async (page,tap)=>{
+    await tap(page.locator('#btnAdd'));
+    await tap(page.locator('#quickDates button').nth(1));
+    const hint=page.locator('#scheduleHint');
+    await formField(page,'time').fill('13:30-15:00');
+    assert.match(await hint.innerText(),/鲸鱼实验室/);
+    await formField(page,'time').fill('14:00');
+    assert.equal(await hint.textContent(),'');
+    await formField(page,'time').fill('14:00-13:00');
+    assert.match(await hint.innerText(),/核对时间/);
+  });
+});
+
+test('待办搜索、完成进度、恢复全部及快捷期限',async ()=>{
+  const seed=fixture();
+  seed.plan.push({...seed.plan[0],id:'finished',co:'青山',done:true});
+  await withBoard({seed},async (page,tap)=>{
+    await tap(page.locator('#tabbar [data-cat=plan]'));
+    assert.equal(await page.locator('#taskTools progress').evaluate(element=>element.position),0.5);
+    await tap(page.locator('[data-task=done]'));
+    assert.equal(await page.locator('#tPlan tr[data-id]').getAttribute('data-id'),'finished');
+    await page.locator('#taskTools input').fill('水母');
+    await tap(page.locator('#tPlan .empty button'));
+    assert.equal(await page.locator('#tPlan tr[data-id]').count(),2);
+    await tap(page.locator('#btnAddPlan'));
+    await tap(page.locator('#dueDates button').nth(1));
+    assert.equal(await formField(page,'taskDue').inputValue(),'2026-04-16');
+    await tap(page.locator('#dueDates button').last());
+    assert.equal(await formField(page,'taskDue').inputValue(),'');
+  });
+});
+
+test('未来七天含今天和第七天，不含昨天及第八天；快捷日期与手动输入同步', async () => {
+  const seed = fixture();
+  seed.rows.push({ ...seed.rows[0], id:'last', d:'2026-04-21' }, { ...seed.rows[0], id:'outside', d:'2026-04-22' });
+  await withBoard({ seed }, async (page, tap) => {
+    const week = page.locator('[data-follow="week"]');
+    await tap(week);
+    assert.deepEqual((await rowIds(page)).sort(), ['afternoon','last','late','morning']);
+    await tap(week);
+    assert.equal((await rowIds(page)).length, 6);
+    await tap(page.locator('#btnAdd'));
+    await tap(page.locator('#quickDates button').last());
+    assert.equal(await formField(page,'date').inputValue(), '2026-04-17');
+    await formField(page,'date').fill('2026-04-16');
+    assert.equal(await page.locator('#quickDates [aria-pressed=true]').textContent(), '明天');
+  });
+});
+
 async function withConfirmation(page, accept, action) {
   const confirmation = page.waitForEvent('dialog', { timeout: 5000 }).then(async dialog => {
     await (accept ? dialog.accept() : dialog.dismiss());

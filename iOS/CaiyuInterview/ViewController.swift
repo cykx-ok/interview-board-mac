@@ -14,7 +14,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate
         let config = WKWebViewConfiguration()
         config.defaultWebpagePreferences.allowsContentJavaScript = true
         if #available(iOS 14.0, *) {
-            config.defaultWebpagePreferences.preferredContentMode = .desktop
+            config.defaultWebpagePreferences.preferredContentMode = .mobile
         }
         // 独立数据目录，保证 localStorage 稳定落盘
         let dataDir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -32,8 +32,8 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate
         web.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(web)
         NSLayoutConstraint.activate([
-            web.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            web.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            web.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            web.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             web.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
             web.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor)
         ])
