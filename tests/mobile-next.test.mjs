@@ -5,6 +5,60 @@ import { fixture, formField, noHorizontalOverflow, row, rowIds, saveEntry, saved
 
 const withBoard = setupBrowser();
 
+test('面试联系人可编辑、按邮箱搜索并通过 CSV 往返保留',async ()=>{
+  await withBoard({seed:fixture()},async(page,tap)=>{
+    await tap(page.locator('#tMain tr[data-id=morning] .toggle-row'));
+    await tap(page.locator('#entryContact summary'));
+    const values={contact:'林知夏',contactEmail:'lin@example.com',contactPhone:'+86 138 0000 0000',jobUrl:'https://jobs.example.com/product'};
+    for(const [name,value] of Object.entries(values)) await formField(page,name).fill(value);
+    await saveEntry(page,tap);
+    const record=(await savedState(page)).rows.find(item=>item.id==='morning');
+    for(const [name,value] of Object.entries(values)) assert.equal(record[name],value);
+    await tap(page.locator('#btnSearchM'));
+    await page.locator('#q').fill('lin@example.com');
+    assert.deepEqual(await rowIds(page),['morning']);
+    const csv=await page.evaluate(()=>toCSV());
+    assert.match(csv,/联系人,联系人邮箱,联系人电话,职位链接/);
+    assert.match(csv,/林知夏,lin@example\.com/);
+    assert.match(csv,/jobs\.example\.com\/product/);
+    await withConfirmation(page,true,()=>page.evaluate(text=>importCSV(text),csv));
+    const imported=(await savedState(page)).rows.find(item=>item.contact===values.contact);
+    for(const [name,value] of Object.entries(values)) assert.equal(imported[name],value);
+    await withConfirmation(page,true,()=>page.evaluate(()=>importCSV('日期,公司\n2026-04-18,旧公司')));
+    assert.equal((await savedState(page)).rows[0].contact,'');
+  });
+});
+
+test('从行菜单一键生成跟进待办并关联面试、联系人和建议期限',async()=>{
+  const seed=fixture();
+  seed.rows.find(item=>item.id==='morning').contact='林知夏';
+  await withBoard({seed},async(page,tap)=>{
+    await tap(page.locator('#tMain tr[data-id=morning] .row-menu-btn'));
+    await tap(page.locator('#pop [data-act=follow]'));
+    assert.equal(await formField(page,'company').inputValue(),'珊瑚研究所');
+    assert.match(await formField(page,'taskNote').inputValue(),/林知夏/);
+    assert.equal(await formField(page,'taskDue').inputValue(),'2026-04-18');
+    await saveEntry(page,tap);
+    assert.equal((await savedState(page)).plan.find(item=>item.interviewId==='morning')?.interviewId,'morning');
+    await tap(page.locator('#tabbar [data-cat=plan]'));
+    assert.equal(await page.locator('#tPlan tr[data-id]').count(),2);
+    await tap(page.locator('[data-task=week]'));
+    assert.equal(await page.locator('#tPlan tr[data-id]').count(),2);
+  });
+});
+
+test('面试复盘根据出结果的场次计算通过率，待反馈不计入分母',async()=>{
+  const seed=fixture();
+  seed.rows.push({...seed.rows[0],id:'offer',status:'谈薪'});
+  await withBoard({seed},async page=>{
+    const insight=page.locator('#insights');
+    await insight.locator('summary').click();
+    assert.match(await insight.locator('summary span').innerText(),/通过率/);
+    assert.match(await page.locator('#breakdown small').innerText(),/不含待反馈/);
+    assert.equal(await page.locator('#breakdown progress').count(),4);
+  });
+});
+
 test('按公司与星期联合搜索，快捷范围可清空，筛选按钮显示命中数', async () => {
   await withBoard({seed:fixture()},async (page,tap)=>{
     await tap(page.locator('#btnSearchM'));

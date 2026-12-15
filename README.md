@@ -15,11 +15,11 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 [下载](#下载--download) · [从源码构建](#从源码构建--build-from-source) · [界面截图](#界面截图--screenshots) · [使用说明](使用说明.md) · [数据与备份](#数据与备份--data--backup) · [English](#english)
 
-### 1.8.0 · 下一场面试，什么时候？
+### 1.9.0 · 从面试预约到结果跟进
 
 ![查看下一场、未来七天和待反馈记录](screenshots/01-interview-flow.gif)
 
-[查看 24 项升级](发布说明-1.8.0.md) · [下载安装包与宣传动图](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.8.0)
+[查看 1.9.0 升级](发布说明-1.9.0.md) · [下载安装包与宣传动图](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.9.0)
 
 ### macOS · 看板实拍
 
@@ -38,13 +38,13 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 | 平台 | 文件 | 大小 | 系统要求 |
 | --- | --- | --- | --- |
-| macOS | [1.8.0 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.8.0/CaiyuInterview-1.8.0.dmg) | — | macOS 13+（Apple Silicon / Intel） |
-| Android | [1.8.0 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.8.0/CaiyuInterview-1.8.0-Android-preview.apk) | — | Android 7.0+ |
-| iOS | [1.8.0 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.8.0/CaiyuInterview-1.8.0-unsigned.ipa) | — | iOS 15+，需自行签名 |
+| macOS | [1.9.0 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/CaiyuInterview-1.9.0.dmg) | — | macOS 13+（Apple Silicon / Intel） |
+| Android | [1.9.0 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/CaiyuInterview-1.9.0-Android-preview.apk) | — | Android 7.0+ |
+| iOS | [1.9.0 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/CaiyuInterview-1.9.0-unsigned.ipa) | — | iOS 15+，需自行签名 |
 
 **macOS**：打开 DMG，把应用拖到「应用程序」。安装包未经 Apple 公证，系统可能拦截首次打开。
 
-**Android**：1.8.0 体验包使用独立安装标识，可与正式包并存，不会读取正式包数据。请先备份，再用新版设置导入记录。
+**Android**：1.9.0 体验包使用独立安装标识，可与正式包并存，不会读取正式包数据。请先备份，再用新版设置导入记录。
 
 **iOS**：仓库里的 IPA 是**未签名**包，不能直接双击安装，需要用自己的 Apple ID 重签一次（Sideloadly、AltStore、TrollStore 或 Xcode 免费账号都行）。也可以直接打开 `iOS/CaiyuInterview.xcodeproj`，改掉 Bundle Identifier，用 Xcode Run 到手机。
 
@@ -197,6 +197,7 @@ macOS 和 Android 从 `源码/index.html` 取页面；iOS 项目随仓库同步�
 | 版本 | 主要变化 |
 | --- | --- |
 | 1.8.0 | 移动端卡片看板、未来七天与快捷筛选、组合搜索、日程冲突提示、待办搜索与进度、三端统一版本及构建发布流程 |
+| 1.9.0 | 面试联系人资料、CSV 往返、跟进待办关联、逾期提醒筛选、结果分布与通过率复盘 |
 | 1.7.0 | 单击编辑与撤销、多选筛选、待办完成／重开、Android 系统备份入口；Mac 与 iOS 同步看板页面 |
 | 1.6.0 | 手机端二轮：四类底部面板统一、设置上下排、筛选取向与完成按钮、状态三列高亮、日期顶对齐、时间右对齐、极简 28dp / 总览 50dp、整行详情、96dp 底部留白、滚动条隐藏 |
 | 1.5.0 | 手机端重构：底部五页签、发丝分隔的扁平列表、极简 30dp 单行、设置改底部面板、搜索收纳、长按菜单；总览日期跨行对齐今天高亮 |
