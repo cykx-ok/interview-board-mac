@@ -28,8 +28,9 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 以上使用虚构数据。手机操作演示在下方「界面截图」。
 
-> **1.6.0**：手机端第二轮重构。设置、筛选、改结果、行菜单全部改成带抓手的底部面板；设置项改「标签在上、控件在下」，窄屏不再裁「跟随系统」；筛选补了底部吸附的「完成」按钮，状态改三列并高亮当前状态。日期顶对齐，时间统一右对齐并去掉斜体，状态列固定 56dp。极简一行 28dp，总览一行 50dp；展开详情改整行虚线分隔，列表底部留白 96dp，最后一行不再被悬浮按钮压住。三端版本统一 1.6.0。
-> **1.6.0**: the phone UI, second pass. Settings, filters, status and the row menu are now bottom sheets with grab handles; settings rows stack label above a full-width control so “Follow system” no longer clips; filters gain a sticky “Done” button and the status picker becomes a 3-column grid with the current status highlighted. Date cells top-align, times are right-aligned without italics, and the status column is a fixed 56dp. Minimal rows are 28dp, overview rows 50dp; expanded detail is a full-width dashed row, and 96dp of bottom padding keeps the last row clear of the FAB. All three platforms report 1.6.0.
+> **1.7.0**：手机端点公司直接编辑，行尾 `⋯` 可安排下一轮；支持多选筛选、改动撤销、待办完成与重开。Android 体验包可与 1.6.0 正式版并存。[发布说明与验收记录](发布说明-1.7.0.md) · [项目介绍](https://cykx-ok.github.io/posts/11/)
+>
+> **1.7.0**: tap a company to edit, use the row menu to schedule the next round, and track progress with multi-select filters, undo and reopenable tasks. The Android preview installs alongside 1.6.0.
 
 ## 下载 / Download
 
@@ -39,7 +40,7 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 | Android | [1.7.0 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0-Android-preview.apk) · [1.6.0 正式 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.6.0/CaiyuInterview-1.6.0.apk) | — | Android 7.0+ |
 | iOS | [1.7.0 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0-unsigned.ipa) | — | iOS 15+，需自行签名 |
 
-**macOS**：打开 dmg，把应用拖到 Applications。首次启动如提示「未验证的开发者」，右键 → 打开。
+**macOS**：打开 DMG，把应用拖到「应用程序」。安装包未经 Apple 公证，系统可能拦截首次打开。
 
 **Android**：1.7.0 体验包可与 1.6.0 正式包并存，不覆盖、不读取原有数据。要迁移记录，请先备份，再通过新版设置导入；不要为安装体验版卸载旧版。
 
@@ -109,6 +110,12 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 <details>
 <summary>手机端 · 安卓与 iOS</summary>
+
+**1.7.0 · 手机编辑表单**（用发布 APK 内页面在窄屏渲染，非真机截图）：
+
+<img width="340" src="screenshots/android-v17-edit.jpg" alt="1.7 手机编辑面板，可填写日期、时间、面试内容和反馈">
+
+**1.6.0 历史素材**：
 
 [播放手机端 1.6.0 操作 GIF](screenshots/demo-1.6.gif)：切换视图、展开面试详情、打开设置与筛选。
 
