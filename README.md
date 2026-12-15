@@ -26,7 +26,17 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 </details>
 
-以上使用虚构数据。手机操作演示在下方「界面截图」。
+### 1.8.0 · Mobile, made for the moment
+
+<p align="center">
+  <img width="32%" src="screenshots/01-interview-flow.gif" alt="查看下一场面试、筛选七天安排与待反馈记录">
+  <img width="32%" src="screenshots/02-smart-scheduling.gif" alt="新增面试、选择日期并检查日程冲突">
+  <img width="32%" src="screenshots/03-todo-progress.gif" alt="搜索待办、更新完成状态与进度">
+</p>
+
+三支动图采用 1280×720 高清品牌演示画布，全部由实际页面交互录制，展示跟进、排期和准备流程。画面为虚构演示数据。
+
+> **1.8.0**：移动端重新设计；支持未来七天、快捷筛选、组合搜索、时间冲突提示和待办进度管理。[升级说明与动图](发布说明-1.8.0.md)
 
 > **1.7.0**：手机端点公司直接编辑，行尾 `⋯` 可安排下一轮；支持多选筛选、改动撤销、待办完成与重开。Android 体验包可与 1.6.0 正式版并存。[发布说明与验收记录](发布说明-1.7.0.md) · [项目介绍](https://cykx-ok.github.io/posts/11/)
 >
@@ -36,13 +46,13 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 | 平台 | 文件 | 大小 | 系统要求 |
 | --- | --- | --- | --- |
-| macOS | [1.7.0 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0.dmg) | — | macOS 13+（Apple Silicon / Intel） |
-| Android | [1.7.0 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0-Android-preview.apk) · [1.6.0 正式 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.6.0/CaiyuInterview-1.6.0.apk) | — | Android 7.0+ |
-| iOS | [1.7.0 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0-unsigned.ipa) | — | iOS 15+，需自行签名 |
+| macOS | [1.8.0 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.8.0/CaiyuInterview-1.8.0.dmg) | — | macOS 13+（Apple Silicon / Intel） |
+| Android | [1.8.0 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.8.0/CaiyuInterview-1.8.0-Android-preview.apk) | — | Android 7.0+ |
+| iOS | [1.8.0 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.8.0/CaiyuInterview-1.8.0-unsigned.ipa) | — | iOS 15+，需自行签名 |
 
 **macOS**：打开 DMG，把应用拖到「应用程序」。安装包未经 Apple 公证，系统可能拦截首次打开。
 
-**Android**：1.7.0 体验包可与 1.6.0 正式包并存，不覆盖、不读取原有数据。要迁移记录，请先备份，再通过新版设置导入；不要为安装体验版卸载旧版。
+**Android**：1.8.0 体验包使用独立安装标识，可与正式包并存，不会读取正式包数据。请先备份，再用新版设置导入记录。
 
 **iOS**：仓库里的 IPA 是**未签名**包，不能直接双击安装，需要用自己的 Apple ID 重签一次（Sideloadly、AltStore、TrollStore 或 Xcode 免费账号都行）。也可以直接打开 `iOS/CaiyuInterview.xcodeproj`，改掉 Bundle Identifier，用 Xcode Run 到手机。
 
@@ -73,7 +83,7 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 | iOS | SwiftUI 前的 UIKit + WKWebView，`iOS/CaiyuInterview/` | WebView `localStorage`（随 App 卸载清空） |
 | Android | Java + android.webkit.WebView，`安卓/` | WebView `localStorage` |
 
-手机端窄屏改为底部导航：全部 / 待办 / 待进行 / 已通过 / 未通过五个页签常驻，页面不再左右分栏，也没有横向滚动。
+手机端窄屏改为底部导航：全部 / 待办 / 待进行 / 已通过 / 未通过五个页签常驻，页面不再左右分栏，也没有横向滚动。默认打开按日期分组的总览，可切换极简或明细。
 
 ## 界面截图 / Screenshots
 
@@ -111,7 +121,11 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 <details>
 <summary>手机端 · 安卓与 iOS</summary>
 
-**1.7.0 · 手机编辑表单**（用发布 APK 内页面在窄屏渲染，非真机截图）：
+**1.8.0 · 高清实机交互录制**（品牌画布中的设备屏幕取自实际页面模拟，不宣称是真机实拍）：
+
+<p align="center"><img width="32%" src="screenshots/01-interview-flow.gif" alt="面试跟进演示"><img width="32%" src="screenshots/02-smart-scheduling.gif" alt="快捷排期和冲突提醒演示"><img width="32%" src="screenshots/03-todo-progress.gif" alt="待办进度演示"></p>
+
+**1.7.0 历史截图**：
 
 <img width="340" src="screenshots/android-v17-edit.jpg" alt="1.7 手机编辑面板，可填写日期、时间、面试内容和反馈">
 
@@ -165,7 +179,7 @@ adb install -r build/android/CaiyuInterview-debug.apk
 open iOS/CaiyuInterview.xcodeproj    # 改 Bundle Identifier 后 Run
 ~~~
 
-Mac 和 Android 从 `源码/index.html` 取页面；iOS 构建前需同步该文件到 `iOS/CaiyuInterview/index.html`。安卓构建可用 `ANDROID_HOME` 和 `JAVA_HOME` 指定工具位置；设置 `CAIYU_PREVIEW=1` 可构建禁用调试的独立体验包。
+macOS 和 Android 从 `源码/index.html` 取页面；iOS 项目随仓库同步使用 `iOS/CaiyuInterview/index.html`。发布工作流会验证两份页面一致。安卓构建可用 `ANDROID_HOME` 和 `JAVA_HOME` 指定工具位置；设置 `CAIYU_PREVIEW=1` 可构建禁用调试的独立体验包。
 
 1.7 加入单击编辑、可见行菜单、待办完成／重开、跟进入口和 Android 系统文件保存。列表默认最早日期在上，极简保留紧凑布局。开发回归见 [tests/README.md](tests/README.md)。
 
@@ -180,6 +194,7 @@ Mac 和 Android 从 `源码/index.html` 取页面；iOS 构建前需同步该文
 
 | 版本 | 主要变化 |
 | --- | --- |
+| 1.8.0 | 移动端卡片看板、未来七天与快捷筛选、组合搜索、日程冲突提示、待办搜索与进度、三端统一版本及构建发布流程 |
 | 1.7.0 | 单击编辑与撤销、多选筛选、待办完成／重开、Android 系统备份入口；Mac 与 iOS 同步看板页面 |
 | 1.6.0 | 手机端二轮：四类底部面板统一、设置上下排、筛选取向与完成按钮、状态三列高亮、日期顶对齐、时间右对齐、极简 28dp / 总览 50dp、整行详情、96dp 底部留白、滚动条隐藏 |
 | 1.5.0 | 手机端重构：底部五页签、发丝分隔的扁平列表、极简 30dp 单行、设置改底部面板、搜索收纳、长按菜单；总览日期跨行对齐今天高亮 |
@@ -203,15 +218,16 @@ Mac 和 Android 从 `源码/index.html` 取页面；iOS 构建前需同步该文
 - **Chained rounds.** Interviews at the same company and department are linked with a dashed line and an arrow pointing at the later round; colour and line style are editable per group.
 - **Next-round button.** `⋯ → 安排下一轮` reuses company, department and role, bumps the round number, and leaves the previous questions and feedback behind.
 - **Filtering.** Multi-select companies, rounds, statuses and a date range; groups are OR-ed internally and AND-ed with each other.
+- **Mobile-first iteration.** Weekly follow-up, multi-keyword search, interview overlap warnings, task progress and one-tap date shortcuts.
 - **Dark by default.** Deep-sea theme out of the box, one click to light mode; the macOS title bar follows the theme.
 
 ### Download
 
 | Platform | File | Size | Requirements |
 | --- | --- | --- | --- |
-| macOS | `CaiyuInterview-1.7.0.dmg` | — | macOS 13+ (Apple Silicon / Intel) |
-| Android | `CaiyuInterview-1.7.0-Android-preview.apk` | — | Android 7.0+, installs alongside 1.6.0 |
-| iOS | `CaiyuInterview-1.7.0-unsigned.ipa` | — | iOS 15+, self-sign required |
+| macOS | `CaiyuInterview-1.8.0.dmg` | — | macOS 13+ (Apple Silicon / Intel) |
+| Android | `CaiyuInterview-1.8.0-Android-preview.apk` | — | Android 7.0+ |
+| iOS | `CaiyuInterview-1.8.0-unsigned.ipa` | — | iOS 15+, self-sign required |
 
 The iOS archive is **unsigned** on purpose — there is no paid developer certificate behind this project. Re-sign it with your own Apple ID (Sideloadly, AltStore, or a free Xcode account), or open `iOS/CaiyuInterview.xcodeproj`, change the bundle identifier and run it from Xcode.
 
@@ -237,4 +253,4 @@ Narrow screens drop the sidebar for a five-tab bottom bar (all / to-do / upcomin
 
 MIT. See [LICENSE](LICENSE).
 
-[使用说明](使用说明.md) · [项目文章：同一家公司面了两条业务线，怎么记？](https://cykx-ok.github.io/posts/6/) · [博客项目页](https://cykx-ok.github.io/#projects)
+[使用说明](使用说明.md) · [用箭头看清面试流程，用筛选找到下一步](https://cykx-ok.github.io/posts/11/) · [博客项目页](https://cykx-ok.github.io/#project-interview-board-mac)

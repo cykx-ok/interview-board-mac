@@ -1,0 +1,95 @@
+name: Build and publish 1.8.0
+
+on:
+  push:
+    tags: ["v1.8.0"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+      - name: Build universal macOS DMG
+        run: |
+          set -euo pipefail
+          bash 源码/build.sh
+          bash 源码/make-dmg.sh 1.8.0
+          mkdir -p dist
+          cp 'build/release/CaiyuInterview-1.8.0.dmg' dist/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-macos
+          path: dist/*
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+      - name: Install Android build tools
+        run: sdkmanager "platforms;android-35" "build-tools;36.0.0"
+      - name: Build isolated Android preview
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          CAIYU_PREVIEW=1 bash 安卓/build_android.sh "$PWD/dist/CaiyuInterview-1.8.0-Android-preview.apk"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-android
+          path: dist/*
+          if-no-files-found: error
+
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+      - name: Build unsigned iOS IPA
+        run: |
+          set -euo pipefail
+          cmp 源码/index.html iOS/CaiyuInterview/index.html
+          xcodebuild -project iOS/CaiyuInterview.xcodeproj -target CaiyuInterview \
+            -configuration Release -sdk iphoneos ARCHS=arm64 \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/ios-product" build
+          app="$RUNNER_TEMP/ios-product/CaiyuInterview.app"
+          cmp 源码/index.html "$app/index.html"
+          lipo "$app/CaiyuInterview" -verify_arch arm64
+          mkdir -p "$RUNNER_TEMP/ipa/Payload" dist
+          cp -R "$app" "$RUNNER_TEMP/ipa/Payload/"
+          ditto -c -k --keepParent "$RUNNER_TEMP/ipa/Payload" \
+            "$PWD/dist/CaiyuInterview-1.8.0-unsigned.ipa"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-ios
+          path: dist/*
+          if-no-files-found: error
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [macos, android, ios]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: release-*
+          path: dist
+          merge-multiple: true
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title '菜鱼面试小助手 1.8.0' \
+            --notes-file 发布说明-1.8.0.md

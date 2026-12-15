@@ -1084,7 +1084,7 @@ function applyTheme(){
 function esc(s){
   return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
-const APP_VER = window.innerWidth<=820 ? "1.8.0" : "1.7.0";
+const APP_VER = "1.8.0";
 function searchWords(query){
   const text = query.trim().toLowerCase();
   return text ? (window.innerWidth<=820 ? text.split(/\s+/) : [text]) : [];
