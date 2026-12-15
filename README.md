@@ -15,6 +15,12 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 [下载](#下载--download) · [从源码构建](#从源码构建--build-from-source) · [界面截图](#界面截图--screenshots) · [使用说明](使用说明.md) · [数据与备份](#数据与备份--data--backup) · [English](#english)
 
+### 1.8.0 · 下一场面试，什么时候？
+
+![查看下一场、未来七天和待反馈记录](screenshots/01-interview-flow.gif)
+
+[查看 24 项升级](发布说明-1.8.0.md) · [下载安装包与宣传动图](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.8.0)
+
 ### macOS · 看板实拍
 
 ![macOS 深海总览：按日期排列，多轮面试用连线串起](screenshots/mac-overview.jpg)
@@ -26,21 +32,7 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 </details>
 
-### 1.8.0 · Mobile, made for the moment
-
-<p align="center">
-  <img width="32%" src="screenshots/01-interview-flow.gif" alt="查看下一场面试、筛选七天安排与待反馈记录">
-  <img width="32%" src="screenshots/02-smart-scheduling.gif" alt="新增面试、选择日期并检查日程冲突">
-  <img width="32%" src="screenshots/03-todo-progress.gif" alt="搜索待办、更新完成状态与进度">
-</p>
-
-三支动图采用 1280×720 高清品牌演示画布，全部由实际页面交互录制，展示跟进、排期和准备流程。画面为虚构演示数据。
-
-> **1.8.0**：移动端重新设计；支持未来七天、快捷筛选、组合搜索、时间冲突提示和待办进度管理。[升级说明与动图](发布说明-1.8.0.md)
-
-> **1.7.0**：手机端点公司直接编辑，行尾 `⋯` 可安排下一轮；支持多选筛选、改动撤销、待办完成与重开。Android 体验包可与 1.6.0 正式版并存。[发布说明与验收记录](发布说明-1.7.0.md) · [项目介绍](https://cykx-ok.github.io/posts/11/)
->
-> **1.7.0**: tap a company to edit, use the row menu to schedule the next round, and track progress with multi-select filters, undo and reopenable tasks. The Android preview installs alongside 1.6.0.
+手机演示使用实际页面在浏览器模拟视口中录制，数据为虚构示例。
 
 ## 下载 / Download
 
@@ -87,6 +79,14 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 ## 界面截图 / Screenshots
 
+### 新邀约撞期？先看看和哪场重叠
+
+![选择明天，发现时间重叠，改到空闲时段](screenshots/02-smart-scheduling.gif)
+
+### 准备到哪一步了？
+
+![筛选未完成事项，勾选任务并查看进度](screenshots/03-todo-progress.gif)
+
 <details>
 <summary>macOS · 深海主题：总览、极简与明细</summary>
 
@@ -121,9 +121,11 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 <details>
 <summary>手机端 · 安卓与 iOS</summary>
 
-**1.8.0 · 高清实机交互录制**（品牌画布中的设备屏幕取自实际页面模拟，不宣称是真机实拍）：
+**1.8.0 · 手机界面**
 
-<p align="center"><img width="32%" src="screenshots/01-interview-flow.gif" alt="面试跟进演示"><img width="32%" src="screenshots/02-smart-scheduling.gif" alt="快捷排期和冲突提醒演示"><img width="32%" src="screenshots/03-todo-progress.gif" alt="待办进度演示"></p>
+| 深海 | 白天 | 录入 | 待办 |
+|---|---|---|---|
+| ![深海](screenshots/mobile-18-dark.png) | ![白天](screenshots/mobile-18-light.png) | ![录入](screenshots/mobile-18-add.png) | ![待办](screenshots/mobile-18-tasks.png) |
 
 **1.7.0 历史截图**：
 
