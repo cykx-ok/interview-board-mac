@@ -1,0 +1,31 @@
+name: Build unsigned iOS IPA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+      - name: Build and verify
+        run: |
+          set -euo pipefail
+          cmp 源码/index.html iOS/CaiyuInterview/index.html
+          xcodebuild -project iOS/CaiyuInterview.xcodeproj -target CaiyuInterview \
+            -configuration Release -sdk iphoneos ARCHS=arm64 \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/ios-product" build
+          app="$RUNNER_TEMP/ios-product/CaiyuInterview.app"
+          version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Info.plist")
+          cmp 源码/index.html "$app/index.html"
+          lipo -verify_arch arm64 "$app/CaiyuInterview"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload" dist
+          cp -R "$app" "$RUNNER_TEMP/ipa/Payload/"
+          ditto -c -k --keepParent "$RUNNER_TEMP/ipa/Payload" "$PWD/dist/CaiyuInterview-$version-unsigned.ipa"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CaiyuInterview-iOS
+          path: dist/*.ipa
+          if-no-files-found: error
