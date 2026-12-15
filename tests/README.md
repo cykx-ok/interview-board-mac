@@ -8,6 +8,8 @@
 
 ## 双引擎与清单压力测试
 
+`CAIYU_EDITS=200 node --test --test-name-pattern='同一会话' tests/preparation-loop.mjs` 在同一浏览器上下文中反复修改一条复盘，每五次恢复到本组第一次保存的快照，刷新后对照整组面试与待办。200 次编辑对应 40 次恢复。将用例名改为 `竖屏输入` 可单独验证四组竖横屏切换。两种场景都支持下列引擎和页面参数。
+
 - Chromium 使用浏览器离线模式，并拦截、记录和拒绝所有 HTTP(S) 请求。Playwright WebKit 26.0 的离线模式也会阻止 `file:` 导航与本地 FileReader，因此 WebKit 保持浏览器联网标志，仍拦截 HTTP(S)，只要页面尝试联网就判失败。它不等同于飞行模式真机验证。
 - `CAIYU_BROWSER=webkit npm --prefix tests test` 运行同一套测试。要测试 IPA 内置页面，先 `unzip -p "$IPA" Payload/CaiyuInterview.app/index.html > "$TMPDIR/caiyu-ios.html"`，再设置 `CAIYU_TEST_HTML="$TMPDIR/caiyu-ios.html"`。
 - `CAIYU_CYCLES=6 node --test tests/preparation-loop.mjs` 跑 54 组，覆盖 9 种宽度、3 种布局、2 种主题。每组检查长职位、复盘摘要、一键全选与清空、单项选择、保存、刷新和页面宽度。把次数改成 60 可跑 540 组。

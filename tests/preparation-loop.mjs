@@ -6,6 +6,39 @@ const withBoard=setupBrowser();
 const cycles=Number(process.env.CAIYU_CYCLES || 1);
 assert.ok(Number.isSafeInteger(cycles) && cycles>0);
 const widths=[320,355,356,375,390,412,430,768,820];
+test('同一会话连续编辑并回退到上次备份，其他场次和待办不改变',async()=>{
+  const edits=Number(process.env.CAIYU_EDITS || 10);
+  assert.ok(Number.isSafeInteger(edits) && edits>=5);
+  await withBoard({seed:fixture()},async(page,tap)=>{
+    const others=data=>data.rows.filter(item=>item.id!=='morning');
+    const original=await page.evaluate(()=>({rows:state.rows,plan:state.plan}));
+    let snapshot;
+    for(let iteration=1;iteration<=edits;iteration++){
+      await tap(page.locator('#tMain tr[data-id=morning] .toggle-row'));
+      await tap(page.locator('#entryReview summary'));
+      const note=`第 ${iteration} 次：指标、样本与结果\n补充同期对照`;
+      await page.locator('#entryReview [name=improve]').fill(note);
+      await saveEntry(page,tap);
+      const current=await savedState(page);
+      assert.equal(current.rows.find(item=>item.id==='morning').improve,note);
+      assert.deepEqual(others(current),others(original));
+      assert.deepEqual(current.plan,original.plan);
+      if(iteration%5===1) snapshot=current;
+      if(iteration%5!==0) continue;
+      const confirmation=page.waitForEvent('dialog',{timeout:5000}).then(async dialog=>{
+        await dialog.accept();
+        assert.equal(dialog.type(),'confirm');
+      });
+      await Promise.all([confirmation,page.evaluate(data=>importBackup(JSON.stringify(data)),snapshot)]);
+      await page.reload();
+      const restored=await savedState(page);
+      assert.deepEqual(restored.rows,snapshot.rows);
+      assert.deepEqual(restored.plan,snapshot.plan);
+      console.log('edits',iteration,'restores',iteration/5);
+    }
+  });
+});
+
 test('竖屏输入后旋转到短横屏，草稿、勾选和保存操作保持可用',async()=>{
   for(const width of [320,375,390,412]){
     const height=width*2;
