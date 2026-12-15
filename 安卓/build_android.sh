@@ -11,7 +11,7 @@ repo_dir=$(dirname -- "$android_dir")
 default_apk="$repo_dir/build/android/CaiyuInterview-debug.apk"
 
 usage() {
-  printf '用法：bash 安卓/build_android.sh [输出.apk]\n默认输出：%s\n需要 JDK 17+、Android SDK platforms;android-35 和 build-tools;36.0.0。\n仅构建本地调试包（com.kasa.caiyu.debug），不接触发布签名。\n' "$default_apk"
+  printf '用法：bash 安卓/build_android.sh [输出.apk]\n默认输出：%s\n需要 JDK 17+、Android SDK platforms;android-35 和 build-tools;36.0.0。\n只构建独立包（com.kasa.caiyu.debug），不接触正式签名。CAIYU_PREVIEW=1 禁用调试。\n' "$default_apk"
 }
 
 case "${1:-}" in
@@ -77,20 +77,27 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-printf '构建 Android 调试包：%s，API 35，Build Tools 36.0.0\n' "$javac_version"
+if [[ ${CAIYU_PREVIEW:-0} == 1 ]]; then
+  manifest_mode=()
+  dex_mode=--release
+else
+  manifest_mode=(--debug-mode)
+  dex_mode=--debug
+fi
+printf '构建 Android 独立包：%s，API 35，Build Tools 36.0.0\n' "$javac_version"
 mkdir "$work/assets" "$work/classes" "$work/dex"
 cp -- "$source_html" "$work/assets/index.html"
 
 "$tools/aapt2" compile --dir "$android_dir/res" -o "$work/res.zip"
 "$tools/aapt2" link -o "$work/base.apk" -I "$platform" --manifest "$android_dir/AndroidManifest.xml" \
-  -A "$work/assets" --debug-mode --rename-manifest-package com.kasa.caiyu.debug "$work/res.zip"
+  -A "$work/assets" ${manifest_mode[@]+"${manifest_mode[@]}"} --rename-manifest-package com.kasa.caiyu.debug "$work/res.zip"
 min_sdk=$("$tools/aapt2" dump badging "$work/base.apk" | sed -n -e "s/^minSdkVersion:'\([0-9][0-9]*\)'$/\1/p" -e "s/^sdkVersion:'\([0-9][0-9]*\)'$/\1/p")
 [[ "$min_sdk" =~ ^[0-9]+$ ]] || fail '未能从 APK 确定 minSdkVersion。'
 
 javac -g --release 17 -encoding UTF-8 -classpath "$platform" \
   -d "$work/classes" "$android_dir/java/com/kasa/caiyu/MainActivity.java"
 jar --create --file "$work/classes.jar" -C "$work/classes" .
-"$tools/d8" --debug --lib "$platform" --min-api "$min_sdk" --output "$work/dex" "$work/classes.jar"
+"$tools/d8" "$dex_mode" --lib "$platform" --min-api "$min_sdk" --output "$work/dex" "$work/classes.jar"
 
 (cd -- "$work/dex" && export TZ=UTC && touch -t 198001010000 classes*.dex && zip -X -q ../base.apk classes*.dex)
 "$tools/zipalign" 4 "$work/base.apk" "$work/aligned.apk"

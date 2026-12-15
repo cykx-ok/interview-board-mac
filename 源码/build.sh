@@ -10,8 +10,12 @@ rm -rf "$BUILD" "$BUNDLE"
 mkdir -p "$BUILD" "$BUNDLE/Contents/MacOS" "$BUNDLE/Contents/Resources"
 
 echo "→ 编译主程序"
-swiftc -O app.swift -o "$BUNDLE/Contents/MacOS/InterviewHelper" \
-  -framework Cocoa -framework WebKit
+for architecture in arm64 x86_64; do
+  swiftc -O -target "$architecture-apple-macos13.0" app.swift -o "$BUILD/InterviewHelper-$architecture" \
+    -framework Cocoa -framework WebKit
+done
+lipo -create "$BUILD/InterviewHelper-arm64" "$BUILD/InterviewHelper-x86_64" \
+  -output "$BUNDLE/Contents/MacOS/InterviewHelper"
 
 echo "→ 拷贝页面"
 cp index.html "$BUNDLE/Contents/Resources/index.html"
@@ -39,9 +43,9 @@ cat > "$BUNDLE/Contents/Info.plist" <<PLIST
   <key>CFBundleIdentifier</key><string>com.kasa.interviewhelper</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.6.0</string>
-  <key>CFBundleVersion</key><string>6</string>
-  <key>LSMinimumSystemVersion</key><string>12.0</string>
+  <key>CFBundleShortVersionString</key><string>1.7.0</string>
+  <key>CFBundleVersion</key><string>7</string>
+  <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSPrincipalClass</key><string>NSApplication</string>
   <key>NSRequiresAquaSystemAppearance</key><false/>
@@ -50,7 +54,7 @@ cat > "$BUNDLE/Contents/Info.plist" <<PLIST
 PLIST
 
 echo "→ 签名（本地临时签名）"
-codesign --force --deep --sign - "$BUNDLE" 2>/dev/null || true
+codesign --force --deep --sign - "$BUNDLE"
 xattr -cr "$BUNDLE" 2>/dev/null || true
 
 echo "✅ 完成：$(cd .. && pwd)/${APP_NAME}.app"

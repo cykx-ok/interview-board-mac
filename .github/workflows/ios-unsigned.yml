@@ -20,7 +20,7 @@ jobs:
           app="$RUNNER_TEMP/ios-product/CaiyuInterview.app"
           version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Info.plist")
           cmp 源码/index.html "$app/index.html"
-          lipo -verify_arch arm64 "$app/CaiyuInterview"
+          lipo "$app/CaiyuInterview" -verify_arch arm64
           mkdir -p "$RUNNER_TEMP/ipa/Payload" dist
           cp -R "$app" "$RUNNER_TEMP/ipa/Payload/"
           ditto -c -k --keepParent "$RUNNER_TEMP/ipa/Payload" "$PWD/dist/CaiyuInterview-$version-unsigned.ipa"

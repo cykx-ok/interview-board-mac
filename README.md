@@ -35,13 +35,13 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 | 平台 | 文件 | 大小 | 系统要求 |
 | --- | --- | --- | --- |
-| macOS | [CaiyuInterview-1.6.0.dmg](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 1.1 MB | macOS 13+（Apple Silicon / Intel） |
-| Android | [CaiyuInterview-1.6.0.apk](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 113 KB | Android 7.0+（arm64 / armv7 / x86_64） |
-| iOS | [CaiyuInterview-1.6.0-unsigned.ipa](https://github.com/cykx-ok/interview-board-mac/releases/latest) | 2.2 MB | iOS 15+，需自行签名 |
+| macOS | [1.7.0 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0.dmg) | — | macOS 13+（Apple Silicon / Intel） |
+| Android | [1.7.0 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0-Android-preview.apk) · [1.6.0 正式 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.6.0/CaiyuInterview-1.6.0.apk) | — | Android 7.0+ |
+| iOS | [1.7.0 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0-unsigned.ipa) | — | iOS 15+，需自行签名 |
 
 **macOS**：打开 dmg，把应用拖到 Applications。首次启动如提示「未验证的开发者」，右键 → 打开。
 
-**Android**：下载 apk 直接安装，首次需允许「安装未知来源应用」。APK 使用项目自签名证书（SHA-256 `ede147…b3910`），后续版本保持同一签名才能覆盖升级。
+**Android**：1.7.0 体验包可与 1.6.0 正式包并存，不覆盖、不读取原有数据。要迁移记录，请先备份，再通过新版设置导入；不要为安装体验版卸载旧版。
 
 **iOS**：仓库里的 IPA 是**未签名**包，不能直接双击安装，需要用自己的 Apple ID 重签一次（Sideloadly、AltStore、TrollStore 或 Xcode 免费账号都行）。也可以直接打开 `iOS/CaiyuInterview.xcodeproj`，改掉 Bundle Identifier，用 Xcode Run 到手机。
 
@@ -148,7 +148,7 @@ cd interview-board-mac
 
 # macOS
 bash 源码/build.sh && open 菜鱼面试小助手.app
-bash 源码/make-dmg.sh 1.6.0            # 可选：打 dmg
+bash 源码/make-dmg.sh                   # 输出 build/release/ 下的 DMG
 
 # Android（JDK 17+、SDK Platform 35、Build Tools 36.0.0）
 bash 安卓/build_android.sh           # 输出 build/android/CaiyuInterview-debug.apk
@@ -158,9 +158,9 @@ adb install -r build/android/CaiyuInterview-debug.apk
 open iOS/CaiyuInterview.xcodeproj    # 改 Bundle Identifier 后 Run
 ~~~
 
-Mac 和 Android 从 `源码/index.html` 取页面；iOS 工程仍使用自己的资源副本。安卓构建可用 `ANDROID_HOME` 和 `JAVA_HOME` 指定工具位置。调试包与正式版并存，不读取发布签名、不替换正式版数据；需要相同数据时，请用 JSON 备份迁移。
+Mac 和 Android 从 `源码/index.html` 取页面；iOS 构建前需同步该文件到 `iOS/CaiyuInterview/index.html`。安卓构建可用 `ANDROID_HOME` 和 `JAVA_HOME` 指定工具位置；设置 `CAIYU_PREVIEW=1` 可构建禁用调试的独立体验包。
 
-本地安卓迭代加入了单击编辑、可见行菜单、待办完成/重新打开、今天筛选和系统文件保存。列表默认最早日期在上，极简保留紧凑布局。开发回归见 [tests/README.md](tests/README.md)。这些变化不代表已发布新版本。
+1.7 加入单击编辑、可见行菜单、待办完成／重开、跟进入口和 Android 系统文件保存。列表默认最早日期在上，极简保留紧凑布局。开发回归见 [tests/README.md](tests/README.md)。
 
 ## 数据与备份
 
@@ -173,6 +173,7 @@ Mac 和 Android 从 `源码/index.html` 取页面；iOS 工程仍使用自己的
 
 | 版本 | 主要变化 |
 | --- | --- |
+| 1.7.0 | 单击编辑与撤销、多选筛选、待办完成／重开、Android 系统备份入口；Mac 与 iOS 同步看板页面 |
 | 1.6.0 | 手机端二轮：四类底部面板统一、设置上下排、筛选取向与完成按钮、状态三列高亮、日期顶对齐、时间右对齐、极简 28dp / 总览 50dp、整行详情、96dp 底部留白、滚动条隐藏 |
 | 1.5.0 | 手机端重构：底部五页签、发丝分隔的扁平列表、极简 30dp 单行、设置改底部面板、搜索收纳、长按菜单；总览日期跨行对齐今天高亮 |
 | 1.4.0 | 手机端三列布局、悬浮新增、待办重排、浅色状态栏跟随 |
@@ -201,9 +202,9 @@ Mac 和 Android 从 `源码/index.html` 取页面；iOS 工程仍使用自己的
 
 | Platform | File | Size | Requirements |
 | --- | --- | --- | --- |
-| macOS | `CaiyuInterview-1.6.0.dmg` | 1.1 MB | macOS 13+ (Apple Silicon / Intel) |
-| Android | `CaiyuInterview-1.6.0.apk` | 113 KB | Android 7.0+ |
-| iOS | `CaiyuInterview-1.6.0-unsigned.ipa` | 2.2 MB | iOS 15+, self-sign required |
+| macOS | `CaiyuInterview-1.7.0.dmg` | — | macOS 13+ (Apple Silicon / Intel) |
+| Android | `CaiyuInterview-1.7.0-Android-preview.apk` | — | Android 7.0+, installs alongside 1.6.0 |
+| iOS | `CaiyuInterview-1.7.0-unsigned.ipa` | — | iOS 15+, self-sign required |
 
 The iOS archive is **unsigned** on purpose — there is no paid developer certificate behind this project. Re-sign it with your own Apple ID (Sideloadly, AltStore, or a free Xcode account), or open `iOS/CaiyuInterview.xcodeproj`, change the bundle identifier and run it from Xcode.
 
