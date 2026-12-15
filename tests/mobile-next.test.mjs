@@ -53,9 +53,21 @@ test('面试复盘根据出结果的场次计算通过率，待反馈不计入�
   await withBoard({seed},async page=>{
     const insight=page.locator('#insights');
     await insight.locator('summary').click();
-    assert.match(await insight.locator('summary span').innerText(),/通过率/);
+    assert.equal(await insight.locator('summary span').innerText(),'已出结果 3 · 通过率 67%');
     assert.match(await page.locator('#breakdown small').innerText(),/不含待反馈/);
     assert.equal(await page.locator('#breakdown progress').count(),4);
+  });
+});
+
+test('到期筛选排除已完成和无期限事项，未来七天只含今天至第六天后',async()=>{
+  const seed=fixture();
+  seed.plan=['14','15','21','22','15',''].map((day,index)=>({id:`due${index}`,co:'星河',due:day?`2026-04-${day}`:'',done:index===4}));
+  await withBoard({seed},async(page,tap)=>{
+    await tap(page.locator('#tabbar [data-cat=plan]'));
+    for(const [scope,ids] of [['late',['due0']],['today',['due1']],['week',['due1','due2']]]){
+      await tap(page.locator(`[data-task=${scope}]`));
+      assert.deepEqual(await page.locator('#tPlan tr[data-id]').evaluateAll(rows=>rows.map(item=>item.dataset.id)),ids);
+    }
   });
 });
 

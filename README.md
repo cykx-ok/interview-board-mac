@@ -17,7 +17,11 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 ### 1.9.0 · 从面试预约到结果跟进
 
-![查看下一场、未来七天和待反馈记录](screenshots/01-interview-flow.gif)
+面试结束后，点「⋯ → 跟进反馈」。公司、联系人和建议日期会自动填好，确认保存后就能在待办里找到。
+
+![从联系人到跟进待办](screenshots/04-follow-up.gif)
+
+[查看排期演示](screenshots/01-interview-flow.gif) · [查看此前 24 项移动体验升级](发布说明-1.8.0.md)
 
 [查看 1.9.0 升级](发布说明-1.9.0.md) · [下载安装包与宣传动图](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.9.0)
 
@@ -78,6 +82,10 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 手机端窄屏改为底部导航：全部 / 待办 / 待进行 / 已通过 / 未通过五个页签常驻，页面不再左右分栏，也没有横向滚动。默认打开按日期分组的总览，可切换极简或明细。
 
 ## 界面截图 / Screenshots
+
+### 今天要跟进谁？哪些面试已经有结果？
+
+![按期限筛选待办，展开复盘查看通过率](screenshots/05-review.gif)
 
 ### 新邀约撞期？先看看和哪场重叠
 
@@ -228,9 +236,9 @@ macOS 和 Android 从 `源码/index.html` 取页面；iOS 项目随仓库同步�
 
 | Platform | File | Size | Requirements |
 | --- | --- | --- | --- |
-| macOS | `CaiyuInterview-1.8.0.dmg` | — | macOS 13+ (Apple Silicon / Intel) |
-| Android | `CaiyuInterview-1.8.0-Android-preview.apk` | — | Android 7.0+ |
-| iOS | `CaiyuInterview-1.8.0-unsigned.ipa` | — | iOS 15+, self-sign required |
+| macOS | `CaiyuInterview-1.9.0.dmg` | — | macOS 13+ (Apple Silicon / Intel) |
+| Android | `CaiyuInterview-1.9.0-Android-preview.apk` | — | Android 7.0+ |
+| iOS | `CaiyuInterview-1.9.0-unsigned.ipa` | — | iOS 15+, self-sign required |
 
 The iOS archive is **unsigned** on purpose — there is no paid developer certificate behind this project. Re-sign it with your own Apple ID (Sideloadly, AltStore, or a free Xcode account), or open `iOS/CaiyuInterview.xcodeproj`, change the bundle identifier and run it from Xcode.
 
