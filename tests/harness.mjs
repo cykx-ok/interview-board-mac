@@ -35,10 +35,11 @@ export function setupBrowser() {
   return async function withBoard(options, run) {
     const { viewport = { width: 390, height: 844 }, touch = true,
       reducedMotion = 'reduce', seed, init, initData } = options;
+    const emulateOffline = browser.browserType().name() !== 'webkit';
     const context = await browser.newContext({
       viewport, isMobile: touch, hasTouch: touch, deviceScaleFactor: 1,
       locale: 'zh-CN', timezoneId: 'UTC', colorScheme: 'light', reducedMotion,
-      offline: true, serviceWorkers: 'block', acceptDownloads: true,
+      offline: emulateOffline, serviceWorkers: 'block', acceptDownloads: true,
     });
     const network = [];
     const errors = [];
@@ -64,7 +65,7 @@ export function setupBrowser() {
       if (init) await page.addInitScript(init, initData);
       await page.goto(pathToFileURL(appFile).href);
       await page.locator('#tMain tbody tr').first().waitFor({ state: 'attached' });
-      assert.equal(await page.evaluate(() => navigator.onLine), false, '必须在离线浏览器上下文运行');
+      if (emulateOffline) assert.equal(await page.evaluate(() => navigator.onLine), false, '必须在离线浏览器上下文运行');
       await run(page, touch ? (target => target.tap()) : (target => target.click()));
     } catch (error) {
       failures.push(error);

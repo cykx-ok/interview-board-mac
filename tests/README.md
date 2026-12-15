@@ -6,6 +6,13 @@
 
 浏览器覆盖 320px、390px、820px 和桌面窗口、离线启动、添加与编辑、时间排序、筛选统计、主题、待办、数据持久化和备份往返。把 `CAIYU_TEST_HTML` 指向 `unzip -p` 提取出的 APK `assets/index.html`，可以验证真正打包的页面。
 
+## 双引擎与清单压力测试
+
+- Chromium 使用浏览器离线模式，并拦截、记录和拒绝所有 HTTP(S) 请求。Playwright WebKit 26.0 的离线模式也会阻止 `file:` 导航与本地 FileReader，因此 WebKit 保持浏览器联网标志，仍拦截 HTTP(S)，只要页面尝试联网就判失败。它不等同于飞行模式真机验证。
+- `CAIYU_BROWSER=webkit npm --prefix tests test` 运行同一套测试。要测试 IPA 内置页面，先 `unzip -p "$IPA" Payload/CaiyuInterview.app/index.html > "$TMPDIR/caiyu-ios.html"`，再设置 `CAIYU_TEST_HTML="$TMPDIR/caiyu-ios.html"`。
+- `CAIYU_CYCLES=6 node --test tests/preparation-loop.mjs` 跑 54 组，覆盖 9 种宽度、3 种布局、2 种主题。每组检查长职位、复盘摘要、一键全选与清空、单项选择、保存、刷新和页面宽度。把次数改成 60 可跑 540 组。
+- `CAIYU_MINUTES=120 node --test tests/endurance.mjs` 单独运行两小时待办耐久测试。对固定版本验证时将 `CAIYU_TEST_HTML` 指向只读安装包页面，避免开发中的修改影响后续轮次。
+
 ## 安卓原生检查
 
 在 Android 设备或模拟器中安装 `build/android/CaiyuInterview-debug.apk`。调试包标识为 `com.kasa.caiyu.debug`，与正式版互不覆盖。不要用真实记录做清空或导入测试。

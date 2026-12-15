@@ -5,6 +5,48 @@ import { fixture, formField, noHorizontalOverflow, row, rowIds, saveEntry, saved
 
 const withBoard = setupBrowser();
 
+test('旧 JSON 恢复后允许补录准备项，放弃修改不改变原始记录',async()=>{
+  const legacy=fixture();
+  await withBoard({seed:fixture()},async(page,tap)=>{
+    await withConfirmation(page,true,()=>page.evaluate(data=>importBackup(JSON.stringify(data)),legacy));
+    const before=await savedState(page);
+    await tap(page.locator('#tMain tr[data-id=morning] .toggle-row'));
+    await tap(page.locator('#entryPrep summary'));
+    assert.equal(await page.locator('#prepList :checked').count(),0);
+    await tap(page.locator('#togglePrep'));
+    await withConfirmation(page,false,()=>tap(page.locator('#cancelEntry')));
+    assert.equal(await page.locator('#prepList :checked').count(),6);
+    await withConfirmation(page,true,()=>tap(page.locator('#cancelEntry')));
+    assert.deepEqual((await savedState(page)).rows,before.rows);
+    await page.reload();
+    assert.deepEqual((await savedState(page)).rows,before.rows);
+  });
+});
+
+test('复制面试保留岗位快照，但隔离上一场的会场、清单和复盘',async()=>{
+  const seed=fixture();
+  Object.assign(seed.rows.find(item=>item.id==='morning'),{
+    position:'移动开发',requirements:'交互优化',channel:'现场',venue:'旧地址',questions:'旧问题',
+    prep:'确认时间',strength:'案例',gap:'卡点',improve:'练习'
+  });
+  await withBoard({seed},async(page,tap)=>{
+    await tap(page.locator('#tMain tr[data-id=morning] .row-menu-btn'));
+    await tap(page.locator('[data-act=dup]'));
+    assert.equal(await formField(page,'position').inputValue(),'移动开发');
+    assert.equal(await formField(page,'requirements').inputValue(),'交互优化');
+    for(const key of ['channel','venue','questions','strength','gap','improve']){
+      assert.equal(await formField(page,key).inputValue(),'',key);
+    }
+    assert.equal(await page.locator('#prepList :checked').count(),0);
+    await formField(page,'time').fill('16:00');
+    await saveEntry(page,tap);
+    const records=(await savedState(page)).rows.filter(item=>item.position==='移动开发');
+    assert.equal(records.length,2);
+    assert.equal(records.find(item=>item.id==='morning').prep,'确认时间');
+    assert.equal(records.find(item=>item.id!=='morning').prep,'');
+  });
+});
+
 test('准备与复盘：小屏保存、重载、检索和 CSV 往返',async()=>{
   await withBoard({seed:fixture(),viewport:{width:320,height:740}},async(page,tap)=>{
     await tap(page.locator('#tMain tr[data-id=morning] .toggle-row'));
@@ -436,7 +478,7 @@ test('JSON 往返：真实下载、取消替换、恢复数据和设置，刷新
     };
 
     await restore(Buffer.from('{ broken'), undefined);
-    await page.locator('#toast.show').filter({ hasText: /不是有效|无效|格式|失败/ }).waitFor();
+    await page.locator('#toast.show').filter({ hasText: /不是有效|无效|格式/ }).waitFor();
     assert.deepEqual(await rowIds(page), []);
     await tap(page.locator('#btnCloseSet'));
     await restore(bytes, false);
