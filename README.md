@@ -17,6 +17,10 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 ### 1.9.1 · 期限优先，恢复更安心
 
+点「期限优先」，先看未完成且最早到期的事项。再点一次恢复原顺序。
+
+![期限排序、旧日期识别和改期](screenshots/06-deadlines.gif)
+
 面试结束后，点「⋯ → 跟进反馈」。公司、联系人和建议日期会自动填好，确认保存后就能在待办里找到。
 
 ![从联系人到跟进待办](screenshots/04-follow-up.gif)
@@ -48,7 +52,7 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 **macOS**：打开 DMG，把应用拖到「应用程序」。安装包未经 Apple 公证，系统可能拦截首次打开。
 
-**Android**：1.9.0 体验包使用独立安装标识，可与正式包并存，不会读取正式包数据。请先备份，再用新版设置导入记录。
+**Android**：体验包与正式包数据隔离。不同构建的签名可能不同，升级前请确认 JSON 备份可读，不要直接卸载旧版。
 
 **iOS**：仓库里的 IPA 是**未签名**包，不能直接双击安装，需要用自己的 Apple ID 重签一次（Sideloadly、AltStore、TrollStore 或 Xcode 免费账号都行）。也可以直接打开 `iOS/CaiyuInterview.xcodeproj`，改掉 Bundle Identifier，用 Xcode Run 到手机。
 
@@ -205,6 +209,7 @@ macOS 和 Android 从 `源码/index.html` 取页面；iOS 项目随仓库同步�
 | 版本 | 主要变化 |
 | --- | --- |
 | 1.8.0 | 移动端卡片看板、未来七天与快捷筛选、组合搜索、日程冲突提示、待办搜索与进度、三端统一版本及构建发布流程 |
+| 1.9.1 | 期限优先排序、中文日期识别、跨年预览、待办恢复与撤销、桌面完成按钮 |
 | 1.9.0 | 面试联系人资料、CSV 往返、跟进待办关联、逾期提醒筛选、结果分布与通过率复盘 |
 | 1.7.0 | 单击编辑与撤销、多选筛选、待办完成／重开、Android 系统备份入口；Mac 与 iOS 同步看板页面 |
 | 1.6.0 | 手机端二轮：四类底部面板统一、设置上下排、筛选取向与完成按钮、状态三列高亮、日期顶对齐、时间右对齐、极简 28dp / 总览 50dp、整行详情、96dp 底部留白、滚动条隐藏 |
@@ -236,9 +241,9 @@ macOS 和 Android 从 `源码/index.html` 取页面；iOS 项目随仓库同步�
 
 | Platform | File | Size | Requirements |
 | --- | --- | --- | --- |
-| macOS | `CaiyuInterview-1.9.0.dmg` | — | macOS 13+ (Apple Silicon / Intel) |
-| Android | `CaiyuInterview-1.9.0-Android-preview.apk` | — | Android 7.0+ |
-| iOS | `CaiyuInterview-1.9.0-unsigned.ipa` | — | iOS 15+, self-sign required |
+| macOS | `CaiyuInterview-1.9.1.dmg` | — | macOS 13+ (Apple Silicon / Intel) |
+| Android | `CaiyuInterview-1.9.1-Android-preview.apk` | — | Android 7.0+ |
+| iOS | `CaiyuInterview-1.9.1-unsigned.ipa` | — | iOS 15+, self-sign required |
 
 The iOS archive is **unsigned** on purpose — there is no paid developer certificate behind this project. Re-sign it with your own Apple ID (Sideloadly, AltStore, or a free Xcode account), or open `iOS/CaiyuInterview.xcodeproj`, change the bundle identifier and run it from Xcode.
 

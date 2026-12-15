@@ -1,5 +1,7 @@
 # 本地回归
 
+安装依赖后，另运行 `node --test tests/endurance.mjs` 做一小时耐久测试。用 `CAIYU_MINUTES=2 node --test tests/endurance.mjs` 可快速排查环境。每轮使用独立离线上下文，检查屏宽、期限筛选、完成操作与刷新恢复；日志依次记录 UTC 时间、轮次、宽、高、待办数量和累计失败数。
+
 需要 Node.js 20+。在仓库根目录运行 `npm ci --prefix tests && npm test --prefix tests`。macOS 优先用本机 Chrome；也可以设 `CAIYU_BROWSER_PATH` 指向兼容 Chromium。没有本机 Chrome 时，在 `tests/` 中运行 `npx playwright-core install chromium`。可用 `CAIYU_BROWSER=webkit` 搭配 `npx playwright-core install webkit` 检查 WebKit。测试只写临时浏览器数据，不触碰真实记录。
 
 浏览器覆盖 320px、390px、820px 和桌面窗口、离线启动、添加与编辑、时间排序、筛选统计、主题、待办、数据持久化和备份往返。把 `CAIYU_TEST_HTML` 指向 `unzip -p` 提取出的 APK `assets/index.html`，可以验证真正打包的页面。
