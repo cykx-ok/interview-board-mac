@@ -23,7 +23,7 @@ cp index.html "$BUNDLE/Contents/Resources/index.html"
 echo "→ 生成图标"
 mkdir -p "$BUILD/AppIcon.iconset"
 swiftc -O icon.swift -o "$BUILD/mkicon" -framework Cocoa
-"$BUILD/mkicon" "$BUILD/icon_1024.png"
+"$BUILD/mkicon" ../design/app-icon.svg "$BUILD/icon_1024.png"
 for s in 16 32 64 128 256 512 1024; do
   sips -z $s $s "$BUILD/icon_1024.png" --out "$BUILD/AppIcon.iconset/icon_${s}x${s}.png" >/dev/null
 done
