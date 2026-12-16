@@ -3,17 +3,40 @@
 <p align="center">在 Mac、iPhone 和安卓机上看清下一场面试、每轮反馈和还要跟进的事。<br>
 See the next interview, every round's feedback, and what still needs follow-up — on Mac, iPhone and Android.</p>
 <p align="center">
+  <a href="https://github.com/cykx-ok/interview-board-mac/releases"><img src="https://img.shields.io/github/v/release/cykx-ok/interview-board-mac?label=version&color=168078" alt="version"></a>
+  <a href="#下载--download"><img src="https://img.shields.io/badge/macOS%20%C2%B7%20Android%20%C2%B7%20iOS-10334c" alt="平台 macOS · Android · iOS"></a>
+  <a href="#下载--download"><img src="https://img.shields.io/badge/macOS-Apple%20%E8%8A%AF%E7%89%87%20%28M1%20%E5%8F%8A%E4%BB%A5%E5%90%8E%29-5b5bd6" alt="macOS Apple 芯片（M1 及以后）"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/cykx-ok/interview-board-mac?color=168078" alt="license"></a>
   <img src="https://img.shields.io/badge/macOS-13%2B-5b5bd6?style=flat-square" alt="macOS 13+">
   <img src="https://img.shields.io/badge/Android-7.0%2B-5b5bd6?style=flat-square" alt="Android 7.0+">
   <img src="https://img.shields.io/badge/iOS-15%2B-5b5bd6?style=flat-square" alt="iOS 15+">
   <img src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E4%B8%AD%E6%96%87%20%7C%20English-3fbf7f?style=flat-square" alt="中文 / English">
   <img src="https://img.shields.io/badge/%E6%95%B0%E6%8D%AE-%E6%9C%AC%E5%9C%B0%E5%AD%98%E5%82%A8-5b5bd6?style=flat-square" alt="数据本地存储">
-  <img src="https://img.shields.io/badge/license-MIT-5b5bd6?style=flat-square" alt="MIT">
 </p>
 <p align="center">本地存储 · 无需注册 · 离线可用 · 无第三方依赖<br>
 Local-first · No account · Works offline · No third-party dependencies</p>
 
-[下载](#下载--download) · [从源码构建](#从源码构建--build-from-source) · [界面截图](#界面截图--screenshots) · [使用说明](使用说明.md) · [数据与备份](#数据与备份--data--backup) · [English](#english)
+[下载](#下载--download) · [功能](#功能--features) · [界面截图](#界面截图--screenshots) · [从源码构建](#从源码构建--build-from-source) · [隐私与数据](#隐私与数据--privacy--data) · [使用说明](使用说明.md) · [English](#english)
+
+## 下载 / Download
+
+macOS 13+ · Apple 芯片（M1 及以后）；Android 7.0+；iOS 15+。
+
+| 平台 | 下载 | 系统要求 |
+| --- | --- | --- |
+| macOS | [1.11.0 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0.dmg) | macOS 13+ · Apple 芯片（M1 及以后） |
+| Android | [1.11.0 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0-Android-preview.apk) | Android 7.0+ |
+| iOS | [1.11.0 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0-unsigned.ipa) | iOS 15+，需自行签名 |
+
+[下载 1.11.0 三端安装包](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.11.0) · [查看 1.10.0 升级](发布说明-1.10.0.md) · [查看 1.11.0 发布说明](发布说明-1.11.0.md)
+
+**macOS**：打开 DMG，把应用拖到「应用程序」。安装包未经 Apple 公证，系统可能拦截首次打开。安装包只面向 Apple 芯片（M1 及以后），**当前不提供 Intel 版本**。
+
+**Android**：体验包与正式包数据隔离。不同构建的签名可能不同，升级前请确认 JSON 备份可读，不要直接卸载旧版。
+
+**iOS**：仓库里的 IPA 是**未签名**包，不能直接双击安装，需要用自己的 Apple ID 重签一次（Sideloadly、AltStore、TrollStore 或 Xcode 免费账号都行）。也可以直接打开 `iOS/CaiyuInterview.xcodeproj`，改掉 Bundle Identifier，用 Xcode Run 到手机。
+
+## 功能 / Features
 
 ### 1.11.0 · 星海面试气泡图标
 
@@ -47,7 +70,36 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 [查看排期演示](screenshots/01-interview-flow.gif) · [查看此前 24 项移动体验升级](发布说明-1.8.0.md)
 
-[下载 1.11.0 三端安装包](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.11.0) · [查看 1.10.0 升级](发布说明-1.10.0.md)
+### 一场面试，从预约到复盘
+
+1. **记下时间**：按 ⌘N 填写公司和日期，⌘S 保存。时间确定后，点「下一场」直接定位。
+2. **记录反馈**：点结果更新状态。面完还没消息就标记「待反馈」，日期过了也不会被自动判定为失败。
+3. **安排下一轮**：行尾「⋯ → 安排下一轮」沿用公司、部门和业务，自动递增轮次，不复制上次的题目和反馈。
+4. **回看流程**：同公司同部门的面试自动连线，箭头指向较晚的可见轮次。不同部门可以分开跟进，分组也能手动调整。
+
+### 三种看法，同一份记录
+
+| 视图 | 适合什么时候用 | 显示方式 |
+| --- | --- | --- |
+| 极简 | 快速扫一眼日程 | 同日同时间合并显示，只留时间、公司、轮次和结果 |
+| 总览（默认） | 对比几家公司的进度 | 每场一行，摘要优先展示反馈，点公司展开编辑 |
+| 明细 | 面试后整理笔记 | 同时查看部门、业务、算法题、面试内容和反馈 |
+
+默认最早优先。按 ⌘F 搜索，或多选公司、轮次、状态和日期范围。同组满足任一项，不同组同时满足。收起面板后仍能看到生效条件，点「清除筛选」保留搜索词，点「全部重置」回到完整列表。
+
+### 三个平台，一套页面
+
+界面本体只有一份 `index.html`，三个平台各用一个原生外壳把它装进 WebView：
+
+| 平台 | 外壳 | 数据存放 |
+| --- | --- | --- |
+| macOS | Swift + WKWebView，`源码/app.swift` | `~/Library/Application Support/面试记录小助手/data.json` |
+| iOS | SwiftUI 前的 UIKit + WKWebView，`iOS/CaiyuInterview/` | WebView `localStorage`（随 App 卸载清空） |
+| Android | Java + android.webkit.WebView，`安卓/` | WebView `localStorage` |
+
+手机端窄屏改为底部导航：全部 / 待办 / 待进行 / 已通过 / 未通过五个页签常驻，页面不再左右分栏，也没有横向滚动。默认打开按日期分组的总览，可切换极简或明细。
+
+## 界面截图 / Screenshots
 
 ### macOS · 看板实拍
 
@@ -61,51 +113,6 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 </details>
 
 手机演示使用实际页面在浏览器模拟视口中录制，数据为虚构示例。
-
-## 下载 / Download
-
-| 平台 | 文件 | 大小 | 系统要求 |
-| --- | --- | --- | --- |
-| macOS | [1.11.0 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0.dmg) | — | macOS 13+（Apple Silicon / Intel） |
-| Android | [1.11.0 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0-Android-preview.apk) | — | Android 7.0+ |
-| iOS | [1.11.0 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0-unsigned.ipa) | — | iOS 15+，需自行签名 |
-
-**macOS**：打开 DMG，把应用拖到「应用程序」。安装包未经 Apple 公证，系统可能拦截首次打开。
-
-**Android**：体验包与正式包数据隔离。不同构建的签名可能不同，升级前请确认 JSON 备份可读，不要直接卸载旧版。
-
-**iOS**：仓库里的 IPA 是**未签名**包，不能直接双击安装，需要用自己的 Apple ID 重签一次（Sideloadly、AltStore、TrollStore 或 Xcode 免费账号都行）。也可以直接打开 `iOS/CaiyuInterview.xcodeproj`，改掉 Bundle Identifier，用 Xcode Run 到手机。
-
-## 一场面试，从预约到复盘
-
-1. **记下时间**：按 ⌘N 填写公司和日期，⌘S 保存。时间确定后，点「下一场」直接定位。
-2. **记录反馈**：点结果更新状态。面完还没消息就标记「待反馈」，日期过了也不会被自动判定为失败。
-3. **安排下一轮**：行尾「⋯ → 安排下一轮」沿用公司、部门和业务，自动递增轮次，不复制上次的题目和反馈。
-4. **回看流程**：同公司同部门的面试自动连线，箭头指向较晚的可见轮次。不同部门可以分开跟进，分组也能手动调整。
-
-## 三种看法，同一份记录
-
-| 视图 | 适合什么时候用 | 显示方式 |
-| --- | --- | --- |
-| 极简 | 快速扫一眼日程 | 同日同时间合并显示，只留时间、公司、轮次和结果 |
-| 总览（默认） | 对比几家公司的进度 | 每场一行，摘要优先展示反馈，点公司展开编辑 |
-| 明细 | 面试后整理笔记 | 同时查看部门、业务、算法题、面试内容和反馈 |
-
-默认最早优先。按 ⌘F 搜索，或多选公司、轮次、状态和日期范围。同组满足任一项，不同组同时满足。收起面板后仍能看到生效条件，点「清除筛选」保留搜索词，点「全部重置」回到完整列表。
-
-## 三个平台，一套页面
-
-界面本体只有一份 `index.html`，三个平台各用一个原生外壳把它装进 WebView：
-
-| 平台 | 外壳 | 数据存放 |
-| --- | --- | --- |
-| macOS | Swift + WKWebView，`源码/app.swift` | `~/Library/Application Support/面试记录小助手/data.json` |
-| iOS | SwiftUI 前的 UIKit + WKWebView，`iOS/CaiyuInterview/` | WebView `localStorage`（随 App 卸载清空） |
-| Android | Java + android.webkit.WebView，`安卓/` | WebView `localStorage` |
-
-手机端窄屏改为底部导航：全部 / 待办 / 待进行 / 已通过 / 未通过五个页签常驻，页面不再左右分栏，也没有横向滚动。默认打开按日期分组的总览，可切换极简或明细。
-
-## 界面截图 / Screenshots
 
 ### 今天要跟进谁？哪些面试已经有结果？
 
@@ -189,7 +196,7 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 </details>
 
-## 统计怎么算
+### 统计怎么算
 
 - **记录**：每轮一条，预约和放弃也保留。合并显示不合并原始记录。
 - **已面**：只按待反馈、已通过、未通过、谈薪或 Offer 计算。示例中 22 条记录，已面 12 场，涉及 16 家公司（按全部记录去重）。
@@ -217,8 +224,9 @@ macOS 和 Android 从 `源码/index.html` 取页面；iOS 项目随仓库同步�
 
 1.7 加入单击编辑、可见行菜单、待办完成／重开、跟进入口和 Android 系统文件保存。列表默认最早日期在上，极简保留紧凑布局。开发回归见 [tests/README.md](tests/README.md)。
 
-## 数据与备份
+## 隐私与数据 / Privacy & Data
 
+- 本地存储 · 无需注册 · 离线可用 · 无第三方依赖。没有账号，没有网络请求，也没有埋点。
 - macOS 为兼容旧版，继续使用 `~/Library/Application Support/面试记录小助手/data.json`。新旧应用不要同时编辑，换机前先退出应用并备份该文件。
 - iOS 和 Android 的数据在各自的 WebView 里，卸载 App 会一起清掉。使用支持恢复的版本时，从「设置 → 导出 JSON 备份」保存文件，在新设备用「恢复 JSON 备份」恢复面试、待办和外观设置。
 - 「数据管理」可导出 JSON 和 CSV。CSV 导出不受筛选影响，导入确认后会覆盖全部面试记录，不影响待办。
@@ -251,6 +259,26 @@ macOS 和 Android 从 `源码/index.html` 取页面；iOS 项目随仓库同步�
 
 **Caiyu Interview** keeps every interview round in one place: when it is, which stage it is, what was asked, how it went, and what still needs a follow-up. It runs on macOS, iOS and Android from a single `index.html`.
 
+### Download
+
+macOS 13+ · Apple Silicon (M1 or later); Android 7.0+; iOS 15+.
+
+| Platform | Download | Requirements |
+| --- | --- | --- |
+| macOS | [`CaiyuInterview-1.11.0.dmg`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0.dmg) | macOS 13+ · Apple Silicon (M1 or later) |
+| Android | [`CaiyuInterview-1.11.0-Android-preview.apk`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0-Android-preview.apk) | Android 7.0+ |
+| iOS | [`CaiyuInterview-1.11.0-unsigned.ipa`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0-unsigned.ipa) | iOS 15+, self-sign required |
+
+[All three 1.11.0 builds](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.11.0) · [1.10.0 upgrade notes](发布说明-1.10.0.md) · [1.11.0 release notes](发布说明-1.11.0.md)
+
+**macOS**: open the DMG and drag the app to Applications. The build is not notarized by Apple, so the first launch may be blocked. The installer targets Apple Silicon (M1 or later) only — **there is currently no Intel build**.
+
+**Android**: the preview build keeps its data separate from release builds. Signatures may differ between builds, so confirm your JSON backup is readable before upgrading, and do not uninstall the old version outright.
+
+**iOS**: the IPA in this repo is **unsigned** — there is no paid developer certificate behind this project. Re-sign it with your own Apple ID (Sideloadly, AltStore, TrollStore or a free Xcode account), or open `iOS/CaiyuInterview.xcodeproj`, change the bundle identifier and run it from Xcode.
+
+### Features
+
 - **Local-first.** No account, no network, no telemetry. Everything lives in a JSON file on macOS and in WebView `localStorage` on mobile.
 - **Three views, one dataset.** *Minimal* for scanning a day, *Overview* for comparing companies, *Detail* for writing up notes after a round.
 - **Chained rounds.** Interviews at the same company and department are linked with a dashed line and an arrow pointing at the later round; colour and line style are editable per group.
@@ -259,15 +287,18 @@ macOS 和 Android 从 `源码/index.html` 取页面；iOS 项目随仓库同步�
 - **Mobile-first iteration.** Weekly follow-up, multi-keyword search, interview overlap warnings, task progress and one-tap date shortcuts.
 - **Dark by default.** Deep-sea theme out of the box, one click to light mode; the macOS title bar follows the theme.
 
-### Download
+### Screenshots
 
-| Platform | File | Size | Requirements |
-| --- | --- | --- | --- |
-| macOS | `CaiyuInterview-1.11.0.dmg` | — | macOS 13+ (Apple Silicon / Intel) |
-| Android | `CaiyuInterview-1.11.0-Android-preview.apk` | — | Android 7.0+ |
-| iOS | `CaiyuInterview-1.11.0-unsigned.ipa` | — | iOS 15+, self-sign required |
+![macOS overview in the deep-sea theme](screenshots/mac-overview.jpg)
 
-The iOS archive is **unsigned** on purpose — there is no paid developer certificate behind this project. Re-sign it with your own Apple ID (Sideloadly, AltStore, or a free Xcode account), or open `iOS/CaiyuInterview.xcodeproj`, change the bundle identifier and run it from Xcode.
+<details>
+<summary>macOS demo GIF · filtering, feedback, next round</summary>
+
+![macOS demo: switch views, multi-select filters, expand a record, schedule the next round](screenshots/mac-demo.gif)
+
+</details>
+
+Screenshots on mobile are recorded from the real page in a browser viewport at 412×842; all data is fictional.
 
 ### Build
 
@@ -283,11 +314,40 @@ The iOS archive is **unsigned** on purpose — there is no paid developer certif
 
 Narrow screens drop the sidebar for a five-tab bottom bar (all / to-do / upcoming / passed / rejected), keep the minimal table as the default, and never scroll sideways.
 
+### Privacy & data
+
+- Local-first, no account, works offline, no third-party dependencies: no account, no network calls, no telemetry.
+- For compatibility with older versions, macOS keeps using `~/Library/Application Support/面试记录小助手/data.json`. Do not edit it from both old and new apps at once; quit the app and back the file up before switching machines.
+- iOS and Android data lives in each app's WebView and is wiped when the app is uninstalled. On versions that support it, use Settings → export JSON backup and restore on the new device.
+- Data management exports JSON and CSV. CSV export ignores filters; importing overwrites all interview records after confirmation and leaves to-dos alone.
+- Delete, import and clear can be undone before the notice disappears. Back up before anything important.
+
 ### Numbers in the demo
 
 22 records total, 12 already interviewed, spread over 16 companies. Status buckets overlap on purpose: "went all the way" counts companies, not rounds, so the buckets must not be summed.
 
-### License
+### Changelog
+
+| Version | Main changes |
+| --- | --- |
+| 1.8.0 | Mobile card board, next-seven-days and quick filters, combined search, schedule conflict warnings, to-do search and progress, one version across all three platforms plus the build/release flow |
+| 1.11.0 | Deep-sea interview-bubble brand icon, one visual identity across macOS, Android and iOS |
+| 1.10.0 | Role snapshots, preparation checklists, interview format and location, per-round review and search |
+| 1.9.1 | Deadline-first sorting, Chinese date parsing, cross-year preview, to-do restore and undo, desktop done button |
+| 1.9.0 | Interview contact records, CSV round-trip, linked follow-up to-dos, overdue reminder filter, result distribution and pass-rate review |
+| 1.7.0 | Click-to-edit and undo, multi-select filters, to-do done/reopen, Android system backup entry; Mac and iOS share the board page |
+| 1.6.0 | Mobile round two: four unified bottom panels, stacked settings, oriented filters with a done button, three-column status highlight, date top-aligned, time right-aligned, minimal 28dp / overview 50dp, full-row detail, 96dp bottom padding, hidden scrollbars |
+| 1.5.0 | Mobile rework: five bottom tabs, flat list with hairline separators, 30dp single row in minimal, settings as a bottom panel, search tucked away, long-press menu; overview dates align across rows with today highlighted |
+| 1.4.0 | Three-column mobile layout, floating add, to-do reordering, light status bar follows the theme |
+| 1.3.x | Minimal and detail views, editable links between similar entries, data import/export and undo |
+
+### Known limits
+
+- The iOS build is unsigned and must be self-signed; a free Apple ID profile expires after 7 days and needs re-signing.
+- On newer local Android builds the export lets you pick a location in the system file picker; the current iOS version still cannot save the exported file directly.
+- The mobile layout does not show the desktop link-editing popover; link colour and line style are adjusted on Mac.
+
+## MIT
 
 MIT. See [LICENSE](LICENSE).
 

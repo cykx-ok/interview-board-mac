@@ -9,13 +9,10 @@ BUILD=".build"
 rm -rf "$BUILD" "$BUNDLE"
 mkdir -p "$BUILD" "$BUNDLE/Contents/MacOS" "$BUNDLE/Contents/Resources"
 
-echo "→ 编译主程序"
-for architecture in arm64 x86_64; do
-  swiftc -O -target "$architecture-apple-macos13.0" app.swift -o "$BUILD/InterviewHelper-$architecture" \
-    -framework Cocoa -framework WebKit
-done
-lipo -create "$BUILD/InterviewHelper-arm64" "$BUILD/InterviewHelper-x86_64" \
-  -output "$BUNDLE/Contents/MacOS/InterviewHelper"
+echo "→ 编译主程序（仅 Apple 芯片 / arm64）"
+swiftc -O -target arm64-apple-macos13.0 app.swift -o "$BUILD/InterviewHelper-arm64" \
+  -framework Cocoa -framework WebKit
+cp "$BUILD/InterviewHelper-arm64" "$BUNDLE/Contents/MacOS/InterviewHelper"
 
 echo "→ 拷贝页面"
 cp index.html "$BUNDLE/Contents/Resources/index.html"
