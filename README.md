@@ -28,11 +28,11 @@ macOS 13+ · Apple 芯片（M1 及以后）；Android 7.0+；iOS 15+。
 
 | 平台 | 下载 | 系统要求 |
 | --- | --- | --- |
-| macOS | [1.11.0 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0.dmg) | macOS 13+ · Apple 芯片（M1 及以后） |
-| Android | [1.11.0 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0-Android-preview.apk) | Android 7.0+ |
-| iOS | [1.11.0 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0-unsigned.ipa) | iOS 15+，需自行签名 |
+| macOS | [1.12.0 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/CaiyuInterview-1.12.0.dmg) | macOS 13+ · Apple 芯片（M1 及以后） |
+| Android | [1.12.0 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/CaiyuInterview-1.12.0-Android-preview.apk) | Android 7.0+ |
+| iOS | [1.12.0 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/CaiyuInterview-1.12.0-unsigned.ipa) | iOS 15+，需自行签名 |
 
-[下载 1.11.0 三端安装包](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.11.0) · [查看 1.10.0 升级](发布说明-1.10.0.md) · [查看 1.11.0 发布说明](发布说明-1.11.0.md)
+[下载 1.12.0 三端安装包](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.0) · [查看 1.12.0 发布说明](发布说明-1.12.0.md) · [查看 1.11.0 升级](发布说明-1.11.0.md)
 
 **macOS**：打开 DMG，把应用拖到「应用程序」。安装包未经 Apple 公证，系统可能拦截首次打开。安装包只面向 Apple 芯片（M1 及以后），**当前不提供 Intel 版本**。
 
@@ -41,6 +41,31 @@ macOS 13+ · Apple 芯片（M1 及以后）；Android 7.0+；iOS 15+。
 **iOS**：仓库里的 IPA 是**未签名**包，不能直接双击安装，需要用自己的 Apple ID 重签一次（Sideloadly、AltStore、TrollStore 或 Xcode 免费账号都行）。也可以直接打开 `iOS/CaiyuInterview.xcodeproj`，改掉 Bundle Identifier，用 Xcode Run 到手机。
 
 ## 功能 / Features
+
+### 1.12.0 · 下一场不再靠记，投递进度一眼看清
+
+| 能力 | 说明 |
+| --- | --- |
+| **「下一场」常驻倒计时** | 首页顶部常驻最近一场与倒计时；Mac 菜单栏实时倒计时，关窗不退出；Android 常驻倒计时通知；iOS 本地通知预约。设置可一键关闭 |
+| **会议信息与一键入会** | 记录会议平台、会议号、会议链接，到点一键入会或复制会议号 / 链接；Mac 菜单栏与 Android 通知动作同样可用 |
+| **投递阶段看板** | 意愿 → 已投递 → 面试中 → Offer → 已结束；卡片可增改、拖动或点「移动」换列，手机首次打开自动定位「面试中」 |
+| **Offer 对比表** | 并排比较 Base、奖金、股票、意向星级，自动计算年包并高亮最高项 |
+| **公司进度时间轴** | 投递 → 笔试 → 1 轮 → 2 轮 → Offer 一条竖向时间线，看清卡在哪一轮 |
+| **渠道 / 简历版本转化** | 按投递渠道与简历版本统计投递数、面试率、Offer 数 |
+| **列表左滑操作** | 手机端左滑直接改结果、安排下一轮、删除，误删可撤销 |
+| **导出图片 / PDF 分享** | 进度总览、公司时间轴、Offer 对比三种分享卡片，可隐藏公司名；导出 PNG / PDF，电脑保存到下载，手机走系统分享 |
+
+![看板移动卡片到 Offer、打开 Offer 对比与分享卡片](screenshots/1.12/01-看板与Offer对比.gif)
+
+| 桌面 Offer 对比 | 渠道 / 简历转化 | 公司进度时间轴 |
+| --- | --- | --- |
+| ![Offer 对比](screenshots/1.12/桌面-Offer对比-深色.png) | ![渠道与简历转化](screenshots/1.12/桌面-渠道简历转化.png) | ![公司进度时间轴](screenshots/1.12/桌面-公司进度时间轴.png) |
+
+| 手机左滑 | 手机看板 | Offer 对比分享卡片 |
+| --- | --- | --- |
+| ![手机左滑操作](screenshots/1.12/02-手机左滑与看板.gif) | ![手机看板](screenshots/1.12/手机-看板-深色.png) | ![Offer 对比分享卡片](screenshots/1.12/分享卡片-Offer对比.png) |
+
+[查看 1.12.0 发布说明](发布说明-1.12.0.md)
 
 ### 1.11.0 · 星海面试气泡图标
 
@@ -104,6 +129,26 @@ macOS 13+ · Apple 芯片（M1 及以后）；Android 7.0+；iOS 15+。
 手机端窄屏改为底部导航：全部 / 待办 / 待进行 / 已通过 / 未通过五个页签常驻，页面不再左右分栏，也没有横向滚动。默认打开按日期分组的总览，可切换极简或明细。
 
 ## 界面截图 / Screenshots
+
+### 1.12.0 · 下一场、看板、Offer 对比与分享卡片
+
+| 桌面首页（深色） | 桌面首页（白天） |
+| --- | --- |
+| ![下一场倒计时与一键入会](screenshots/1.12/桌面-首页与下一场-深色.png) | ![白天模式首页](screenshots/1.12/桌面-首页-浅色.png) |
+
+| 投递看板（深色） | 投递看板（白天） | 投递编辑 |
+| --- | --- | --- |
+| ![投递看板](screenshots/1.12/桌面-投递看板-深色.png) | ![白天看板](screenshots/1.12/桌面-投递看板-浅色.png) | ![投递编辑](screenshots/1.12/桌面-投递编辑.png) |
+
+| 分享卡片 | 隐藏公司名 | 进度总览 |
+| --- | --- | --- |
+| ![分享卡片](screenshots/1.12/桌面-分享卡片.png) | ![隐藏公司名](screenshots/1.12/桌面-分享隐藏公司名.png) | ![进度总览](screenshots/1.12/桌面-分享进度总览.png) |
+
+| 手机首页 | 手机看板 | 手机 Offer 对比 | 手机分享卡片 |
+| --- | --- | --- | --- |
+| ![手机首页](screenshots/1.12/手机-首页-深色.png) | ![手机看板](screenshots/1.12/手机-看板-深色.png) | ![手机 Offer 对比](screenshots/1.12/手机-Offer对比.png) | ![手机分享卡片](screenshots/1.12/手机-分享卡片.png) |
+
+![分享卡片切换并导出](screenshots/1.12/03-分享卡片导出.gif)
 
 ### macOS · 看板实拍
 
@@ -226,7 +271,7 @@ open iOS/CaiyuInterview.xcodeproj    # 改 Bundle Identifier 后 Run
 
 macOS 和 Android 从 `源码/index.html` 取页面；iOS 项目随仓库同步使用 `iOS/CaiyuInterview/index.html`。发布工作流会验证两份页面一致。安卓构建可用 `ANDROID_HOME` 和 `JAVA_HOME` 指定工具位置；设置 `CAIYU_PREVIEW=1` 可构建禁用调试的独立体验包。
 
-1.7 加入单击编辑、可见行菜单、待办完成／重开、跟进入口和 Android 系统文件保存。列表默认最早日期在上，极简保留紧凑布局。开发回归见 [tests/README.md](tests/README.md)。
+1.7 加入单击编辑、可见行菜单、待办完成／重开、跟进入口和 Android 系统文件保存。1.12 的 APK 构建需要 `JAVA_HOME` 指向 JDK 17+ 并生成 `R.java`（脚本已内置）。列表默认最早日期在上，极简保留紧凑布局。开发回归见 [tests/README.md](tests/README.md)。
 
 ## 隐私与数据 / Privacy & Data
 
@@ -240,6 +285,7 @@ macOS 和 Android 从 `源码/index.html` 取页面；iOS 项目随仓库同步�
 
 | 版本 | 主要变化 |
 | --- | --- |
+| 1.12.0 | 下一场常驻倒计时（Mac 菜单栏 / Android 通知 / iOS 本地通知）、会议信息与一键入会、投递阶段看板、Offer 对比表、公司进度时间轴、渠道与简历版本转化、手机左滑操作、PNG / PDF 分享卡片 |
 | 1.8.0 | 移动端卡片看板、未来七天与快捷筛选、组合搜索、日程冲突提示、待办搜索与进度、三端统一版本及构建发布流程 |
 | 1.11.0 | 星海面试气泡品牌图标，统一 macOS、Android、iOS 视觉识别 |
 | 1.10.0 | 岗位快照、准备清单、面试方式与地点、逐轮复盘和检索 |
@@ -254,7 +300,7 @@ macOS 和 Android 从 `源码/index.html` 取页面；iOS 项目随仓库同步�
 ## 已知限制
 
 - iOS 包未签名，必须自签；免费 Apple ID 签名的描述文件 7 天过期，到期需重签。
-- 本地新版 Android 导出让用户在系统文件选择器指定位置；当前 iOS 版仍不支持直接保存导出文件。
+- 分享图片 / PDF 在 Mac 与 Android 保存文件，在 iOS 通过系统分享面板转存到「文件」或 AirDrop。
 - 手机端不显示桌面端的连线编辑弹层，连线颜色和线型在 Mac 上调整。
 
 ---
@@ -269,11 +315,11 @@ macOS 13+ · Apple Silicon (M1 or later); Android 7.0+; iOS 15+.
 
 | Platform | Download | Requirements |
 | --- | --- | --- |
-| macOS | [`CaiyuInterview-1.11.0.dmg`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0.dmg) | macOS 13+ · Apple Silicon (M1 or later) |
-| Android | [`CaiyuInterview-1.11.0-Android-preview.apk`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0-Android-preview.apk) | Android 7.0+ |
-| iOS | [`CaiyuInterview-1.11.0-unsigned.ipa`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0-unsigned.ipa) | iOS 15+, self-sign required |
+| macOS | [`CaiyuInterview-1.12.0.dmg`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/CaiyuInterview-1.12.0.dmg) | macOS 13+ · Apple Silicon (M1 or later) |
+| Android | [`CaiyuInterview-1.12.0-Android-preview.apk`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/CaiyuInterview-1.12.0-Android-preview.apk) | Android 7.0+ |
+| iOS | [`CaiyuInterview-1.12.0-unsigned.ipa`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/CaiyuInterview-1.12.0-unsigned.ipa) | iOS 15+, self-sign required |
 
-[All three 1.11.0 builds](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.11.0) · [1.10.0 upgrade notes](发布说明-1.10.0.md) · [1.11.0 release notes](发布说明-1.11.0.md)
+[All three 1.12.0 builds](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.0) · [1.12.0 release notes](发布说明-1.12.0.md) · [1.11.0 upgrade notes](发布说明-1.11.0.md)
 
 **macOS**: open the DMG and drag the app to Applications. The build is not notarized by Apple, so the first launch may be blocked. The installer targets Apple Silicon (M1 or later) only — **there is currently no Intel build**.
 
@@ -282,6 +328,21 @@ macOS 13+ · Apple Silicon (M1 or later); Android 7.0+; iOS 15+.
 **iOS**: the IPA in this repo is **unsigned** — there is no paid developer certificate behind this project. Re-sign it with your own Apple ID (Sideloadly, AltStore, TrollStore or a free Xcode account), or open `iOS/CaiyuInterview.xcodeproj`, change the bundle identifier and run it from Xcode.
 
 ### Features
+
+**New in 1.12.0**
+
+- **Always-on Next-up countdown.** Pinned home card with time remaining; live macOS menu-bar countdown that survives closing the window; ongoing Android notification with pre-start alert; iOS local notification. One switch to turn it off.
+- **Meeting details and one-tap join.** Store platform, meeting ID and link per interview; join or copy ID/link from the card, the Mac menu bar or an Android notification action.
+- **Application stage board.** Wishlist → Applied → Interviewing → Offer → Closed; add, edit, drag or Move cards with auto-save; mobile auto-focuses Interviewing.
+- **Offer comparison.** Base, bonus, equity and priority stars side by side, with computed totals and the top package highlighted.
+- **Company timeline.** Applied → online test → each round → offer as one vertical timeline.
+- **Source / résumé conversion.** Interview and offer rates per channel and résumé version.
+- **Swipe actions on mobile.** Change result, schedule next round, delete — with undo.
+- **PNG / PDF share cards.** Overview, timeline or offer comparison, optionally with company names hidden; saved to Downloads on Mac and shared through the system sheet on mobile.
+
+![Move a card to Offer, compare offers and build a share card](screenshots/1.12/01-看板与Offer对比.gif)
+
+**Core features**
 
 - **Local-first.** No account, no network, no telemetry. Everything lives in a JSON file on macOS and in WebView `localStorage` on mobile.
 - **Three views, one dataset.** *Minimal* for scanning a day, *Overview* for comparing companies, *Detail* for writing up notes after a round.
@@ -294,6 +355,14 @@ macOS 13+ · Apple Silicon (M1 or later); Android 7.0+; iOS 15+.
 ### Screenshots
 
 ![macOS overview in the deep-sea theme](screenshots/mac-overview.jpg)
+
+| Desktop Offer comparison | Source / résumé conversion | Company timeline |
+| --- | --- | --- |
+| ![Offer comparison](screenshots/1.12/桌面-Offer对比-深色.png) | ![Conversion](screenshots/1.12/桌面-渠道简历转化.png) | ![Timeline](screenshots/1.12/桌面-公司进度时间轴.png) |
+
+| Mobile swipe | Mobile board | Offer share card |
+| --- | --- | --- |
+| ![Mobile swipe](screenshots/1.12/02-手机左滑与看板.gif) | ![Mobile board](screenshots/1.12/手机-看板-深色.png) | ![Offer share card](screenshots/1.12/分享卡片-Offer对比.png) |
 
 <details>
 <summary>macOS demo GIF · filtering, feedback, next round</summary>
@@ -334,6 +403,7 @@ Narrow screens drop the sidebar for a five-tab bottom bar (all / to-do / upcomin
 
 | Version | Main changes |
 | --- | --- |
+| 1.12.0 | Always-on Next-up countdown (Mac menu bar / Android notification / iOS local notification), meeting details with one-tap join, application stage board, Offer comparison table, company timeline, channel and résumé conversion, mobile swipe actions, PNG / PDF share cards |
 | 1.8.0 | Mobile card board, next-seven-days and quick filters, combined search, schedule conflict warnings, to-do search and progress, one version across all three platforms plus the build/release flow |
 | 1.11.0 | Deep-sea interview-bubble brand icon, one visual identity across macOS, Android and iOS |
 | 1.10.0 | Role snapshots, preparation checklists, interview format and location, per-round review and search |
@@ -348,7 +418,7 @@ Narrow screens drop the sidebar for a five-tab bottom bar (all / to-do / upcomin
 ### Known limits
 
 - The iOS build is unsigned and must be self-signed; a free Apple ID profile expires after 7 days and needs re-signing.
-- On newer local Android builds the export lets you pick a location in the system file picker; the current iOS version still cannot save the exported file directly.
+- Share images and PDFs are saved to disk on macOS and Android; on iOS they go through the system share sheet to Files or AirDrop.
 - The mobile layout does not show the desktop link-editing popover; link colour and line style are adjusted on Mac.
 
 ## MIT

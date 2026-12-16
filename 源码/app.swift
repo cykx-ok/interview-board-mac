@@ -22,9 +22,13 @@ if !FileManager.default.fileExists(atPath: dataFile.path) {
 }
 
 // MARK: - AppDelegate
-class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithReply, WKUIDelegate, WKNavigationDelegate {
+class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithReply, WKScriptMessageHandler, WKUIDelegate, WKNavigationDelegate {
     var window: NSWindow!
     var webView: WKWebView!
+    var statusItem: NSStatusItem!
+    var nextTimer: Timer?
+    var nextInfo: [String: Any] = [:]
+    let nextFile = appSupport.appendingPathComponent("next.json")
 
     func seed(_ uc: WKUserContentController) {
         uc.removeAllUserScripts()
@@ -36,15 +40,157 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithRe
             let js = "window.__SEED_TEXT__ = \(literal);"
             uc.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         }
+        let shim = """
+        window.caiyu = {
+          copyText: function(t){ try{ window.webkit.messageHandlers.copy.postMessage(String(t == null ? '' : t)); }catch(e){} },
+          openUrl: function(u){ try{ window.webkit.messageHandlers.open.postMessage(String(u == null ? '' : u)); }catch(e){} },
+          setNext: function(){ return true; }
+        };
+        """
+        uc.addUserScript(WKUserScript(source: shim, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+    }
+
+    // MARK: - 菜单栏「下一场」
+    func setupStatusItem() {
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        if let button = statusItem.button {
+            if #available(macOS 11.0, *), let img = NSImage(systemSymbolName: "clock.badge.checkmark", accessibilityDescription: "下一场") {
+                img.isTemplate = true
+                button.image = img
+                button.imagePosition = .imageLeading
+            }
+            button.title = ""
+            button.toolTip = "菜鱼面试小助手"
+        }
+        if let data = try? Data(contentsOf: nextFile),
+           let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+            nextInfo = obj
+            if let w = whenSeconds(), w < Date().timeIntervalSince1970 - 5400 {
+                nextInfo = [:]
+                try? FileManager.default.removeItem(at: nextFile)
+            }
+        }
+        refreshStatusTitle()
+        rebuildStatusMenu()
+        let timer = Timer(timeInterval: 1.0, repeats: true) { [weak self] _ in self?.refreshStatusTitle() }
+        RunLoop.main.add(timer, forMode: .common)
+        nextTimer = timer
+    }
+
+    func handleNext(_ body: Any) {
+        var dict: [String: Any]?
+        if let d = body as? [String: Any] { dict = d }
+        else if let s = body as? String, let data = s.data(using: .utf8) {
+            dict = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+        }
+        guard let payload = dict else { return }
+        nextInfo = payload
+        if let when = (payload["when"] as? NSNumber)?.doubleValue, when > 0 {
+            if let data = try? JSONSerialization.data(withJSONObject: payload) { try? data.write(to: nextFile, options: .atomic) }
+        } else {
+            nextInfo = [:]
+            try? FileManager.default.removeItem(at: nextFile)
+        }
+        refreshStatusTitle()
+        rebuildStatusMenu()
+    }
+
+    func whenSeconds() -> Double? {
+        guard let when = (nextInfo["when"] as? NSNumber)?.doubleValue, when > 0 else { return nil }
+        return when / 1000.0
+    }
+
+    func refreshStatusTitle() {
+        guard let button = statusItem?.button else { return }
+        guard let when = whenSeconds() else {
+            button.title = ""
+            button.toolTip = "菜鱼面试小助手 · 暂无下一场"
+            return
+        }
+        let now = Date().timeIntervalSince1970
+        let diff = when - now
+        let head = (nextInfo["co"] as? String) ?? "下一场"
+        if diff <= 0 {
+            button.title = diff > -5400 ? " 即将开始" : ""
+            button.toolTip = "下一场已开始：\(head)"
+            return
+        }
+        if diff < 3600 {
+            let m = Int(diff) / 60, sec = Int(diff) % 60
+            button.title = String(format: " %02d:%02d", m, sec)
+        } else if diff < 86400 {
+            let h = Int(diff) / 3600, m = (Int(diff) % 3600) / 60
+            button.title = String(format: " %d:%02d", h, m)
+        } else {
+            let d = Int(diff) / 86400
+            button.title = " \(d) 天后"
+        }
+        let title = (nextInfo["title"] as? String) ?? "下一场"
+        let text = (nextInfo["text"] as? String) ?? ""
+        button.toolTip = "\(title)\n\(text)"
+    }
+
+    func rebuildStatusMenu() {
+        let menu = NSMenu()
+        if whenSeconds() != nil {
+            let title = (nextInfo["title"] as? String) ?? "下一场"
+            let text = (nextInfo["text"] as? String) ?? ""
+            let header = NSMenuItem(title: title + (text.isEmpty ? "" : " · " + text), action: nil, keyEquivalent: "")
+            header.isEnabled = false
+            menu.addItem(header)
+            if let url = nextInfo["url"] as? String, let u = URL(string: url), ["http", "https"].contains(u.scheme?.lowercased() ?? "") {
+                let join = NSMenuItem(title: "一键入会", action: #selector(openNextUrl), keyEquivalent: "")
+                join.target = self
+                menu.addItem(join)
+            }
+            if let code = nextInfo["code"] as? String, !code.isEmpty {
+                let copy = NSMenuItem(title: "复制会议号 \(code)", action: #selector(copyNextCode), keyEquivalent: "")
+                copy.target = self
+                menu.addItem(copy)
+            }
+            menu.addItem(.separator())
+        } else {
+            let none = NSMenuItem(title: "暂无下一场面试", action: nil, keyEquivalent: "")
+            none.isEnabled = false
+            menu.addItem(none)
+            menu.addItem(.separator())
+        }
+        let show = NSMenuItem(title: "打开主窗口", action: #selector(showMainWindow), keyEquivalent: "")
+        show.target = self
+        menu.addItem(show)
+        menu.addItem(.separator())
+        let quit = NSMenuItem(title: "退出 \(appName)", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(quit)
+        statusItem.menu = menu
+    }
+
+    @objc func openNextUrl() {
+        if let url = nextInfo["url"] as? String, let u = URL(string: url), ["http", "https"].contains(u.scheme?.lowercased() ?? "") {
+            NSWorkspace.shared.open(u)
+        }
+    }
+    @objc func copyNextCode() {
+        if let code = nextInfo["code"] as? String, !code.isEmpty {
+            NSPasteboard.general.clearContents()
+            NSPasteboard.general.setString(code, forType: .string)
+        }
+    }
+    @objc func showMainWindow() {
+        NSApp.activate(ignoringOtherApps: true)
+        window.makeKeyAndOrderFront(nil)
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         buildMenu()
+        setupStatusItem()
         let cfg = WKWebViewConfiguration()
         let controller = cfg.userContentController
         controller.addScriptMessageHandler(self, contentWorld: .page, name: "store")
         controller.addScriptMessageHandler(self, contentWorld: .page, name: "export")
         controller.addScriptMessageHandler(self, contentWorld: .page, name: "appearance")
+        controller.addScriptMessageHandler(self, contentWorld: .page, name: "next")
+        controller.addScriptMessageHandler(self, contentWorld: .page, name: "copy")
+        controller.addScriptMessageHandler(self, contentWorld: .page, name: "open")
         seed(controller)
 
         webView = WKWebView(frame: .zero, configuration: cfg)
@@ -57,6 +203,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithRe
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered, defer: false)
         window.title = appName
+        window.isReleasedWhenClosed = false
         window.minSize = NSSize(width: 1000, height: 620)
         window.appearance = NSAppearance(named: .darkAqua)
         window.backgroundColor = NSColor(name: nil) { appearance in
@@ -77,7 +224,13 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithRe
         NSApp.activate(ignoringOtherApps: true)
     }
 
-    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if !flag { window.makeKeyAndOrderFront(nil) }
+        NSApp.activate(ignoringOtherApps: true)
+        return true
+    }
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         webView.evaluateJavaScript("document.activeElement.blur()") { _, _ in
@@ -96,9 +249,26 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithRe
             } else if message.name == "store", let text = message.body as? String {
                 try Data(text.utf8).write(to: dataFile, options: .atomic)
                 replyHandler(true, nil)
-            } else if message.name == "export", let dict = message.body as? [String: String],
-                      let name = dict["name"], let content = dict["content"] {
-                replyHandler(try saveToDownloads(name: name, content: content), nil)
+            } else if message.name == "export", let dict = message.body as? [String: Any],
+                      let name = dict["name"] as? String {
+                if let content = dict["content"] as? String {
+                    replyHandler(try saveDataToDownloads(name: name, data: Data(content.utf8)), nil)
+                } else if let base64 = dict["base64"] as? String, let data = Data(base64Encoded: base64) {
+                    replyHandler(try saveDataToDownloads(name: name, data: data), nil)
+                } else {
+                    replyHandler(nil, "无法识别导出内容")
+                }
+            } else if message.name == "next" {
+                handleNext(message.body)
+                replyHandler(true, nil)
+            } else if message.name == "copy", let text = message.body as? String {
+                NSPasteboard.general.clearContents()
+                NSPasteboard.general.setString(text, forType: .string)
+                replyHandler(true, nil)
+            } else if message.name == "open", let text = message.body as? String,
+                      let url = URL(string: text), ["http", "https"].contains(url.scheme?.lowercased() ?? "") {
+                NSWorkspace.shared.open(url)
+                replyHandler(true, nil)
             } else {
                 replyHandler(nil, "无法识别数据")
             }
@@ -107,17 +277,22 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithRe
         }
     }
 
-    func saveToDownloads(name: String, content: String) throws -> String {
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        if message.name == "next" { handleNext(message.body) }
+    }
+
+    func saveDataToDownloads(name: String, data: Data) throws -> String {
         let dl = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask)[0]
-        var target = dl.appendingPathComponent(name)
-        let base = (name as NSString).deletingPathExtension
-        let ext = (name as NSString).pathExtension
+        let safe = name.replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: ":", with: "_")
+        var target = dl.appendingPathComponent(safe)
+        let base = (safe as NSString).deletingPathExtension
+        let ext = (safe as NSString).pathExtension
         var i = 1
         while FileManager.default.fileExists(atPath: target.path) {
             target = dl.appendingPathComponent(ext.isEmpty ? "\(base) (\(i))" : "\(base) (\(i)).\(ext)")
             i += 1
         }
-        try content.write(to: target, atomically: true, encoding: .utf8)
+        try data.write(to: target, options: .atomic)
         return target.lastPathComponent
     }
 

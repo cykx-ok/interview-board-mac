@@ -85,17 +85,17 @@ else
   dex_mode=--debug
 fi
 printf '构建 Android 独立包：%s，API 35，Build Tools 36.0.0\n' "$javac_version"
-mkdir "$work/assets" "$work/classes" "$work/dex"
+mkdir "$work/assets" "$work/classes" "$work/dex" "$work/gen"
 cp -- "$source_html" "$work/assets/index.html"
 
 "$tools/aapt2" compile --dir "$android_dir/res" -o "$work/res.zip"
 "$tools/aapt2" link -o "$work/base.apk" -I "$platform" --manifest "$android_dir/AndroidManifest.xml" \
-  -A "$work/assets" ${manifest_mode[@]+"${manifest_mode[@]}"} --rename-manifest-package com.kasa.caiyu.debug "$work/res.zip"
+  -A "$work/assets" --java "$work/gen" ${manifest_mode[@]+"${manifest_mode[@]}"} --rename-manifest-package com.kasa.caiyu.debug "$work/res.zip"
 min_sdk=$("$tools/aapt2" dump badging "$work/base.apk" | sed -n -e "s/^minSdkVersion:'\([0-9][0-9]*\)'$/\1/p" -e "s/^sdkVersion:'\([0-9][0-9]*\)'$/\1/p")
 [[ "$min_sdk" =~ ^[0-9]+$ ]] || fail '未能从 APK 确定 minSdkVersion。'
 
-javac -g --release 17 -encoding UTF-8 -classpath "$platform" \
-  -d "$work/classes" "$android_dir/java/com/kasa/caiyu/MainActivity.java"
+javac -g --release 17 -encoding UTF-8 -classpath "$platform" -sourcepath "$work/gen" \
+  -d "$work/classes" "$android_dir/java/com/kasa/caiyu/"*.java
 jar --create --file "$work/classes.jar" -C "$work/classes" .
 "$tools/d8" "$dex_mode" --lib "$platform" --min-api "$min_sdk" --output "$work/dex" "$work/classes.jar"
 

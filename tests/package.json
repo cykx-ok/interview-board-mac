@@ -3,9 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test": "node --test --test-concurrency=1 regression.test.mjs mobile-next.test.mjs",
+    "test": "node --test --test-concurrency=1 regression.test.mjs mobile-next.test.mjs v112.test.mjs",
     "test:mobile-next": "node --test mobile-next.test.mjs"
   },
   "devDependencies": {
