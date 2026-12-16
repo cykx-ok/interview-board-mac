@@ -3,190 +3,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>菜鱼 · 面试小助手 · 图标提案 02</title>
+<title>菜鱼 · 面试气泡 · 应用图标</title>
 <style>
-  :root {
-    color: #f6f7ff;
-    background: #0c1325;
-    font-family: "Hiragino Sans GB", "PingFang SC", "Noto Sans CJK SC", sans-serif;
-  }
+  :root { color: #f6f7ff; background: #0b1222; font-family: "Hiragino Sans GB", "PingFang SC", sans-serif; }
   * { box-sizing: border-box; }
   body { margin: 0; }
-  main { max-width: 1380px; margin: auto; padding: 52px 42px 44px; }
-  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 28px; }
-  .eyebrow { color: #83e8d0; font-size: 13px; font-weight: 700; letter-spacing: .13em; }
-  h1 { margin: 10px 0 0; font-size: clamp(34px, 4vw, 58px); line-height: 1.06; letter-spacing: -.065em; }
-  header p { max-width: 520px; margin: 0; color: #b1bddc; font-size: 14px; line-height: 1.7; }
-  .concepts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  article { overflow: hidden; border: 1px solid #2d3d62; border-radius: 22px; background: #141e38; }
-  .stage { display: grid; place-items: center; min-height: 276px; padding: 28px; background: radial-gradient(circle at 50% 36%, #354074, #192544 69%, #162039); border-bottom: 1px solid #2d3d62; }
-  .icon { display: block; width: var(--size); height: var(--size); flex: none; }
-  .hero { --size: 190px; filter: drop-shadow(0 20px 23px #070c1db8); }
-  .details { padding: 18px 18px 19px; }
-  h2 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.03em; }
-  .letter { margin-right: 8px; color: #ffbe90; font-family: ui-monospace, monospace; font-size: .72em; }
-  .description { min-height: 68px; margin: 0; color: #c2cae1; font-size: 13px; line-height: 1.7; }
-  .samples { display: flex; align-items: flex-end; justify-content: space-evenly; gap: 8px; margin-top: 16px; padding: 11px 4px 8px; border-radius: 11px; background: #0c1427; }
-  figure { display: grid; justify-items: center; gap: 6px; margin: 0; }
-  figcaption { color: #aeb9d5; font-family: ui-monospace, monospace; font-size: 10px; white-space: nowrap; }
-  .wordmark { margin-top: 26px; padding: 17px 18px; border: 1px solid #2d3d62; border-radius: 15px; background: #111a31; color: #c2cae1; font-size: 13px; line-height: 1.7; }
-  .wordmark strong { color: #83e8d0; }
-  @media (max-width: 1060px) { .concepts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 580px) { main { padding: 28px 16px; } header { display: block; } header p { margin-top: 18px; } .concepts { grid-template-columns: 1fr; } .stage { min-height: 232px; } .description { min-height: 0; } }
+  main { width: min(1180px, calc(100% - 48px)); margin: auto; padding: 48px 0 38px; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: #b1bddc; font-size: 13px; letter-spacing: .04em; }
+  .brand img { width: 42px; height: 42px; border-radius: 11px; }
+  .eyebrow { color: #83e8d0; font: 700 11px ui-monospace, monospace; letter-spacing: .16em; }
+  .hero { display: grid; grid-template-columns: 1.14fr .86fr; overflow: hidden; min-height: 438px; border: 1px solid #2b3a5d; border-radius: 25px; background: #141e38; }
+  .art { display: grid; place-items: center; padding: 46px; background: radial-gradient(ellipse at 51% 47%, #333e70, #202c4b 62%, #17223c); }
+  .large { display: block; width: min(290px, 72%); aspect-ratio: 1; border-radius: 22%; filter: drop-shadow(0 22px 35px #070b19a8); }
+  .copy { align-self: center; padding: 45px 42px 45px 0; }
+  h1 { margin: 10px 0 12px; font-size: clamp(36px, 5vw, 64px); line-height: 1.05; letter-spacing: -.065em; }
+  .summary { max-width: 420px; margin: 0; color: #bec8df; font-size: 15px; line-height: 1.85; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .pills span { padding: 7px 11px; border: 1px solid #394969; border-radius: 99px; color: #d6def1; font-size: 11px; }
+  .sizes { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 12px; margin-top: 15px; }
+  figure { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 146px; margin: 0; border: 1px solid #293958; border-radius: 17px; background: #131c32; }
+  .icon { display: block; width: var(--size); height: var(--size); }
+  .round { clip-path: circle(50%); }
+  figcaption { color: #b1bddc; font: 11px ui-monospace, monospace; }
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 15px; }
+  .principles article { padding: 15px 17px 16px; border: 1px solid #293958; border-radius: 15px; background: #131c32; }
+  h2 { margin: 0 0 6px; color: #83e8d0; font-size: 13px; }
+  .principles p { margin: 0; color: #aebbd4; font-size: 12px; line-height: 1.65; }
+  footer { margin-top: 17px; display: flex; justify-content: space-between; color: #7685a4; font-size: 11px; }
+  @media (max-width: 740px) {
+    main { width: min(540px, calc(100% - 30px)); padding: 22px 0; }
+    header { margin-bottom: 16px; }
+    .hero { grid-template-columns: 1fr; }
+    .art { min-height: 290px; padding: 28px; }
+    .large { width: 210px; }
+    .copy { padding: 25px 24px 28px; }
+    h1 { font-size: 44px; }
+    .sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    figure { min-height: 125px; }
+    .principles { grid-template-columns: 1fr; gap: 8px; }
+    footer { gap: 12px; line-height: 1.5; }
+  }
 </style>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="sky" x2="1" y2=".4" gradientUnits="objectBoundingBox">
-      <stop stop-color="#101930"/><stop offset="1" stop-color="#333368"/>
-    </linearGradient>
-    <linearGradient id="scale" x2=".9" y2=".5" gradientUnits="objectBoundingBox">
-      <stop stop-color="#63bbdf"/><stop offset="1" stop-color="#99f6d5"/>
-    </linearGradient>
-    <linearGradient id="mint" x2=".9" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#b8f9dc"/><stop offset="1" stop-color="#63c9c6"/>
-    </linearGradient>
-    <symbol id="frame" viewBox="0 0 160 160">
-      <rect width="160" height="160" rx="35" fill="url(#sky)"/>
-      <circle cx="113" cy="48" r="68" fill="#484782" opacity=".46"/>
-      <g fill="none" stroke="#9594ec" opacity=".32">
-        <circle cx="113" cy="48" r="75"/><circle cx="113" cy="48" r="88" stroke-dasharray="2 7"/>
-      </g>
-    </symbol>
-    <symbol id="fish" viewBox="-220 -130 470 260">
-      <g transform="rotate(-14)">
-        <path fill="#65bddb" d="M-84 0Q-128-48-176-62Q-138-5-176 62Q-125 45-84 0M-41-39Q-43-87 24-88L54-50Z"/>
-        <path fill="url(#scale)" d="M-91 0Q18-132 151 0Q18 132-91 0"/>
-        <path fill="#fff" opacity=".38" d="M-91 0Q18 132 151 0Q34 62-91 0"/>
-        <path stroke="#303866" stroke-width="7" fill="none" d="M48-64Q7 0 48 64"/>
-        <circle cx="94" cy="-10" r="10" fill="#151d39"/><circle cx="97" cy="-13" r="3" fill="white"/>
-        <circle cx="179" cy="-24" r="9" fill="#ffbe90"/><circle cx="209" cy="-51" r="6" fill="#ffbe90"/>
-      </g>
-    </symbol>
-    <symbol id="waves" viewBox="0 0 160 160">
-      <g fill="none" stroke="#83e8d0" stroke-width="1.5" opacity=".3">
-        <path d="M8 105C48 103 53 58 88 66s40 22 68-4"/><path d="M4 113c40-2 45-47 80-39s40 22 68-4"/>
-        <path d="M0 121c40-2 45-47 80-39s40 22 68-4"/><path d="M-4 129c40-2 45-47 80-39s40 22 68-4"/>
-      </g>
-    </symbol>
-    <symbol id="star" viewBox="0 0 24 24"><path fill="#ffbe90" d="M12 0q0 12 12 12-12 0-12 12Q12 12 0 12 12 12 12 0Z"/></symbol>
-
-    <!-- A. Direct category recognition. The fish stays in the brand corner and 面试 is the subject. -->
-    <symbol id="category-seal" viewBox="0 0 160 160">
-      <use href="#frame"/>
-      <circle cx="80" cy="85" r="51" fill="#101930" stroke="#83e8d0" stroke-width="5"/>
-      <circle cx="80" cy="85" r="42" fill="none" stroke="#63bbdf" stroke-width="1.5" opacity=".75"/>
-      <text x="80" y="80" fill="#f6f7ff" font-size="31" font-weight="800" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, sans-serif">面试</text>
-      <path fill="#83e8d0" d="M59 95h42v4H59z" opacity=".8"/>
-      <use href="#star" x="111" y="24" width="14" height="14"/>
-      <use href="#fish" x="66" y="-2" width="116" height="65"/>
-    </symbol>
-
-    <!-- B. One-character mnemonic. 面 is large enough to survive at 32 px. -->
-    <symbol id="face-glyph" viewBox="0 0 160 160">
-      <use href="#frame"/>
-      <path fill="#101930" stroke="#83e8d0" stroke-width="5" d="M22 46h92l-7 73H29Z"/>
-      <text x="68" y="101" fill="#f6f7ff" font-size="64" font-weight="900" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, sans-serif">面</text>
-      <path fill="#ffbe90" d="M118 102q0 11 11 11-11 0-11 11 0-11-11-11 11 0 11-11Z"/>
-      <use href="#fish" x="49" y="-11" width="118" height="66"/>
-      <path stroke="#83e8d0" stroke-width="2" opacity=".6" d="M28 126h77"/>
-    </symbol>
-
-    <!-- C. Product metaphor. A conversation bubble holds the product category. -->
-    <symbol id="interview-bubble" viewBox="0 0 160 160">
-      <use href="#frame"/>
-      <path fill="#83e8d0" d="M23 43c0-10 8-18 18-18h79c10 0 18 8 18 18v55c0 10-8 18-18 18H74l-27 18 5-18H41c-10 0-18-8-18-18Z"/>
-      <text x="80" y="78" fill="#101930" font-size="30" font-weight="900" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, sans-serif">面试</text>
-      <path stroke="#101930" stroke-width="4" stroke-linecap="round" d="M51 91h58" opacity=".7"/>
-      <use href="#fish" x="64" y="4" width="110" height="61"/>
-      <use href="#star" x="25" y="18" width="10" height="10"/>
-    </symbol>
-
-    <!-- D. Brand-first. The first glance is the signature fish, with a compact category tab. -->
-    <symbol id="brand-tab" viewBox="0 0 160 160">
-      <use href="#frame"/>
-      <use href="#waves"/>
-      <use href="#fish" x="21" y="36" width="139" height="77"/>
-      <rect x="25" y="107" width="62" height="27" rx="13.5" fill="#101930" stroke="#83e8d0" stroke-width="2"/>
-      <text x="56" y="126" fill="#f6f7ff" font-size="17" font-weight="800" text-anchor="middle" font-family="Hiragino Sans GB, PingFang SC, sans-serif">面试</text>
-      <use href="#star" x="25" y="18" width="11" height="11"/>
-    </symbol>
-  </defs>
-</svg>
-
 <main>
   <header>
-    <div><div class="eyebrow">菜鱼 · 星海 / ICON STUDY 02</div><h1>让人一眼知道是面试工具</h1></div>
-    <p>参考 DESIGN.md 的鱼、星光和水纹签名。面试字样只放在最有价值的位置，先看品类识别，再看品牌记忆。</p>
+    <div class="brand"><img src="../screenshots/caiyu.png" alt=""><span>菜鱼面试小助手</span></div>
+    <div class="eyebrow">APP ICON · 1.11.0</div>
   </header>
-  <section class="concepts" aria-label="四款图标提案">
-    <article>
-      <div class="stage"><img class="icon hero" src="app-icon.png" alt="最终细化版：面试对话气泡、菜鱼星海" style="object-fit:contain"></div>
-      <div class="details">
-        <h2><span class="letter">C</span>面试气泡 · 已选</h2>
-        <p class="description">“面试”是核心，菜鱼从星海中游入；同一版型用于三端桌面图标。</p>
-        <div class="samples" data-image="app-icon.png"></div>
-      </div>
-    </article>
-    <article>
-      <div class="stage"><svg class="icon hero" viewBox="0 0 160 160" role="img" aria-label="面字与小鱼"><use href="#face-glyph"/></svg></div>
-      <div class="details">
-        <h2><span class="letter">B</span>面字鱼</h2>
-        <p class="description">只留一个大“面”字，轮廓更利落。鱼、星光和细线保留品牌气质，适合做长期记忆点。</p>
-        <div class="samples" data-icon="face-glyph"></div>
-      </div>
-    </article>
-    <article>
-      <div class="stage"><svg class="icon hero" viewBox="0 0 160 160" role="img" aria-label="面试对话气泡与小鱼"><use href="#interview-bubble"/></svg></div>
-      <div class="details">
-        <h2><span class="letter">C</span>面试气泡</h2>
-        <p class="description">把“面试”放进对话气泡，直接表达问答场景。小鱼从顶部游入，连接产品和品牌。</p>
-        <div class="samples" data-icon="interview-bubble"></div>
-      </div>
-    </article>
-    <article>
-      <div class="stage"><svg class="icon hero" viewBox="0 0 160 160" role="img" aria-label="星海小鱼与面试标签"><use href="#brand-tab"/></svg></div>
-      <div class="details">
-        <h2><span class="letter">D</span>星海标签</h2>
-        <p class="description">最接近 DESIGN.md 的签名。鱼先被记住，底部“面试”标签负责品类区分。</p>
-        <div class="samples" data-icon="brand-tab"></div>
-      </div>
-    </article>
+  <section class="hero" aria-label="面试气泡图标设计">
+    <div class="art"><img class="large" src="app-icon.png" alt="深海蓝星海中，薄荷色面试对话气泡与向右上游动的小鱼"></div>
+    <div class="copy">
+      <div class="eyebrow">品牌识别 × 产品识别</div>
+      <h1>面试气泡</h1>
+      <p class="summary">“面试”直接点明用途。对话气泡落在深海色星海中，菜鱼从右上方游入，把产品场景和品牌记忆放进同一枚图标。</p>
+      <div class="pills"><span>矢量字形</span><span>同一 SVG 母版</span><span>macOS · iOS · Android</span></div>
+    </div>
   </section>
-  <div class="wordmark"><strong>视觉判断</strong>　A 的品类识别最强，B 的缩小识别最干净，C 的场景表达最明确，D 的品牌延续性最好。正式落地时建议保留一个主图标，再为圆形裁切和通知栏做同一套简化稿。</div>
+  <section class="sizes" aria-label="图标尺寸与系统裁切预览">
+    <figure><img class="icon" src="app-icon.png" alt="" style="--size:94px"><figcaption>图稿 · 1024 px</figcaption></figure>
+    <figure><img class="icon" src="app-icon.png" alt="" style="--size:48px"><figcaption>启动器 · 48 px</figcaption></figure>
+    <figure><img class="icon" src="app-icon.png" alt="" style="--size:32px"><figcaption>菜单 · 32 px</figcaption></figure>
+    <figure><img class="icon round" src="app-icon.png" alt="" style="--size:48px"><figcaption>圆形裁切 · 48 px</figcaption></figure>
+  </section>
+  <section class="principles" aria-label="设计原则">
+    <article><h2>先认出产品</h2><p>加粗的「面试」轮廓不依赖运行设备的字体，小图仍保留可读度。</p></article>
+    <article><h2>再记住菜鱼</h2><p>右上 14° 薄荷鱼、两颗气泡、杏色星光和蓝紫海色延续品牌签名。</p></article>
+    <article><h2>三端视觉一致</h2><p>macOS 图标集、iOS 商店图标与 Android 启动器尺寸均由同一母版导出。</p></article>
+  </section>
+  <footer><span>菜鱼 · 星海 DESIGN.md</span><span>深海蓝 · 薄荷鱼 · 杏色星光 · 水纹</span></footer>
 </main>
-<script>
-  const ns = 'http://www.w3.org/2000/svg';
-  const previews = [
-    { size: 48, label: '48 px', className: '' },
-    { size: 32, label: '32 px', className: '' },
-    { size: 48, label: '圆形 48 px', className: 'round' },
-  ];
-  const style = document.createElement('style');
-  style.textContent = '.round { clip-path: circle(50%); }';
-  document.head.append(style);
-  for (const row of document.querySelectorAll('.samples')) {
-    for (const preview of previews) {
-      const figure = document.createElement('figure');
-      const icon = document.createElementNS(ns, 'svg');
-      const use = document.createElementNS(ns, 'use');
-      const caption = document.createElement('figcaption');
-      icon.setAttribute('viewBox', '0 0 160 160');
-      icon.setAttribute('class', `icon ${preview.className}`);
-      icon.style.setProperty('--size', `${preview.size}px`);
-      if (row.dataset.image) {
-        const image = document.createElementNS(ns, 'image');
-        image.setAttribute('href', row.dataset.image);
-        image.setAttribute('width', '160');
-        image.setAttribute('height', '160');
-        icon.append(image);
-      } else {
-        use.setAttribute('href', `#${row.dataset.icon}`);
-        icon.append(use);
-      }
-      caption.textContent = preview.label;
-      figure.append(icon, caption);
-      row.append(figure);
-    }
-  }
-</script>
 </html>

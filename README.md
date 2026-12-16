@@ -15,6 +15,14 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 [下载](#下载--download) · [从源码构建](#从源码构建--build-from-source) · [界面截图](#界面截图--screenshots) · [使用说明](使用说明.md) · [数据与备份](#数据与备份--data--backup) · [English](#english)
 
+### 1.11.0 · 星海面试气泡图标
+
+全平台统一采用面试气泡图标：以“面试”字样直接表达产品用途，并沿用菜鱼星海的薄荷鱼、杏色星光与水纹。
+
+![菜鱼面试小助手 1.11.0 图标](screenshots/caiyu.png)
+
+[查看图标方案与 32 px 对照](design/icon-concepts-v2.png) · [查看 1.11.0 发布说明](发布说明-1.11.0.md)
+
 ### 1.10.0 · 面试前有准备，结束后有复盘
 
 点公司名展开「面试准备」，保存岗位要求、会议地点和想问的问题。按轮次记录准备进度，下一轮不带入旧会场。
@@ -39,7 +47,7 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 [查看排期演示](screenshots/01-interview-flow.gif) · [查看此前 24 项移动体验升级](发布说明-1.8.0.md)
 
-[查看 1.10.0 升级](发布说明-1.10.0.md) · [下载安装包与宣传动图](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.10.0)
+[下载 1.11.0 三端安装包](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.11.0) · [查看 1.10.0 升级](发布说明-1.10.0.md)
 
 ### macOS · 看板实拍
 
@@ -58,9 +66,9 @@ Local-first · No account · Works offline · No third-party dependencies</p>
 
 | 平台 | 文件 | 大小 | 系统要求 |
 | --- | --- | --- | --- |
-| macOS | [1.10.0 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/CaiyuInterview-1.10.0.dmg) | — | macOS 13+（Apple Silicon / Intel） |
-| Android | [1.10.0 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/CaiyuInterview-1.10.0-Android-preview.apk) | — | Android 7.0+ |
-| iOS | [1.10.0 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/CaiyuInterview-1.10.0-unsigned.ipa) | — | iOS 15+，需自行签名 |
+| macOS | [1.11.0 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0.dmg) | — | macOS 13+（Apple Silicon / Intel） |
+| Android | [1.11.0 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0-Android-preview.apk) | — | Android 7.0+ |
+| iOS | [1.11.0 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0-unsigned.ipa) | — | iOS 15+，需自行签名 |
 
 **macOS**：打开 DMG，把应用拖到「应用程序」。安装包未经 Apple 公证，系统可能拦截首次打开。
 
@@ -221,6 +229,7 @@ macOS 和 Android 从 `源码/index.html` 取页面；iOS 项目随仓库同步�
 | 版本 | 主要变化 |
 | --- | --- |
 | 1.8.0 | 移动端卡片看板、未来七天与快捷筛选、组合搜索、日程冲突提示、待办搜索与进度、三端统一版本及构建发布流程 |
+| 1.11.0 | 星海面试气泡品牌图标，统一 macOS、Android、iOS 视觉识别 |
 | 1.10.0 | 岗位快照、准备清单、面试方式与地点、逐轮复盘和检索 |
 | 1.9.1 | 期限优先排序、中文日期识别、跨年预览、待办恢复与撤销、桌面完成按钮 |
 | 1.9.0 | 面试联系人资料、CSV 往返、跟进待办关联、逾期提醒筛选、结果分布与通过率复盘 |
@@ -254,9 +263,9 @@ macOS 和 Android 从 `源码/index.html` 取页面；iOS 项目随仓库同步�
 
 | Platform | File | Size | Requirements |
 | --- | --- | --- | --- |
-| macOS | `CaiyuInterview-1.10.0.dmg` | — | macOS 13+ (Apple Silicon / Intel) |
-| Android | `CaiyuInterview-1.10.0-Android-preview.apk` | — | Android 7.0+ |
-| iOS | `CaiyuInterview-1.10.0-unsigned.ipa` | — | iOS 15+, self-sign required |
+| macOS | `CaiyuInterview-1.11.0.dmg` | — | macOS 13+ (Apple Silicon / Intel) |
+| Android | `CaiyuInterview-1.11.0-Android-preview.apk` | — | Android 7.0+ |
+| iOS | `CaiyuInterview-1.11.0-unsigned.ipa` | — | iOS 15+, self-sign required |
 
 The iOS archive is **unsigned** on purpose — there is no paid developer certificate behind this project. Re-sign it with your own Apple ID (Sideloadly, AltStore, or a free Xcode account), or open `iOS/CaiyuInterview.xcodeproj`, change the bundle identifier and run it from Xcode.
 
