@@ -1,3 +1,7 @@
+**[▶ 打开菜鱼面试小助手全屏导览 · 25 项功能](https://cykx-ok.github.io/?tour=interview-board-mac#lab)**　无需安装，点击菜单即可切换画面。
+
+[![菜鱼面试小助手功能预览，点击进入全屏导览](screenshots/github-tour.jpg)](https://cykx-ok.github.io/?tour=interview-board-mac#lab)
+
 <p align="center"><img src="screenshots/caiyu.png" width="88" alt="菜鱼面试小助手图标 / Caiyu Interview icon"></p>
 <h1 align="center">菜鱼面试小助手 · Caiyu Interview</h1>
 <p align="center">在 Mac、iPhone 和安卓机上看清下一场面试、每轮反馈和还要跟进的事。<br>
