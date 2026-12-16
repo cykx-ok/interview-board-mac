@@ -768,7 +768,7 @@
   .funnel-grid{display:grid;gap:12px}
   .funnel-row{display:grid;grid-template-columns:minmax(72px,1fr) 2fr auto;gap:10px;align-items:center;font-size:12.5px}
   .funnel-row>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .funnel-row .fbar{height:8px;border-radius:4px;background:var(--rail);overflow:hidden;display:flex}
+  .funnel-row .fbar{height:8px;border-radius:4px;background:var(--rail);overflow:hidden;display:flex;position:relative}
   .funnel-row .fbar i{display:block;height:100%}
   .funnel-row b{font-variant-numeric:tabular-nums;font-size:12px;color:var(--ink-2);white-space:nowrap}
   .funnel-row small{grid-column:1/-1;color:var(--ink-4);font-size:11px;margin-top:-6px}
@@ -790,6 +790,7 @@
   .tl-offer{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--rail);font-size:12px;color:var(--ink-2);line-height:1.55}
   .share-opts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 10px;font-size:12.5px;color:var(--ink-2)}
   .share-opts label{display:inline-flex;align-items:center;gap:6px}
+  .share-opts input[type=checkbox]{width:16px;height:16px;accent-color:var(--action);margin:0}
   .share-opts select{height:34px;border-radius:9px;border:1px solid var(--chip-line);background:var(--bg);color:var(--ink);padding:0 8px;max-width:180px}
   #shareCanvas{display:block;width:100%;max-width:340px;height:auto;border-radius:12px;border:1px solid var(--line);margin:0 auto 12px;background:#151d38}
   .share-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
@@ -807,7 +808,26 @@
   #tMain tr.phone-record>td{transform:translateX(var(--swipe-x));transition:transform .18s cubic-bezier(.22,.8,.3,1);position:relative;z-index:2}
   .page.kanban-on .sec{padding-bottom:14px}
 
+
   @media(max-width:820px){
+      /* 手机 Offer 对比：表格改卡片，避免列挤压 */
+      #offerTable{display:block;border-collapse:separate}
+      #offerTable thead{display:none}
+      #offerTable tbody{display:grid;gap:10px}
+      #offerTable tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 10px;padding:12px 13px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+      #offerTable td{border:0;padding:0;white-space:normal;font-size:12.5px;min-width:0;overflow-wrap:anywhere}
+      #offerTable td.offer-co{grid-column:1/3;display:grid;gap:2px;align-content:start}
+      #offerTable td.offer-co b{font-size:15px}
+      #offerTable td.offer-co small{font-size:11.5px}
+      #offerTable td.offer-total{grid-column:3/5;align-self:start;text-align:right;font-size:16px;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+      #offerTable td:nth-child(3){grid-column:1/3}
+      #offerTable td:nth-child(4){grid-column:3}
+      #offerTable td:nth-child(5){grid-column:4}
+      #offerTable td:nth-child(6){grid-column:1/2}
+      #offerTable td:nth-child(7){grid-column:2/5}
+      #offerTable td:not(.offer-co):not(.offer-total){display:grid;gap:2px}
+      #offerTable td:not(.offer-co):not(.offer-total)::before{content:attr(data-label);font-size:10px;font-weight:600;letter-spacing:.03em;color:var(--ink-4)}
+      #offerTable tr:active{transform:scale(.99)}
     #agenda .next b .next-cd{font-size:11px;margin-left:auto;opacity:.9}
     .next-actions{width:100%}
     .next-actions button{flex:1;min-height:40px !important;border-radius:12px !important;font-size:12.5px !important}
@@ -838,6 +858,68 @@
     .insight-acts .btn{min-height:40px;flex:1;justify-content:center}
     .stage-pick button{min-height:44px;flex:1 1 28%}
     #entryForm label[data-app][hidden],#entryForm #deleteApp[hidden]{display:none!important}
+  }
+
+  /* ================= v1.12.1 · 动效系统 ================= */
+  @keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes panelIn{from{opacity:0}to{opacity:1}}
+  @keyframes panelCardIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes composerIn{from{opacity:0}to{opacity:1}}
+  @keyframes sheetUp{from{opacity:.55;transform:translateY(30px)}to{opacity:1;transform:none}}
+  @keyframes popIn{from{opacity:0;transform:translateY(-4px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes rowIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  @keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes tlIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes markPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 45%,transparent)}55%{box-shadow:0 0 0 4px transparent}}
+  @keyframes tabPop{0%{transform:scale(.86)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+  @keyframes cardSwap{0%{opacity:.45;transform:translateY(4px) scale(.992)}100%{opacity:1;transform:none}}
+  #boardWrap:not([hidden]),#kanban:not([hidden]),#planCard:not([hidden]){animation:viewIn .24s cubic-bezier(.22,.8,.3,1) both}
+  .panel:not([hidden]){animation:panelIn .18s ease both}
+  .panel:not([hidden])>.panel-card{animation:panelCardIn .26s cubic-bezier(.22,.86,.3,1) both}
+  #composer:not([hidden]){animation:composerIn .18s ease both}
+  #composer:not([hidden]) #entryForm{animation:panelCardIn .26s cubic-bezier(.22,.86,.3,1) both}
+  .popover.show{animation:popIn .16s cubic-bezier(.22,.86,.3,1) both;transform-origin:top left}
+  .btn:active,.next-actions button:active,.meet-actions button:active,.insight-acts .btn:active,.share-btns .btn:active,.kb-card footer button:active,.stage-pick button:active,.seg button:active{transform:scale(.97)}
+  .btn,.next-actions button,.meet-actions button,.kb-card footer button,.stage-pick button,.seg button,.sw{transition:background .15s,color .15s,border-color .15s,transform .12s ease,box-shadow .15s}
+  .rail button,.tabbar .stat{transition:background .15s,color .15s,transform .12s ease}
+  .rail button:active{transform:scale(.985)}
+  .tabbar .stat.on svg{animation:tabPop .24s cubic-bezier(.3,1.4,.5,1) both}
+  .next-cd::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px;animation:pulseDot 2.4s ease-in-out infinite}
+  .kb-card:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(8,20,40,.10)}
+  .kb-card:active{transform:scale(.988)}
+  .kb-card.dragging{transform:rotate(1.2deg) scale(.98);box-shadow:0 14px 30px rgba(8,20,40,.20)}
+  .kb-col.over{background:color-mix(in srgb,var(--navy) 7%,var(--rail))}
+  #offerTable tbody tr{animation:rowIn .26s cubic-bezier(.22,.8,.3,1) both}
+  #offerTable tbody tr:nth-child(2){animation-delay:.035s}#offerTable tbody tr:nth-child(3){animation-delay:.07s}
+  #offerTable tbody tr:nth-child(4){animation-delay:.105s}#offerTable tbody tr:nth-child(5){animation-delay:.14s}
+  #offerTable tbody tr:nth-child(n+6){animation-delay:.17s}
+  .funnel-row .fbar i{transform-origin:left center;animation:barGrow .6s cubic-bezier(.22,.8,.3,1) both}
+  .funnel-grid .funnel-row:nth-child(2) .fbar i{animation-delay:.05s}
+  .funnel-grid .funnel-row:nth-child(3) .fbar i{animation-delay:.1s}
+  .funnel-grid .funnel-row:nth-child(4) .fbar i{animation-delay:.15s}
+  .funnel-grid .funnel-row:nth-child(n+5) .fbar i{animation-delay:.2s}
+  .funnel-row .fbar i+i{animation-delay:.12s}
+  .tl-list li{animation:tlIn .3s cubic-bezier(.22,.8,.3,1) both}
+  .tl-list li:nth-child(2){animation-delay:.05s}.tl-list li:nth-child(3){animation-delay:.1s}
+  .tl-list li:nth-child(4){animation-delay:.15s}.tl-list li:nth-child(5){animation-delay:.2s}
+  .tl-list li:nth-child(n+6){animation-delay:.24s}
+  .tl-list li::before{animation:markPop .3s cubic-bezier(.3,1.4,.5,1) both}
+  #shareCanvas.swap{animation:cardSwap .26s cubic-bezier(.22,.8,.3,1) both}
+  .theme-fade body,.theme-fade .rail,.theme-fade .card,.theme-fade .panel-card,.theme-fade .kb-card,.theme-fade .kb-col,.theme-fade .drawer,.theme-fade .popover,.theme-fade #entryForm,.theme-fade #filters,.theme-fade .tabbar,.theme-fade .empty{transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
+  html[data-motion=soft] .brand svg *{animation:none!important}
+  html[data-motion=soft] .next-cd::before{animation:none}
+  html[data-motion=soft] #boardWrap:not([hidden]),html[data-motion=soft] #kanban:not([hidden]),html[data-motion=soft] #planCard:not([hidden]),html[data-motion=soft] .kb-card:hover{animation:none;transform:none}
+  html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  @media(max-width:820px){
+    .panel:not([hidden])>.panel-card,#composer:not([hidden]) #entryForm{animation:sheetUp .28s cubic-bezier(.22,.9,.28,1) both}
+    .popover.show{animation:sheetUp .22s cubic-bezier(.22,.9,.28,1) both}
+    .kb-card:hover{transform:none;box-shadow:var(--shadow-sm)}
+    .kb-card:active{transform:scale(.985)}
+    .btn:active,.next-actions button:active,.meet-actions button:active,.share-btns .btn:active{transform:scale(.975)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
   }
 </style>
 </head>
@@ -1106,6 +1188,12 @@
           <button data-v="compact">紧凑</button><button data-v="normal">标准</button><button data-v="relaxed">宽松</button>
         </div>
       </div>
+      <div class="set-row"><span>动效</span>
+        <div class="seg" id="segMotion" role="group" aria-label="动效">
+          <button data-v="full">标准</button><button data-v="soft">轻柔</button><button data-v="off">关闭</button>
+        </div>
+      </div>
+      <div class="hint">标准包含面板入场与进度动画；轻柔关闭持续的装饰动画；关闭后所有过渡立即完成。</div>
       <div class="set-row"><span>公司底色</span>
         <div class="seg" id="segCompany" role="group" aria-label="公司底色">
           <button data-v="off">关闭</button><button data-v="soft">柔和</button><button data-v="bold">鲜明</button>
@@ -1144,7 +1232,7 @@
     <div class="set-group">
       <div class="set-label">关于</div>
       <div class="hint">菜鱼面试小助手 · macOS / iOS / Android<br>数据保存在本机，不联网、不上传。</div>
-      <div class="ver" id="verLine">v1.6.0 · 本地离线运行</div>
+      <div class="ver" id="verLine">v1.12.1 · 本地离线运行</div>
     </div>
   </div>
 </aside>
@@ -1155,7 +1243,7 @@
    ========================================================= */
 const DEMO = {
   meta:{ asOf:"11月13日", source:"面试记录.csv", savedAt:"" },
-  settings:{ theme:"dark", density:"normal", showArrows:true, showDayTag:true, toneByStatus:true },
+  settings:{ theme:"dark", density:"normal", showArrows:true, showDayTag:true, toneByStatus:true, motion:"full" },
   groups:{},
   rows:[
     {d:"2026-11-03",t:"21:00-22:00",co:"橙果科技",dept:"电商中台",deptHot:true,biz:"c++/java\n广告引擎",rn:"1",sep:"·",stage:"部门老大",algo:"手写哈希表",algoKind:"q",content:"brpc",status:"一面过",note:"代码可以、表达欠缺",strike:true,tone:"auto"},
@@ -1476,7 +1564,7 @@ function normalize(s){
     });
     s.meta.styleV = 2;
   }
-  s.settings = Object.assign({theme:"dark", density:"normal", layout:"overview", companyBg:"soft", showArrows:true, showDayTag:true, toneByStatus:true, nextNotify:true}, s.settings||{});
+  s.settings = Object.assign({theme:"dark", density:"normal", layout:"overview", companyBg:"soft", showArrows:true, showDayTag:true, toneByStatus:true, nextNotify:true, motion:"full"}, s.settings||{});
   s.groups = s.groups || {};
   s.rows = (s.rows||[]).map(interviewRow);
   s.plan = (s.plan||[]).map(r=>Object.assign({reg:"",due:"—",co:"",dept:"",type:"笔试",expect:"—",done:false,id:uid()}, r));
@@ -1542,9 +1630,19 @@ function paintTopActions(){
   const setBtn = document.getElementById("btnSettingsM");
   if (setBtn && !setBtn.querySelector("svg")) setBtn.innerHTML = icon("settings");
 }
+function motionOK(){
+  try { return !state || !state.settings || state.settings.motion !== "off"; } catch (error){ return true; }
+}
 function applyTheme(){
   const dark = isDark();
   const root = document.documentElement;
+  const nextTheme = dark ? "dark" : "light";
+  if (root.dataset.theme && root.dataset.theme !== nextTheme && root.dataset.motion !== "off"){
+    root.classList.add("theme-fade");
+    clearTimeout(window.__themeFade);
+    window.__themeFade = setTimeout(()=>root.classList.remove("theme-fade"), 300);
+  }
+  root.dataset.motion = (state && state.settings && state.settings.motion) || "full";
   if (root.dataset.preference !== state.settings.theme){
     root.dataset.preference = state.settings.theme;
     window.webkit?.messageHandlers?.appearance?.postMessage(state.settings.theme);
@@ -1569,7 +1667,7 @@ function applyTheme(){
 function esc(s){
   return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
-const APP_VER = "1.12.0";
+const APP_VER = "1.12.1";
 function searchWords(query){
   const text = query.trim().toLowerCase();
   return text ? (window.innerWidth<=820 ? text.split(/\s+/) : [text]) : [];
@@ -2909,11 +3007,11 @@ function openOfferPanel(){
   document.getElementById("offerBody").innerHTML = list.length ? `
     <table id="offerTable"><thead><tr><th>公司 / 岗位</th><th>总包</th><th>月 Base</th><th>奖金</th><th>股票</th><th>城市</th><th>意向</th></tr></thead>
     <tbody>${list.slice().sort((a,b)=>parseMoney(b.salary)-parseMoney(a.salary)).map(app=>`<tr data-id="${app.id}">
-      <td><b>${esc(app.co)}</b><br><small>${esc(app.position||app.dept||"—")}</small></td>
-      <td class="${best && parseMoney(app.salary)===best ? "best" : ""}">${esc(moneyText(app.salary))}${best && parseMoney(app.salary)===best ? " · 最高" : ""}</td>
-      <td>${esc(app.base)||"—"}</td><td>${esc(app.bonus)?esc(app.bonus)+" 万":"—"}</td><td>${esc(app.stock)?esc(app.stock)+" 万":"—"}</td>
-      <td>${esc(app.city)||"—"}</td><td>${app.intent ? "★".repeat(Math.min(5,app.intent)) : "—"}</td></tr>`).join("")}</tbody></table>
-    <p class="hint">点击任意一行可编辑薪资与意向；总包按「万 / 年」比较，最高的一项标绿。</p>` :
+      <td class="offer-co" data-label="公司 / 岗位"><b>${esc(app.co)}</b><small>${esc(app.position||app.dept||"—")}</small></td>
+      <td class="offer-total${best && parseMoney(app.salary)===best ? " best" : ""}" data-label="总包">${esc(moneyText(app.salary))}${best && parseMoney(app.salary)===best ? " · 最高" : ""}</td>
+      <td data-label="月 Base">${esc(app.base)||"—"}</td><td data-label="奖金">${esc(app.bonus)?esc(app.bonus)+" 万":"—"}</td><td data-label="股票">${esc(app.stock)?esc(app.stock)+" 万":"—"}</td>
+      <td data-label="城市">${esc(app.city)||"—"}</td><td data-label="意向">${app.intent ? "★".repeat(Math.min(5,app.intent)) : "—"}</td></tr>`).join("")}</tbody></table>
+    <p class="hint">点击任意一项可编辑薪资与意向；总包按「万 / 年」比较，最高的一项标绿。</p>` :
     `<div class="empty"><b>还没有 Offer 数据</b><p class="empty-tip">把看板卡片移到「Offer」，或先填写总包、Base、股票，就能在这里并排比较。</p><button class="btn" id="offerAdd" type="button">添加一个 Offer</button></div>`;
   const panel = document.getElementById("panelOffer");
   panel.hidden = false;
@@ -2943,7 +3041,7 @@ function openFunnelPanel(){
   const block = (title, groups, note)=>`<h3 class="funnel-title">${title}</h3>
     <div class="funnel-grid">${groups.map(group=>{
       const iw = pct(group.interview, group.total), ow = pct(group.offer, group.total);
-      return `<div class="funnel-row"><span>${esc(group.name)}</span><div><div class="fbar"><i style="width:${iw}%;background:var(--blue)"></i><i style="width:${ow}%;background:var(--green)"></i></div></div><b>${group.total} 投 · ${group.interview} 面 · ${group.offer} Offer</b><small>面邀率 ${iw}% · Offer 率 ${ow}%（蓝色=有面试，绿色=Offer）</small></div>`;
+      return `<div class="funnel-row"><span>${esc(group.name)}</span><div><div class="fbar"><i style="width:${iw}%;background:var(--blue)"></i><i style="width:${ow}%;background:var(--green);position:absolute;inset:0 auto 0 0"></i></div></div><b>${group.total} 投 · ${group.interview} 面 · ${group.offer} Offer</b><small>面邀率 ${iw}% · Offer 率 ${ow}%（蓝色=有面试，绿色=Offer）</small></div>`;
     }).join("")}</div>${note ? `<p class="hint">${note}</p>` : ""}`;
   const withInterview = applied.filter(app=>app.stage==="interview" || app.stage==="offer" || rowsOfApp(app).length).length;
   const offerCount = applied.filter(app=>app.stage==="offer").length;
@@ -2963,7 +3061,7 @@ function openTimeline(co, appId){
   document.getElementById("timelineTitle").textContent = `公司进度时间轴 · ${company || "未命名"}`;
   let html = "";
   for (const app of shown){
-    const linked = rowsOfApp(app);
+    const linked = sorted(rowsOfApp(app));
     const applied = app.appliedAt || (linked[0] ? linked[0].d : "");
     const applyMeta = [app.channel && `渠道 ${app.channel}`, app.resume && `简历 ${app.resume}`, app.city].filter(Boolean).join(" · ");
     const offerBits = [app.salary && `总包 ${moneyText(app.salary)}`, app.base && `Base ${app.base}`, app.bonus && `奖金 ${app.bonus} 万`, app.stock && `股票 ${app.stock} 万`, app.city, app.intent && `意向 ${"★".repeat(Math.min(5,app.intent))}`].filter(Boolean).join(" · ");
@@ -2976,7 +3074,7 @@ function openTimeline(co, appId){
           const kind = classify(row);
           const body = [row.content && row.content!=="—" ? row.content : "", row.note ? `反馈：${row.note}` : "", row.strength ? `亮点：${row.strength}` : "", row.gap ? `卡点：${row.gap}` : "", row.improve ? `改进：${row.improve}` : ""].filter(Boolean).join("\n");
           return `<li><div class="tl-date">${esc(dateParts(row.d).label)} ${esc(dateParts(row.d).wd)}${row.t ? " · " + esc(row.t) : ""}</div>
-            <div class="tl-title">${esc(rawValue(row,"round")) || "面试"}<span class="st" style="color:${statusColor(kind)}">${esc(row.status||"—")}</span><button type="button" class="edit" data-tl-edit="${row.id}">编辑</button></div>
+            <div class="tl-title">${esc(roundText(row)) || "面试"}<span class="st" style="color:${statusColor(kind)}">${esc(row.status||"—")}</span><button type="button" class="edit" data-tl-edit="${row.id}">编辑</button></div>
             ${body ? `<div class="tl-body">${fmt(body)}</div>` : ""}</li>`;
         }).join("")}
         ${app.stage==="offer" ? `<li class="offer"><div class="tl-date">Offer</div><div class="tl-title">收到 Offer</div><div class="tl-offer">${offerBits ? esc(offerBits) : "还没有填写 Offer 详情"}</div></li>` : ""}
@@ -3017,12 +3115,21 @@ function openSharePanel(mode="stats"){
   companySelect.value = shareState.company;
   syncShareUI();
   drawShareCard();
+  pulseShareCard();
   document.getElementById("panelShare").hidden = false;
 }
 function syncShareUI(){
   shareState.mode = document.getElementById("shareMode").value;
   document.getElementById("shareCompanyWrap").hidden = shareState.mode !== "timeline";
   document.getElementById("shareMask").checked = !!shareState.mask;
+}
+function pulseShareCard(){
+  if (!motionOK()) return;
+  const canvas = document.getElementById("shareCanvas");
+  if (!canvas) return;
+  canvas.classList.remove("swap");
+  void canvas.offsetWidth;
+  canvas.classList.add("swap");
 }
 function drawShareStats(ctx,W,H,pad,nameOf){
   const rows = sorted(state.rows);
@@ -3358,9 +3465,9 @@ document.getElementById("timelineBody")?.addEventListener("click", event=>{
   const add = event.target.closest("[data-tl-add]");
   if (add){ const app = (state.apps||[]).find(a=>a.id===add.dataset.tlAdd); document.getElementById("panelTimeline").hidden = true; openEntry(app ? {co:app.co, dept:app.dept, position:app.position, biz:app.position} : null); }
 });
-document.getElementById("shareMode")?.addEventListener("change", ()=>{ syncShareUI(); drawShareCard(); });
-document.getElementById("shareCompany")?.addEventListener("change", event=>{ shareState.company = event.target.value; drawShareCard(); });
-document.getElementById("shareMask")?.addEventListener("change", event=>{ shareState.mask = event.target.checked; drawShareCard(); });
+document.getElementById("shareMode")?.addEventListener("change", ()=>{ syncShareUI(); drawShareCard(); pulseShareCard(); });
+document.getElementById("shareCompany")?.addEventListener("change", event=>{ shareState.company = event.target.value; drawShareCard(); pulseShareCard(); });
+document.getElementById("shareMask")?.addEventListener("change", event=>{ shareState.mask = event.target.checked; drawShareCard(); pulseShareCard(); });
 document.getElementById("sharePng")?.addEventListener("click", exportShareImage);
 document.getElementById("sharePdf")?.addEventListener("click", exportSharePDF);
 document.getElementById("btnShare")?.addEventListener("click", ()=>openSharePanel("stats"));
@@ -3748,7 +3855,7 @@ document.getElementById("btnTheme").addEventListener("click", ()=>{
   state.settings.theme = isDark() ? "light" : "dark";
   render();
 });
-const segments = {segTheme:"theme",segDensity:"density",segCompany:"companyBg",segLayout:"layout"};
+const segments = {segTheme:"theme",segDensity:"density",segMotion:"motion",segCompany:"companyBg",segLayout:"layout"};
 for (const [id,key] of Object.entries(segments)){
   document.getElementById(id).addEventListener("click",event=>{
     const button = event.target.closest("button");

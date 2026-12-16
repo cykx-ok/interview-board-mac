@@ -28,11 +28,11 @@ macOS 13+ · Apple 芯片（M1 及以后）；Android 7.0+；iOS 15+。
 
 | 平台 | 下载 | 系统要求 |
 | --- | --- | --- |
-| macOS | [1.12.0 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/CaiyuInterview-1.12.0.dmg) | macOS 13+ · Apple 芯片（M1 及以后） |
-| Android | [1.12.0 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/CaiyuInterview-1.12.0-Android-preview.apk) | Android 7.0+ |
-| iOS | [1.12.0 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/CaiyuInterview-1.12.0-unsigned.ipa) | iOS 15+，需自行签名 |
+| macOS | [1.12.1 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1.dmg) | macOS 13+ · Apple 芯片（M1 及以后） |
+| Android | [1.12.1 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1-Android-preview.apk) | Android 7.0+ |
+| iOS | [1.12.1 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1-unsigned.ipa) | iOS 15+，需自行签名 |
 
-[下载 1.12.0 三端安装包](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.0) · [查看 1.12.0 发布说明](发布说明-1.12.0.md) · [查看 1.11.0 升级](发布说明-1.11.0.md)
+[下载 1.12.1 三端安装包](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.1) · [查看 1.12.1 发布说明](发布说明-1.12.1.md) · [查看 1.12.0 版本](发布说明-1.12.0.md)
 
 **macOS**：打开 DMG，把应用拖到「应用程序」。安装包未经 Apple 公证，系统可能拦截首次打开。安装包只面向 Apple 芯片（M1 及以后），**当前不提供 Intel 版本**。
 
@@ -41,6 +41,20 @@ macOS 13+ · Apple 芯片（M1 及以后）；Android 7.0+；iOS 15+。
 **iOS**：仓库里的 IPA 是**未签名**包，不能直接双击安装，需要用自己的 Apple ID 重签一次（Sideloadly、AltStore、TrollStore 或 Xcode 免费账号都行）。也可以直接打开 `iOS/CaiyuInterview.xcodeproj`，改掉 Bundle Identifier，用 Xcode Run 到手机。
 
 ## 功能 / Features
+
+### 1.12.1 · 动效与体验打磨
+
+| 变化 | 说明 |
+| --- | --- |
+| **动效系统** | 面板 / 底部抽屉滑入、视图切换轻抬、下一场倒计时呼吸点、转化条生长、时间轴节点依次出现、分享卡片切换轻弹、主题渐变、按钮按压缩放；卡片悬停与拖拽倾斜 |
+| **动效三档** | 设置 → 外观 → 动效：标准 / 轻柔 / 关闭；系统「减弱动态效果」开启时自动关闭全部动效 |
+| **手机 Offer 对比改卡片** | 公司 / 岗位在左、总包在右，Base、奖金、股票、城市、意向分标签展示，390px 屏幕不再挤列叠字 |
+| **公司时间轴按时间正序** | 投递 → 笔试 → 第 1 轮 → 第 2 轮，从上往下读，轮次统一为「第 N 轮」 |
+| **渠道 / 简历转化条改为叠加** | 蓝条 = 面试率，绿条 = Offer 占比直接覆盖在蓝条上，不再把两个比例相加 |
+
+![手机 Offer 对比新卡片](screenshots/1.12/手机-Offer对比.png)
+
+[查看 1.12.1 发布说明](发布说明-1.12.1.md)
 
 ### 1.12.0 · 下一场不再靠记，投递进度一眼看清
 
@@ -130,7 +144,7 @@ macOS 13+ · Apple 芯片（M1 及以后）；Android 7.0+；iOS 15+。
 
 ## 界面截图 / Screenshots
 
-### 1.12.0 · 下一场、看板、Offer 对比与分享卡片
+### 1.12 · 下一场、看板、Offer 对比与分享卡片
 
 | 桌面首页（深色） | 桌面首页（白天） |
 | --- | --- |
@@ -285,6 +299,7 @@ macOS 和 Android 从 `源码/index.html` 取页面；iOS 项目随仓库同步�
 
 | 版本 | 主要变化 |
 | --- | --- |
+| 1.12.1 | 动效系统与三档动效设置（标准 / 轻柔 / 关闭）；手机 Offer 对比改卡片布局；时间轴改时间正序并显示「第 N 轮」；渠道转化条改叠加比例；新增 3 项回归测试 |
 | 1.12.0 | 下一场常驻倒计时（Mac 菜单栏 / Android 通知 / iOS 本地通知）、会议信息与一键入会、投递阶段看板、Offer 对比表、公司进度时间轴、渠道与简历版本转化、手机左滑操作、PNG / PDF 分享卡片 |
 | 1.8.0 | 移动端卡片看板、未来七天与快捷筛选、组合搜索、日程冲突提示、待办搜索与进度、三端统一版本及构建发布流程 |
 | 1.11.0 | 星海面试气泡品牌图标，统一 macOS、Android、iOS 视觉识别 |
@@ -315,11 +330,11 @@ macOS 13+ · Apple Silicon (M1 or later); Android 7.0+; iOS 15+.
 
 | Platform | Download | Requirements |
 | --- | --- | --- |
-| macOS | [`CaiyuInterview-1.12.0.dmg`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/CaiyuInterview-1.12.0.dmg) | macOS 13+ · Apple Silicon (M1 or later) |
-| Android | [`CaiyuInterview-1.12.0-Android-preview.apk`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/CaiyuInterview-1.12.0-Android-preview.apk) | Android 7.0+ |
-| iOS | [`CaiyuInterview-1.12.0-unsigned.ipa`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/CaiyuInterview-1.12.0-unsigned.ipa) | iOS 15+, self-sign required |
+| macOS | [`CaiyuInterview-1.12.1.dmg`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1.dmg) | macOS 13+ · Apple Silicon (M1 or later) |
+| Android | [`CaiyuInterview-1.12.1-Android-preview.apk`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1-Android-preview.apk) | Android 7.0+ |
+| iOS | [`CaiyuInterview-1.12.1-unsigned.ipa`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1-unsigned.ipa) | iOS 15+, self-sign required |
 
-[All three 1.12.0 builds](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.0) · [1.12.0 release notes](发布说明-1.12.0.md) · [1.11.0 upgrade notes](发布说明-1.11.0.md)
+[All three 1.12.1 builds](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.1) · [1.12.1 release notes](发布说明-1.12.1.md) · [1.12.0 release](发布说明-1.12.0.md)
 
 **macOS**: open the DMG and drag the app to Applications. The build is not notarized by Apple, so the first launch may be blocked. The installer targets Apple Silicon (M1 or later) only — **there is currently no Intel build**.
 
@@ -329,7 +344,18 @@ macOS 13+ · Apple Silicon (M1 or later); Android 7.0+; iOS 15+.
 
 ### Features
 
+**New in 1.12.1**
+
+- **Motion system.** Overlays and bottom sheets slide in, views lift on switch, the next-up dot breathes, conversion bars grow, timeline nodes appear in order, share cards pop when switching, themes cross-fade and buttons press in. Cards lift on hover and tilt while dragging.
+- **Three motion levels.** Settings → Appearance → Motion: Standard / Soft / Off; the OS "Reduce Motion" setting turns everything off automatically.
+- **Mobile Offer comparison as cards.** Company and role on the left, total on the right; Base, bonus, equity, city and priority each get their own label — no more squeezed columns at 390 px.
+- **Chronological company timeline.** Applied → online test → round 1 → round 2, top to bottom, with rounds labelled "Round N".
+- **Conversion bars overlay instead of add.** Blue is the interview rate, green is the offer share drawn on top of it.
+
+![Mobile Offer comparison cards](screenshots/1.12/手机-Offer对比.png)
+
 **New in 1.12.0**
+
 
 - **Always-on Next-up countdown.** Pinned home card with time remaining; live macOS menu-bar countdown that survives closing the window; ongoing Android notification with pre-start alert; iOS local notification. One switch to turn it off.
 - **Meeting details and one-tap join.** Store platform, meeting ID and link per interview; join or copy ID/link from the card, the Mac menu bar or an Android notification action.
@@ -403,6 +429,7 @@ Narrow screens drop the sidebar for a five-tab bottom bar (all / to-do / upcomin
 
 | Version | Main changes |
 | --- | --- |
+| 1.12.1 | Motion system with three levels (Standard / Soft / Off); mobile Offer comparison redesigned as cards; chronological timeline with "Round N"; conversion bars overlay proportions; 3 new regression tests |
 | 1.12.0 | Always-on Next-up countdown (Mac menu bar / Android notification / iOS local notification), meeting details with one-tap join, application stage board, Offer comparison table, company timeline, channel and résumé conversion, mobile swipe actions, PNG / PDF share cards |
 | 1.8.0 | Mobile card board, next-seven-days and quick filters, combined search, schedule conflict warnings, to-do search and progress, one version across all three platforms plus the build/release flow |
 | 1.11.0 | Deep-sea interview-bubble brand icon, one visual identity across macOS, Android and iOS |

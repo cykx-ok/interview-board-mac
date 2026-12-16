@@ -7,7 +7,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test --test-concurrency=1 regression.test.mjs mobile-next.test.mjs v112.test.mjs",
+    "test": "node --test --test-concurrency=1 regression.test.mjs mobile-next.test.mjs v112.test.mjs v1121.test.mjs",
     "test:mobile-next": "node --test mobile-next.test.mjs"
   },
   "devDependencies": {
