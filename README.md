@@ -28,11 +28,11 @@ macOS 13+ · Apple 芯片（M1 及以后）；Android 7.0+；iOS 15+。
 
 | 平台 | 下载 | 系统要求 |
 | --- | --- | --- |
-| macOS | [1.12.1 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1.dmg) | macOS 13+ · Apple 芯片（M1 及以后） |
-| Android | [1.12.1 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1-Android-preview.apk) | Android 7.0+ |
-| iOS | [1.12.1 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1-unsigned.ipa) | iOS 15+，需自行签名 |
+| macOS | [1.12.2 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2.dmg) | macOS 13+ · Apple 芯片（M1 及以后） |
+| Android | [1.12.2 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2-Android-preview.apk) | Android 7.0+ |
+| iOS | [1.12.2 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2-unsigned.ipa) | iOS 15+，需自行签名 |
 
-[下载 1.12.1 三端安装包](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.1) · [查看 1.12.1 发布说明](发布说明-1.12.1.md) · [查看 1.12.0 版本](发布说明-1.12.0.md)
+[下载 1.12.2 三端安装包](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.2) · [查看 1.12.2 发布说明](发布说明-1.12.2.md) · [查看 1.12.1 版本](发布说明-1.12.1.md)
 
 **macOS**：打开 DMG，把应用拖到「应用程序」。安装包未经 Apple 公证，系统可能拦截首次打开。安装包只面向 Apple 芯片（M1 及以后），**当前不提供 Intel 版本**。
 
@@ -41,6 +41,21 @@ macOS 13+ · Apple 芯片（M1 及以后）；Android 7.0+；iOS 15+。
 **iOS**：仓库里的 IPA 是**未签名**包，不能直接双击安装，需要用自己的 Apple ID 重签一次（Sideloadly、AltStore、TrollStore 或 Xcode 免费账号都行）。也可以直接打开 `iOS/CaiyuInterview.xcodeproj`，改掉 Bundle Identifier，用 Xcode Run 到手机。
 
 ## 功能 / Features
+
+### 1.12.2 · 收尾动效与看板手感
+
+| 变化 | 说明 |
+| --- | --- |
+| **弹层 / 表单退场** | Offer 对比、渠道转化、时间轴、分享卡片关闭时桌面淡出轻落，手机向下滑出；新建 / 编辑表单关闭也有退场，不再瞬间消失 |
+| **设置抽屉滑出** | 关闭设置时滑出动画完整可见，修掉了此前关闭瞬间隐藏的问题 |
+| **看板换列 FLIP** | 拖拽或点「移动」换阶段时，卡片从旧位置滑到新位置，目标列计数轻弹一下 |
+| **分段控件回弹** | 极简 / 总览 / 明细，以及主题、密度、动效、公司底色的选中项点击后回弹 |
+| **展开详情与筛选条** | 展开多轮详情、桌面出现筛选面板或活动筛选条时淡入 |
+| **动效三档继续生效** | 关闭动效时退场与看板位移动画立即完成，不产生 JS 动画；系统「减弱动态效果」同样生效 |
+
+![设置 · 动效三档](screenshots/1.12/桌面-设置抽屉.png)
+
+[查看 1.12.2 发布说明](发布说明-1.12.2.md)
 
 ### 1.12.1 · 动效与体验打磨
 
@@ -299,6 +314,7 @@ macOS 和 Android 从 `源码/index.html` 取页面；iOS 项目随仓库同步�
 
 | 版本 | 主要变化 |
 | --- | --- |
+| 1.12.2 | 弹层 / 表单关闭退场动画、设置抽屉滑出动画、看板换列 FLIP 与列计数弹跳、分段控件回弹、展开详情与筛选条淡入；新增 4 项回归测试 |
 | 1.12.1 | 动效系统与三档动效设置（标准 / 轻柔 / 关闭）；手机 Offer 对比改卡片布局；时间轴改时间正序并显示「第 N 轮」；渠道转化条改叠加比例；新增 3 项回归测试 |
 | 1.12.0 | 下一场常驻倒计时（Mac 菜单栏 / Android 通知 / iOS 本地通知）、会议信息与一键入会、投递阶段看板、Offer 对比表、公司进度时间轴、渠道与简历版本转化、手机左滑操作、PNG / PDF 分享卡片 |
 | 1.8.0 | 移动端卡片看板、未来七天与快捷筛选、组合搜索、日程冲突提示、待办搜索与进度、三端统一版本及构建发布流程 |
@@ -330,11 +346,11 @@ macOS 13+ · Apple Silicon (M1 or later); Android 7.0+; iOS 15+.
 
 | Platform | Download | Requirements |
 | --- | --- | --- |
-| macOS | [`CaiyuInterview-1.12.1.dmg`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1.dmg) | macOS 13+ · Apple Silicon (M1 or later) |
-| Android | [`CaiyuInterview-1.12.1-Android-preview.apk`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1-Android-preview.apk) | Android 7.0+ |
-| iOS | [`CaiyuInterview-1.12.1-unsigned.ipa`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1-unsigned.ipa) | iOS 15+, self-sign required |
+| macOS | [`CaiyuInterview-1.12.2.dmg`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2.dmg) | macOS 13+ · Apple Silicon (M1 or later) |
+| Android | [`CaiyuInterview-1.12.2-Android-preview.apk`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2-Android-preview.apk) | Android 7.0+ |
+| iOS | [`CaiyuInterview-1.12.2-unsigned.ipa`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2-unsigned.ipa) | iOS 15+, self-sign required |
 
-[All three 1.12.1 builds](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.1) · [1.12.1 release notes](发布说明-1.12.1.md) · [1.12.0 release](发布说明-1.12.0.md)
+[All three 1.12.2 builds](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.2) · [1.12.2 release notes](发布说明-1.12.2.md) · [1.12.1 release](发布说明-1.12.1.md)
 
 **macOS**: open the DMG and drag the app to Applications. The build is not notarized by Apple, so the first launch may be blocked. The installer targets Apple Silicon (M1 or later) only — **there is currently no Intel build**.
 
@@ -343,6 +359,14 @@ macOS 13+ · Apple Silicon (M1 or later); Android 7.0+; iOS 15+.
 **iOS**: the IPA in this repo is **unsigned** — there is no paid developer certificate behind this project. Re-sign it with your own Apple ID (Sideloadly, AltStore, TrollStore or a free Xcode account), or open `iOS/CaiyuInterview.xcodeproj`, change the bundle identifier and run it from Xcode.
 
 ### Features
+
+**New in 1.12.2**
+
+- **Overlay and form exits.** Offer comparison, conversion, timeline, share cards and entry forms fade or slide out on close instead of vanishing; the settings drawer also keeps its slide-out visible.
+- **Board card FLIP.** Moving a card to another stage — drag or Move — glides it from the old slot to the new one and bumps the target column count.
+- **Segmented control pop.** Minimal / Overview / Detail plus theme, density, motion and company-tint segments pop on selection.
+- **Expanded details and filter bars.** Multi-round detail blocks fade in on desktop; the filter panel and active-filter summary fade in.
+- **Motion Off still instant.** Exits and board moves complete immediately with no JS animation when motion is Off or the OS asks for reduced motion.
 
 **New in 1.12.1**
 
@@ -429,6 +453,7 @@ Narrow screens drop the sidebar for a five-tab bottom bar (all / to-do / upcomin
 
 | Version | Main changes |
 | --- | --- |
+| 1.12.2 | Overlay/form exit animations, settings drawer slide-out, board-card FLIP with column-count bump, segmented control pop, expanded details/filter bar fade-in; 4 new regression tests |
 | 1.12.1 | Motion system with three levels (Standard / Soft / Off); mobile Offer comparison redesigned as cards; chronological timeline with "Round N"; conversion bars overlay proportions; 3 new regression tests |
 | 1.12.0 | Always-on Next-up countdown (Mac menu bar / Android notification / iOS local notification), meeting details with one-tap join, application stage board, Offer comparison table, company timeline, channel and résumé conversion, mobile swipe actions, PNG / PDF share cards |
 | 1.8.0 | Mobile card board, next-seven-days and quick filters, combined search, schedule conflict warnings, to-do search and progress, one version across all three platforms plus the build/release flow |
