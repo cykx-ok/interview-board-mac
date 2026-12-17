@@ -87,7 +87,7 @@ macOS 13+ · Apple 芯片（M1 及以后）；Android 7.0+；iOS 15+。
 
 | 能力 | 说明 |
 | --- | --- |
-| **「下一场」常驻倒计时** | 首页顶部常驻最近一场与倒计时；Mac 菜单栏实时倒计时，关窗不退出；Android 常驻倒计时通知；iOS 本地通知预约。设置可一键关闭 |
+| **「下一场」常驻倒计时** | 首页顶部常驻最近一场与倒计时；开启「设置 → 提醒 → 下一场常驻倒计时」（默认关闭）后，Mac 才显示菜单栏时钟并驻留菜单栏，Android 才显示常驻倒计时通知，iOS 才预约本地通知 |
 | **会议信息与一键入会** | 记录会议平台、会议号、会议链接，到点一键入会或复制会议号 / 链接；Mac 菜单栏与 Android 通知动作同样可用 |
 | **投递阶段看板** | 意愿 → 已投递 → 面试中 → Offer → 已结束；卡片可增改、拖动或点「移动」换列，手机首次打开自动定位「面试中」 |
 | **Offer 对比表** | 并排比较 Base、奖金、股票、意向星级，自动计算年包并高亮最高项 |
@@ -400,7 +400,7 @@ macOS 13+ · Apple Silicon (M1 or later); Android 7.0+; iOS 15+.
 **New in 1.12.0**
 
 
-- **Always-on Next-up countdown.** Pinned home card with time remaining; live macOS menu-bar countdown that survives closing the window; ongoing Android notification with pre-start alert; iOS local notification. One switch to turn it off.
+- **Always-on Next-up countdown.** Pinned home card with time remaining. Turning on Settings → Reminders → "Next-up countdown" (off by default) adds the live macOS menu-bar countdown that survives closing the window, the ongoing Android notification with pre-start alert, and the iOS local notification.
 - **Meeting details and one-tap join.** Store platform, meeting ID and link per interview; join or copy ID/link from the card, the Mac menu bar or an Android notification action.
 - **Application stage board.** Wishlist → Applied → Interviewing → Offer → Closed; add, edit, drag or Move cards with auto-save; mobile auto-focuses Interviewing.
 - **Offer comparison.** Base, bonus, equity and priority stars side by side, with computed totals and the top package highlighted.
