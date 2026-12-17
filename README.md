@@ -28,11 +28,11 @@ macOS 13+ · Apple 芯片（M1 及以后）；Android 7.0+；iOS 15+。
 
 | 平台 | 下载 | 系统要求 |
 | --- | --- | --- |
-| macOS | [1.12.2 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2.dmg) | macOS 13+ · Apple 芯片（M1 及以后） |
-| Android | [1.12.2 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2-Android-preview.apk) | Android 7.0+ |
-| iOS | [1.12.2 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2-unsigned.ipa) | iOS 15+，需自行签名 |
+| macOS | [1.12.3 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.3/CaiyuInterview-1.12.3.dmg) | macOS 13+ · Apple 芯片（M1 及以后） |
+| Android | [1.12.3 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.3/CaiyuInterview-1.12.3-Android-preview.apk) | Android 7.0+ |
+| iOS | [1.12.3 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.3/CaiyuInterview-1.12.3-unsigned.ipa) | iOS 15+，需自行签名 |
 
-[下载 1.12.2 三端安装包](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.2) · [查看 1.12.2 发布说明](发布说明-1.12.2.md) · [查看 1.12.1 版本](发布说明-1.12.1.md)
+[下载 1.12.3 三端安装包](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.3) · [查看 1.12.3 发布说明](发布说明-1.12.3.md) · [查看 1.12.2 版本](发布说明-1.12.2.md)
 
 **macOS**：打开 DMG，把应用拖到「应用程序」。安装包未经 Apple 公证，系统可能拦截首次打开。安装包只面向 Apple 芯片（M1 及以后），**当前不提供 Intel 版本**。
 
@@ -41,6 +41,18 @@ macOS 13+ · Apple 芯片（M1 及以后）；Android 7.0+；iOS 15+。
 **iOS**：仓库里的 IPA 是**未签名**包，不能直接双击安装，需要用自己的 Apple ID 重签一次（Sideloadly、AltStore、TrollStore 或 Xcode 免费账号都行）。也可以直接打开 `iOS/CaiyuInterview.xcodeproj`，改掉 Bundle Identifier，用 Xcode Run 到手机。
 
 ## 功能 / Features
+
+### 1.12.3 · 默认安静：菜单栏图标按需开启
+
+| 变化 | 说明 |
+| --- | --- |
+| **下一场提醒默认关闭** | 安装后不再默认往 Mac 菜单栏放图标，也不会主动发 Android 常驻通知或预约 iOS 本地通知；「设置 → 提醒 → 下一场常驻倒计时」默认关闭 |
+| **Mac 菜单栏图标按需创建** | 打开「下一场常驻倒计时」后才创建菜单栏图标并显示下一场倒计时；关闭开关立即移除图标 |
+| **关闭图标后关窗即退出** | 未开启菜单栏图标时，关闭主窗口会直接退出应用，不会再留下没有入口的后台进程；开启图标时仍驻留菜单栏 |
+
+![桌面设置抽屉](screenshots/1.12/桌面-设置抽屉.png)
+
+[查看 1.12.3 发布说明](发布说明-1.12.3.md)
 
 ### 1.12.2 · 收尾动效与看板手感
 
@@ -314,6 +326,7 @@ macOS 和 Android 从 `源码/index.html` 取页面；iOS 项目随仓库同步�
 
 | 版本 | 主要变化 |
 | --- | --- |
+| 1.12.3 | 「下一场常驻倒计时」默认关闭；Mac 菜单栏图标按需创建，关闭后立刻移除；关闭图标时关窗即退出；Android 常驻通知与 iOS 本地通知同样默认不启用 |
 | 1.12.2 | 弹层 / 表单关闭退场动画、设置抽屉滑出动画、看板换列 FLIP 与列计数弹跳、分段控件回弹、展开详情与筛选条淡入；新增 4 项回归测试 |
 | 1.12.1 | 动效系统与三档动效设置（标准 / 轻柔 / 关闭）；手机 Offer 对比改卡片布局；时间轴改时间正序并显示「第 N 轮」；渠道转化条改叠加比例；新增 3 项回归测试 |
 | 1.12.0 | 下一场常驻倒计时（Mac 菜单栏 / Android 通知 / iOS 本地通知）、会议信息与一键入会、投递阶段看板、Offer 对比表、公司进度时间轴、渠道与简历版本转化、手机左滑操作、PNG / PDF 分享卡片 |
@@ -346,11 +359,11 @@ macOS 13+ · Apple Silicon (M1 or later); Android 7.0+; iOS 15+.
 
 | Platform | Download | Requirements |
 | --- | --- | --- |
-| macOS | [`CaiyuInterview-1.12.2.dmg`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2.dmg) | macOS 13+ · Apple Silicon (M1 or later) |
-| Android | [`CaiyuInterview-1.12.2-Android-preview.apk`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2-Android-preview.apk) | Android 7.0+ |
-| iOS | [`CaiyuInterview-1.12.2-unsigned.ipa`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2-unsigned.ipa) | iOS 15+, self-sign required |
+| macOS | [`CaiyuInterview-1.12.3.dmg`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.3/CaiyuInterview-1.12.3.dmg) | macOS 13+ · Apple Silicon (M1 or later) |
+| Android | [`CaiyuInterview-1.12.3-Android-preview.apk`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.3/CaiyuInterview-1.12.3-Android-preview.apk) | Android 7.0+ |
+| iOS | [`CaiyuInterview-1.12.3-unsigned.ipa`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.3/CaiyuInterview-1.12.3-unsigned.ipa) | iOS 15+, self-sign required |
 
-[All three 1.12.2 builds](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.2) · [1.12.2 release notes](发布说明-1.12.2.md) · [1.12.1 release](发布说明-1.12.1.md)
+[All three 1.12.3 builds](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.3) · [1.12.3 release notes](发布说明-1.12.3.md) · [1.12.2 release](发布说明-1.12.2.md)
 
 **macOS**: open the DMG and drag the app to Applications. The build is not notarized by Apple, so the first launch may be blocked. The installer targets Apple Silicon (M1 or later) only — **there is currently no Intel build**.
 
@@ -359,6 +372,12 @@ macOS 13+ · Apple Silicon (M1 or later); Android 7.0+; iOS 15+.
 **iOS**: the IPA in this repo is **unsigned** — there is no paid developer certificate behind this project. Re-sign it with your own Apple ID (Sideloadly, AltStore, TrollStore or a free Xcode account), or open `iOS/CaiyuInterview.xcodeproj`, change the bundle identifier and run it from Xcode.
 
 ### Features
+
+**New in 1.12.3**
+
+- **Next-up reminders are off by default.** A fresh install no longer places a menu-bar icon on macOS, does not post an ongoing Android notification, and does not schedule an iOS local notification. Settings → Reminders → "Next-up countdown" starts off.
+- **The Mac menu-bar icon is created on demand.** Enabling the switch creates the menu-bar icon and countdown; turning it off removes the icon immediately.
+- **Closing the window quits when the icon is off.** With no menu-bar icon, closing the main window terminates the app instead of leaving a hidden background process; with the icon enabled it stays in the menu bar.
 
 **New in 1.12.2**
 

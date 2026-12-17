@@ -51,17 +51,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithRe
     }
 
     // MARK: - 菜单栏「下一场」
-    func setupStatusItem() {
-        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        if let button = statusItem.button {
-            if #available(macOS 11.0, *), let img = NSImage(systemSymbolName: "clock.badge.checkmark", accessibilityDescription: "下一场") {
-                img.isTemplate = true
-                button.image = img
-                button.imagePosition = .imageLeading
-            }
-            button.title = ""
-            button.toolTip = "菜鱼面试小助手"
-        }
+    func prepareNextState() {
+        // 默认不创建菜单栏图标；开启「下一场常驻倒计时」后由网页通知原生外壳再创建
         if let data = try? Data(contentsOf: nextFile),
            let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
             nextInfo = obj
@@ -70,11 +61,36 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithRe
                 try? FileManager.default.removeItem(at: nextFile)
             }
         }
+    }
+
+    func ensureStatusItem() {
+        if statusItem == nil {
+            let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+            if let button = item.button {
+                if #available(macOS 11.0, *), let img = NSImage(systemSymbolName: "clock.badge.checkmark", accessibilityDescription: "下一场") {
+                    img.isTemplate = true
+                    button.image = img
+                    button.imagePosition = .imageLeading
+                }
+                button.title = ""
+                button.toolTip = "菜鱼面试小助手"
+            }
+            statusItem = item
+            let timer = Timer(timeInterval: 1.0, repeats: true) { [weak self] _ in self?.refreshStatusTitle() }
+            RunLoop.main.add(timer, forMode: .common)
+            nextTimer = timer
+        }
         refreshStatusTitle()
         rebuildStatusMenu()
-        let timer = Timer(timeInterval: 1.0, repeats: true) { [weak self] _ in self?.refreshStatusTitle() }
-        RunLoop.main.add(timer, forMode: .common)
-        nextTimer = timer
+    }
+
+    func removeStatusItem() {
+        nextTimer?.invalidate()
+        nextTimer = nil
+        if let item = statusItem {
+            NSStatusBar.system.removeStatusItem(item)
+            statusItem = nil
+        }
     }
 
     func handleNext(_ body: Any) {
@@ -84,13 +100,20 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithRe
             dict = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
         }
         guard let payload = dict else { return }
+        let isEnabled = (payload["enabled"] as? Bool) ?? (((payload["when"] as? NSNumber)?.doubleValue ?? 0) > 0)
+        if !isEnabled {
+            nextInfo = [:]
+            try? FileManager.default.removeItem(at: nextFile)
+            removeStatusItem()
+            return
+        }
         nextInfo = payload
         if let when = (payload["when"] as? NSNumber)?.doubleValue, when > 0 {
             if let data = try? JSONSerialization.data(withJSONObject: payload) { try? data.write(to: nextFile, options: .atomic) }
         } else {
-            nextInfo = [:]
             try? FileManager.default.removeItem(at: nextFile)
         }
+        ensureStatusItem()
         refreshStatusTitle()
         rebuildStatusMenu()
     }
@@ -131,6 +154,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithRe
     }
 
     func rebuildStatusMenu() {
+        guard let item = statusItem else { return }
         let menu = NSMenu()
         if whenSeconds() != nil {
             let title = (nextInfo["title"] as? String) ?? "下一场"
@@ -161,7 +185,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithRe
         menu.addItem(.separator())
         let quit = NSMenuItem(title: "退出 \(appName)", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.addItem(quit)
-        statusItem.menu = menu
+        item.menu = menu
     }
 
     @objc func openNextUrl() {
@@ -182,7 +206,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithRe
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         buildMenu()
-        setupStatusItem()
+        prepareNextState()
         let cfg = WKWebViewConfiguration()
         let controller = cfg.userContentController
         controller.addScriptMessageHandler(self, contentWorld: .page, name: "store")
@@ -224,7 +248,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithRe
         NSApp.activate(ignoringOtherApps: true)
     }
 
-    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { statusItem == nil }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         if !flag { window.makeKeyAndOrderFront(nil) }

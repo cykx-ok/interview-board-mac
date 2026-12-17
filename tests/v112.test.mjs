@@ -16,8 +16,32 @@ const meetingFixture = () => {
   return base;
 };
 
-test('下一场倒计时与提醒开关会同步到原生外壳', async () => {
+test('下一场提醒默认关闭，不向原生外壳发送倒计时', async () => {
   await withBoard({ viewport: { width: 1280, height: 860 }, touch: false, seed: fixture(), init: () => {
+    window.__next = [];
+    window.caiyu = { setNext(json) { window.__next.push(JSON.parse(json)); } };
+  } }, async page => {
+    const first = await page.evaluate(() => window.__next[window.__next.length - 1]);
+    assert.equal(first.when, 0, '默认关闭时不应发送倒计时时间');
+    assert.equal(first.enabled, false, '默认关闭时应明确通知原生外壳隐藏菜单栏图标');
+    assert.equal(await page.evaluate(() => state.settings.nextNotify), false);
+    await page.locator('#btnSettings').click();
+    await page.locator('#drawer.show').waitFor();
+    const toggle = page.locator('#swNext');
+    assert.equal(await toggle.getAttribute('aria-checked'), 'false', '下一场常驻倒计时默认关闭');
+    await toggle.click();
+    const on = await page.evaluate(() => window.__next[window.__next.length - 1]);
+    assert.equal(on.enabled, true);
+    assert.ok(on.when > 0, '打开后应发送下一场时间');
+    await toggle.click();
+    const off = await page.evaluate(() => window.__next[window.__next.length - 1]);
+    assert.equal(off.when, 0);
+    assert.equal(off.enabled, false);
+  });
+});
+
+test('下一场倒计时与提醒开关会同步到原生外壳', async () => {
+  await withBoard({ viewport: { width: 1280, height: 860 }, touch: false, seed: fixture({ nextNotify: true }), init: () => {
     window.__next = [];
     window.caiyu = { setNext(json) { window.__next.push(JSON.parse(json)); } };
     window.webkit = { messageHandlers: { next: { postMessage(p) { window.__next.push(p); } } } };
@@ -34,6 +58,7 @@ test('下一场倒计时与提醒开关会同步到原生外壳', async () => {
     if ((await toggle.getAttribute('aria-checked')) === 'true') await toggle.click();
     const off = await page.evaluate(() => window.__next[window.__next.length - 1]);
     assert.equal(off.when, 0, '关闭提醒后应通知原生清除倒计时');
+    assert.equal(off.enabled, false, '关闭提醒后应隐藏 Mac 菜单栏图标');
   });
 });
 

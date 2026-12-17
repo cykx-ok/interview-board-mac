@@ -907,7 +907,8 @@
   .tl-list li::before{animation:markPop .3s cubic-bezier(.3,1.4,.5,1) both}
   #shareCanvas.swap{animation:cardSwap .26s cubic-bezier(.22,.8,.3,1) both}
   .theme-fade body,.theme-fade .rail,.theme-fade .card,.theme-fade .panel-card,.theme-fade .kb-card,.theme-fade .kb-col,.theme-fade .drawer,.theme-fade .popover,.theme-fade #entryForm,.theme-fade #filters,.theme-fade .tabbar,.theme-fade .empty{transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
-  /* ================= v1.12.2 · 收尾动效与看板手感 ================= */
+  /* v1.12.3：下一场常驻倒计时默认关闭，Mac 菜单栏图标仅在开启后创建 */
+/* ================= v1.12.2 · 收尾动效与看板手感 ================= */
   @keyframes panelOut{from{opacity:1}to{opacity:0}}
   @keyframes panelCardOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(8px) scale(.985)}}
   @keyframes sheetDown{from{opacity:1;transform:none}to{opacity:0;transform:translateY(26px)}}
@@ -1230,7 +1231,7 @@
     <div class="set-group">
       <div class="set-label">提醒</div>
       <div class="set-row"><span>下一场常驻倒计时</span><button role="switch" aria-label="下一场常驻倒计时" class="switch" id="swNext"></button></div>
-      <div class="hint">macOS 菜单栏、Android 通知栏常驻显示下一场倒计时；iOS 在面试前发送本地提醒。关闭后只保留应用内显示。</div>
+      <div class="hint">默认关闭，只保留应用内下一场提示。开启后 macOS 显示菜单栏倒计时图标、Android 显示通知栏常驻倒计时；iOS 在面试前发送本地提醒。</div>
     </div>
 
     <div class="set-group">
@@ -1249,7 +1250,7 @@
     <div class="set-group">
       <div class="set-label">关于</div>
       <div class="hint">菜鱼面试小助手 · macOS / iOS / Android<br>数据保存在本机，不联网、不上传。</div>
-      <div class="ver" id="verLine">v1.12.2 · 本地离线运行</div>
+      <div class="ver" id="verLine">v1.12.3 · 本地离线运行</div>
     </div>
   </div>
 </aside>
@@ -1489,15 +1490,15 @@ function roundText(row){
   return /^\d+$/.test(String(row.rn||"")) ? `第 ${row.rn} 轮` : (row.rn || rawValue(row,"round"));
 }
 function nextPayload(){
-  if (state.settings.nextNotify === false) return {when:0};
+  if (state.settings.nextNotify !== true) return {when:0, enabled:false};
   const info = nextInterview();
-  if (!info) return {when:0};
+  if (!info) return {when:0, enabled:true};
   const row = info.row;
   const today = todayISO();
   const day = row.d === today ? "今天" : row.d === shiftISO(today, 1) ? "明天" : dateParts(row.d).label;
   const title = `下一场 · ${day} ${row.t || "时间待定"}`;
   const bits = [row.t, row.co, roundText(row)].filter(Boolean);
-  return {when: info.start.getTime(), title, text: bits.join(" · "), co: row.co, round: roundText(row), code: row.meetCode || "", url: row.meetUrl || "", platform: row.meetPlatform || "", platformLabel: row.meetPlatform || "", stamp: Date.now()};
+  return {when: info.start.getTime(), enabled:true, title, text: bits.join(" · "), co: row.co, round: roundText(row), code: row.meetCode || "", url: row.meetUrl || "", platform: row.meetPlatform || "", platformLabel: row.meetPlatform || "", stamp: Date.now()};
 }
 function syncNativeNext(){
   let payload;
@@ -1581,7 +1582,7 @@ function normalize(s){
     });
     s.meta.styleV = 2;
   }
-  s.settings = Object.assign({theme:"dark", density:"normal", layout:"overview", companyBg:"soft", showArrows:true, showDayTag:true, toneByStatus:true, nextNotify:true, motion:"full"}, s.settings||{});
+  s.settings = Object.assign({theme:"dark", density:"normal", layout:"overview", companyBg:"soft", showArrows:true, showDayTag:true, toneByStatus:true, nextNotify:false, motion:"full"}, s.settings||{});
   s.groups = s.groups || {};
   s.rows = (s.rows||[]).map(interviewRow);
   s.plan = (s.plan||[]).map(r=>Object.assign({reg:"",due:"—",co:"",dept:"",type:"笔试",expect:"—",done:false,id:uid()}, r));
@@ -1745,7 +1746,7 @@ function applyTheme(){
 function esc(s){
   return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
-const APP_VER = "1.12.2";
+const APP_VER = "1.12.3";
 function searchWords(query){
   const text = query.trim().toLowerCase();
   return text ? (window.innerWidth<=820 ? text.split(/\s+/) : [text]) : [];
@@ -3962,7 +3963,7 @@ for (const [id,key] of Object.entries(segments)){
 document.getElementById("swArrows").addEventListener("click", ()=>{ state.settings.showArrows = !state.settings.showArrows; render(); });
 document.getElementById("swDayTag").addEventListener("click", ()=>{ state.settings.showDayTag = !state.settings.showDayTag; render(); });
 document.getElementById("swTone").addEventListener("click", ()=>{ state.settings.toneByStatus = !state.settings.toneByStatus; render(); });
-document.getElementById("swNext").addEventListener("click", ()=>{ state.settings.nextNotify = state.settings.nextNotify === false; render(); if (state.settings.nextNotify) syncNativeNext(); });
+document.getElementById("swNext").addEventListener("click", ()=>{ state.settings.nextNotify = state.settings.nextNotify !== true; render(); syncNativeNext(); });
 document.getElementById("btnExportJson").addEventListener("click", ()=> exportFile("面试记录.json", JSON.stringify(state,null,2), "application/json"));
 document.getElementById("btnRestoreJson").addEventListener("click", ()=> document.getElementById("backupInput").click());
 document.getElementById("btnImportCSV").addEventListener("click", ()=> document.getElementById("fileInput").click());
@@ -3989,7 +3990,7 @@ function syncSettingsUI(){
       button.setAttribute("aria-pressed",String(selected));
     });
   }
-  for (const [id,enabled] of Object.entries({swArrows:s.showArrows,swDayTag:s.showDayTag,swTone:s.toneByStatus,swNext:s.nextNotify!==false})){
+  for (const [id,enabled] of Object.entries({swArrows:s.showArrows,swDayTag:s.showDayTag,swTone:s.toneByStatus,swNext:s.nextNotify===true})){
     const control = document.getElementById(id);
     control.classList.toggle("on", !!enabled);
     control.setAttribute("aria-checked", String(!!enabled));
